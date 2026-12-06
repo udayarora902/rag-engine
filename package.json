@@ -15,14 +15,20 @@
   },
   "scripts": {
     "migrate": "node --env-file-if-exists=.env src/migrate.ts",
+    "dev": "node --env-file-if-exists=.env --watch src/start-api.ts",
+    "start": "node --env-file-if-exists=.env src/start-api.ts",
     "worker": "node --env-file-if-exists=.env src/start-worker.ts",
+    "ingest": "node --env-file-if-exists=.env src/cli.ts ingest",
+    "seed": "node --env-file-if-exists=.env src/cli.ts seed",
     "test": "node --test 'test/unit/**/*.test.ts'",
     "typecheck": "tsc",
     "lint": "eslint .",
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
+    "@fastify/multipart": "^10.1.9",
     "@huggingface/transformers": "^4.3.2",
+    "fastify": "^5.12.8",
     "linkedom": "^0.18.15",
     "pg": "^8.23.1",
     "pino": "^10.4.0",

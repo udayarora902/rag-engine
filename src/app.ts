@@ -1,0 +1,101 @@
+import multipart from '@fastify/multipart';
+import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify';
+import { timingSafeEqual } from 'node:crypto';
+import { config } from './config.ts';
+import { pool } from './db.ts';
+import { getDocument, listDocuments, type Document } from './documents.ts';
+import { HttpError } from './errors.ts';
+import { ingestBytes, ingestUrl } from './ingest/sources.ts';
+import { log } from './log.ts';
+
+export interface AppOptions {
+  ingestToken?: string;
+  maxUploadBytes?: number;
+}
+
+function serialize(d: Document) {
+  return { ...d, createdAt: d.createdAt.toISOString(), updatedAt: d.updatedAt.toISOString() };
+}
+
+export async function buildApp(opts: AppOptions = {}) {
+  const ingestToken = 'ingestToken' in opts ? opts.ingestToken : config.ingestToken;
+  const maxUploadBytes = opts.maxUploadBytes ?? config.maxUploadBytes;
+
+  const app = Fastify({ loggerInstance: log, bodyLimit: 64 * 1024 });
+  await app.register(multipart, { limits: { fileSize: maxUploadBytes, files: 1, fields: 2, parts: 3 } });
+
+  const requireToken = async (req: FastifyRequest) => {
+    if (!ingestToken) return;
+    const given = Buffer.from(req.headers.authorization?.replace(/^Bearer /i, '') ?? '');
+    const expected = Buffer.from(ingestToken);
+    if (given.length !== expected.length || !timingSafeEqual(given, expected)) {
+      throw new HttpError(401, 'missing or invalid token');
+    }
+  };
+
+  app.setErrorHandler((err: Error & { statusCode?: number; validation?: unknown }, req, reply) => {
+    if (err instanceof HttpError) return reply.code(err.status).send({ error: err.message });
+    // Fastify's own client errors: validation, body too large, bad content type.
+    if (err.statusCode && err.statusCode < 500) {
+      return reply.code(err.statusCode).send({ error: err.message });
+    }
+    req.log.error({ err }, 'request failed');
+    return reply.code(500).send({ error: 'internal error' });
+  });
+
+  app.get('/healthz', async (_req, reply) => {
+    try {
+      await pool.query('select 1');
+      return { ok: true };
+    } catch {
+      return reply.code(503).send({ ok: false });
+    }
+  });
+
+  app.post('/v1/documents', { preHandler: requireToken }, async (req: FastifyRequest, reply: FastifyReply) => {
+    let result;
+    if (req.isMultipart()) {
+      const file = await req.file();
+      if (!file) throw new HttpError(400, 'expected a file field');
+      const body = await file.toBuffer(); // throws a 413 past the size limit
+      result = await ingestBytes(body, file.filename, file.mimetype);
+    } else {
+      const url = (req.body as { url?: unknown } | undefined)?.url;
+      if (typeof url !== 'string' || url.length === 0 || url.length > 2048) {
+        throw new HttpError(400, 'send a multipart file upload or JSON {"url": "https://..."}');
+      }
+      result = await ingestUrl(url);
+    }
+    const { document, created } = result;
+    return reply
+      .code(created ? 202 : 200)
+      .header('location', `/v1/documents/${document.id}`)
+      .send(serialize(document));
+  });
+
+  app.get<{ Params: { id: string } }>('/v1/documents/:id', {
+    schema: { params: { type: 'object', properties: { id: { type: 'string', format: 'uuid' } }, required: ['id'] } },
+  }, async (req) => {
+    const document = await getDocument(req.params.id);
+    if (!document) throw new HttpError(404, 'document not found');
+    return serialize(document);
+  });
+
+  app.get<{ Querystring: { limit: number; cursor?: string } }>('/v1/documents', {
+    schema: {
+      querystring: {
+        type: 'object',
+        properties: {
+          limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
+          cursor: { type: 'string', maxLength: 200 },
+        },
+        additionalProperties: false,
+      },
+    },
+  }, async (req) => {
+    const page = await listDocuments(req.query.limit, req.query.cursor);
+    return { items: page.items.map(serialize), nextCursor: page.nextCursor };
+  });
+
+  return app;
+}
