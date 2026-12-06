@@ -41,11 +41,20 @@ export const RRF_K = 60;
 const SQL = `
 with
 q as (
-  -- Stem the question with both the normal and the identifier-split text, then OR the terms.
-  select tsquery_or_agg(plainto_tsquery('simple', lexeme)) as query
-  from unnest(tsvector_to_array(
-    to_tsvector('english', $2) || to_tsvector('english', split_identifiers($2))
-  )) as lexeme
+  -- OR together the question's terms. Pieces that only exist because an
+  -- identifier in the question was split (highWaterMark -> high, water, mark)
+  -- may match only the split copy (weight D), so the chunk containing the exact
+  -- identifier outranks one that merely uses the same words. Split pieces are
+  -- letters and digits only, so building the tsquery text from them is safe.
+  select tsquery_or_agg(part) as query
+  from (
+    select plainto_tsquery('simple', lexeme) as part
+    from unnest(tsvector_to_array(to_tsvector('english', $2))) as lexeme
+    union all
+    select to_tsquery('simple', lexeme || ':D')
+    from unnest(tsvector_to_array(to_tsvector('english', split_identifiers($2)))) as lexeme
+    where lexeme <> all (tsvector_to_array(to_tsvector('english', $2)))
+  ) parts
 ),
 vec as (
   select id, distance, row_number() over (order by distance, id) as r

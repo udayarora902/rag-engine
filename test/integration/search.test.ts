@@ -38,6 +38,7 @@ describe('search', () => {
     // literally says "high water mark".)
     const spaced = await search('high water mark', { mode: 'keyword' });
     assert.ok(spaced.some((r) => r.headingPath.at(-1) === 'Buffering'), 'split identifier should match');
+    assert.equal(await top('highWaterMark', 'keyword'), 'Buffering');
     assert.match((await top('existsSync', 'keyword'))!, /fs\.existsSync/);
   });
 
