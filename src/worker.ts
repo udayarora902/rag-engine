@@ -12,7 +12,14 @@ export const MAX_ATTEMPTS = 3;
 /** Content budget per chunk. Leaves room under the model's 512 for the heading prefix. */
 export const CHUNK_TOKENS = 350;
 export const CHUNK_OVERLAP = 50;
-const EMBED_BATCH = 32;
+/**
+ * Embed one chunk at a time. Measured on fs.md (340 chunks, M-series CPU):
+ * batch 32 took 12.0 s and peaked at 1.56 GB RSS; batch 1 took 5.4 s and
+ * peaked at 289 MB. onnxruntime already uses every core for a single input,
+ * and batching only adds padding to the longest chunk in the batch.
+ */
+const EMBED_BATCH = 1;
+const HEARTBEAT_MS = 15_000;
 const INSERT_BATCH = 500;
 /** A processing document whose lock is older than this belongs to a dead worker. */
 const STALE_LOCK = '2 minutes';
@@ -88,10 +95,14 @@ async function processJob(job: Job): Promise<number> {
   }
 
   const vectors: string[] = [];
+  let lastBeat = Date.now();
   for (let i = 0; i < chunks.length; i += EMBED_BATCH) {
     const batch = chunks.slice(i, i + EMBED_BATCH).map(embeddingText);
     for (const v of await embedPassages(batch)) vectors.push(toSqlVector(v));
-    if (!(await heartbeat(job.id))) throw new LostLockError();
+    if (Date.now() - lastBeat > HEARTBEAT_MS) {
+      if (!(await heartbeat(job.id))) throw new LostLockError();
+      lastBeat = Date.now();
+    }
   }
   const truncated = chunks.filter((c) => countTokens(embeddingText(c)) > MODEL_MAX_TOKENS - 2).length;
   if (truncated) log.warn({ id: job.id, truncated }, 'chunks longer than the model window were truncated');
