@@ -77,6 +77,11 @@ describe('parseHtml', () => {
     assert.equal(blocks[3]!.code, true);
   });
 
+  it('skips hidden elements, edit links and citation markers', () => {
+    const { blocks } = parseHtml('<main><h2>Process<span class="mw-editsection">[edit]</span></h2><p>Text<sup class="reference">[1]</sup> here.<span aria-hidden="true">icon</span></p><div hidden>secret</div></main>');
+    assert.deepEqual(blocks.map((b) => [b.headingPath, b.text]), [[['Process'], 'Text here.']]);
+  });
+
   it('falls back to the <title> when there is no h1', () => {
     assert.equal(parseHtml('<html><head><title> Page </title></head><body><p>x</p></body></html>').title, 'Page');
   });

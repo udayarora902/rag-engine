@@ -3,7 +3,9 @@ import { collapseWhitespace, normalizeText } from '../normalize.ts';
 import type { Block, Parsed } from '../types.ts';
 
 // Page chrome that never belongs in the knowledge base.
-const DROP = 'script,style,noscript,template,svg,canvas,iframe,nav,header,footer,aside,form,button,dialog';
+const DROP = 'script,style,noscript,template,svg,canvas,iframe,nav,header,footer,aside,form,button,dialog,'
+  // Hidden from readers, so hidden from the index. Plus Wikipedia's edit links and [1] markers.
+  + '[hidden],[aria-hidden="true"],.mw-editsection,sup.reference';
 const HEADINGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6']);
 const BLOCK_TAGS = new Set([
   'ADDRESS', 'ARTICLE', 'BLOCKQUOTE', 'BODY', 'DD', 'DETAILS', 'DIV', 'DL', 'DT', 'FIELDSET', 'FIGCAPTION',
