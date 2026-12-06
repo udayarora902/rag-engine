@@ -5,6 +5,7 @@ import { pool } from './db.ts';
 import { getDocument, type Document } from './documents.ts';
 import { HttpError } from './errors.ts';
 import { ingestBytes, ingestUrl } from './ingest/sources.ts';
+import { search, type SearchMode } from './search.ts';
 
 // Node.js API docs, pinned to a release so the corpus (and later the evals) never drift.
 const NODE_DOCS_TAG = 'v22.11.0';
@@ -12,7 +13,8 @@ const NODE_DOCS = ['fs', 'path', 'events', 'stream', 'buffer', 'http', 'process'
 
 const usage = `usage:
   npm run ingest -- [--wait] <file-or-url>...   queue files or URLs
-  npm run seed   -- [--wait]                    queue the Node.js API docs (${NODE_DOCS_TAG})`;
+  npm run seed   -- [--wait]                    queue the Node.js API docs (${NODE_DOCS_TAG})
+  npm run search -- [--mode hybrid|vector|keyword] [--limit n] <question>`;
 
 async function ingestOne(source: string): Promise<Document | null> {
   try {
@@ -51,17 +53,38 @@ async function waitFor(ids: string[]): Promise<void> {
   }
 }
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { wait: { type: 'boolean' } } });
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { wait: { type: 'boolean' }, mode: { type: 'string', default: 'hybrid' }, limit: { type: 'string', default: '5' } },
+});
 const [command, ...rest] = positionals;
 
-try {
+async function runSearch(question: string): Promise<void> {
+  const mode = values.mode as SearchMode;
+  const limit = Number(values.limit);
+  if (!['hybrid', 'vector', 'keyword'].includes(mode) || !Number.isInteger(limit) || limit < 1 || limit > 50) {
+    console.error(usage);
+    process.exitCode = 2;
+    return;
+  }
+  const results = await search(question, { mode, limit });
+  if (!results.length) console.log('no results');
+  results.forEach((r, i) => {
+    const ranks = `vector ${r.vectorRank ?? '-'}, keyword ${r.keywordRank ?? '-'}`;
+    console.log(`\n${i + 1}. ${r.documentTitle} > ${r.headingPath.slice(1).join(' > ') || '(top)'}  [${ranks}]`);
+    console.log(`   ${r.content.replace(/\s+/g, ' ').slice(0, 200)}${r.content.length > 200 ? '...' : ''}`);
+  });
+}
+
+async function runIngest(): Promise<void> {
   let sources: string[];
   if (command === 'ingest' && rest.length) sources = rest;
   else if (command === 'seed') {
     sources = NODE_DOCS.map((n) => `https://raw.githubusercontent.com/nodejs/node/${NODE_DOCS_TAG}/doc/api/${n}.md`);
   } else {
     console.error(usage);
-    process.exit(2);
+    process.exitCode = 2;
+    return;
   }
   const docs: Document[] = [];
   // One at a time: polite to the remote host and keeps memory flat.
@@ -71,6 +94,11 @@ try {
   }
   const unfinished = docs.filter((d) => d.status === 'queued' || d.status === 'processing').map((d) => d.id);
   if (values.wait && unfinished.length) await waitFor(unfinished);
+}
+
+try {
+  if (command === 'search' && rest.length) await runSearch(rest.join(' '));
+  else await runIngest();
 } finally {
   await pool.end();
 }
