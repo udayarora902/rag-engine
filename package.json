@@ -1,0 +1,28 @@
+{
+  "name": "rag-engine",
+  "version": "0.1.0",
+  "description": "Retrieval-augmented generation over your documents, with hybrid search, reranking, cited answers and evals.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Uday Arora",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/udayarora902/rag-engine.git"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}
