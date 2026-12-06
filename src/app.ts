@@ -7,6 +7,7 @@ import { getDocument, listDocuments, type Document } from './documents.ts';
 import { HttpError } from './errors.ts';
 import { ingestBytes, ingestUrl } from './ingest/sources.ts';
 import { log } from './log.ts';
+import { search, type SearchMode } from './search.ts';
 
 export interface AppOptions {
   ingestToken?: string;
@@ -95,6 +96,29 @@ export async function buildApp(opts: AppOptions = {}) {
   }, async (req) => {
     const page = await listDocuments(req.query.limit, req.query.cursor);
     return { items: page.items.map(serialize), nextCursor: page.nextCursor };
+  });
+
+  app.get<{ Querystring: { q: string; limit: number; mode: SearchMode; documentId?: string[] } }>('/v1/search', {
+    schema: {
+      querystring: {
+        type: 'object',
+        properties: {
+          q: { type: 'string', minLength: 1, maxLength: 500 },
+          limit: { type: 'integer', minimum: 1, maximum: 50, default: 10 },
+          mode: { type: 'string', enum: ['hybrid', 'vector', 'keyword'], default: 'hybrid' },
+          // Repeat to filter by several documents: ?documentId=a&documentId=b
+          documentId: { type: 'array', items: { type: 'string', format: 'uuid' }, maxItems: 20 },
+        },
+        required: ['q'],
+        additionalProperties: false,
+      },
+    },
+  }, async (req) => {
+    const q = req.query.q.trim();
+    if (!q) throw new HttpError(400, 'q must not be blank');
+    const started = performance.now();
+    const results = await search(q, { limit: req.query.limit, mode: req.query.mode, documentIds: req.query.documentId });
+    return { query: q, mode: req.query.mode, tookMs: Math.round(performance.now() - started), results };
   });
 
   return app;
