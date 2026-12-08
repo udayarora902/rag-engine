@@ -8,8 +8,8 @@ RAG Engine is built in the open, one phase at a time. Each phase is measured bef
 |---|---|---|
 | 1. Ingestion | Load Markdown, HTML, PDF and web pages, split them along their headings, embed and store them in Postgres | Done |
 | 2. Hybrid search | Keyword and vector search combined into one ranking | Done |
-| 3. Answers | Reranking, and answers from Claude with numbered citations | Next |
-| 4. Evals | Recall@k, faithfulness and latency, measured on every change | Planned |
+| 3. Answers | Reranking, answers from Claude with numbered citations, and a semantic cache | Done |
+| 4. Evals | Recall@k, faithfulness and latency, measured on every change | Next |
 | 5. UI | Ask, ingest and compare eval runs in the browser | Planned |
 
 ## What phase 1 does
@@ -82,6 +82,7 @@ curl 'http://127.0.0.1:3000/v1/documents?limit=20&cursor=<nextCursor>'
 | `415` | Not Markdown, HTML, PDF or text |
 | `502` / `504` | The URL could not be fetched, or timed out |
 
+```bash
 # Search: hybrid by default; mode=vector or mode=keyword runs one retriever alone
 curl 'http://127.0.0.1:3000/v1/search?q=read+a+whole+file&limit=5'
 ```
@@ -93,6 +94,57 @@ There is also a CLI that works without the API:
 ```bash
 npm run ingest -- [--wait] <file-or-url>...
 npm run search -- [--mode hybrid|vector|keyword] [--limit n] <question>
+npm run ask    -- [--no-cache] <question>
+```
+
+## Answers
+
+Ask a question and get an answer written only from your documents, with numbered citations:
+
+```bash
+export ANTHROPIC_API_KEY=...   # everything else in RAG Engine runs without it
+npm run ask -- "what should I do when write() returns false?"
+
+curl -H 'content-type: application/json' \
+     -d '{"question": "what should I do when write() returns false?"}' \
+     http://127.0.0.1:3000/v1/answers
+```
+
+```
+question ──► hybrid search ──► rerank ──► Claude ──► answer with [1] [2] citations
+              30 candidates     top 8      cites the passages it used
+                    ▲
+         semantic cache: a repeat question skips Claude
+```
+
+1. **Retrieve.** Hybrid search returns 30 candidates.
+2. **Rerank.** A cross-encoder ([ms-marco-MiniLM-L-6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2), 23 MB, on your CPU) reads the question and each candidate together and keeps the best 8. Unlike the embedding model, it sees both texts at once, so it judges relevance better, but it has to run once per passage. That is why it only rescores what search already found.
+3. **Answer.** The 8 passages go to Claude as search results with citations turned on. Claude cites the exact sentences it used, and each citation names the chunk it came from, so `[1]` always points at a real passage. Claude is told to answer only from the passages, and to say so when they don't cover the question.
+
+The response has the answer, the cited `sources` (document, heading path, quoted sentences), the 8 `passages` with their rerank scores and where search had ranked them, the model and token usage, and how long each stage took. `answered` is `false` when the answer cites nothing.
+
+| Response | Meaning |
+|---|---|
+| `200` | Answered, or told you the documents don't cover it |
+| `400` | Blank or over-long question, or a bad document id |
+| `401` | `ANSWER_TOKEN` is set and the request did not send it |
+| `422` | Claude declined to answer |
+| `429` / `502` | Claude is rate limited or could not be reached |
+| `503` | No Claude credentials are configured |
+
+Send `"documentIds": [...]` to answer from certain documents only, and `"cache": false` to skip the cache.
+
+**Cost.** Every answer that isn't cached is one Claude call. On the Node.js docs the 8 passages average about 180 tokens each, so a request is roughly 2,000 input tokens, about 1 cent on Claude Opus 5.5 ($4 per million input tokens). The answer and Claude's thinking are billed as output at $20 per million, so a whole answer comes to roughly 1 to 4 cents, depending on how long Claude thinks. This is an estimate from the request size, not a measured bill. Cached answers cost nothing. Set `ANSWER_TOKEN` before exposing the API, or anyone who finds it can spend your credits.
+
+### The semantic cache
+
+Repeat questions are answered from Postgres, without calling Claude.
+
+- **Exact repeats** (ignoring case, spacing and trailing punctuation) return in about 1 ms, before any search runs.
+- **Reworded questions** reuse an answer only if two things hold. The new question must be close in meaning (cosine similarity of at least 0.90). And after reranking, it must retrieve the same top 3 passages. Similarity alone isn't safe. On the Node.js docs, "how to spawn a child process synchronously" and "...asynchronously" score 0.95, higher than some genuine rewordings, which score 0.89 to 0.93. Requiring the same passages keeps such questions apart. Checking only the top passage or the top 2 let "the default highWaterMark for object mode streams" reuse the answer about plain streams.
+- **New documents invalidate it.** Each answer is stored with a fingerprint of the ready documents (count, chunk total, last update). Ingesting, reprocessing or deleting a document changes the fingerprint, and older answers are pruned on the next write. An answer whose documents changed while it was being written is not stored.
+
+On 9 pairs of questions, all 4 pairs that need different answers missed the cache, and 2 of the 5 rewordings hit it. The cache errs toward missing: a miss costs one Claude call, a wrong hit gives a wrong answer.
 
 ## Configuration
 
@@ -104,6 +156,11 @@ All settings are environment variables; see [`.env.example`](.env.example).
 | `INGEST_TOKEN` | unset | When set, uploads need `Authorization: Bearer <token>`. Set it before exposing the API. |
 | `MAX_UPLOAD_MB` | `20` | Applies to uploads and fetched URLs |
 | `MAX_CHUNKS_PER_DOCUMENT` | `5000` | Larger documents fail with a clear error instead of running for hours |
+| `ANTHROPIC_API_KEY` | unset | Needed only for answers |
+| `ANSWER_TOKEN` | unset | When set, `POST /v1/answers` needs `Authorization: Bearer <token>`. Set it before exposing the API. |
+| `ANSWER_MODEL` | `claude-opus-5-5` | |
+| `ANSWER_EFFORT` | `medium` | `low`, `medium`, `high`, `xhigh` or `max`: how much Claude thinks before answering |
+| `CACHE_SIMILARITY` | `0.9` | How close a reworded question must be before the cache compares passages |
 | `PORT`, `HOST` | `3000`, `127.0.0.1` | |
 
 ## Design notes
@@ -142,7 +199,7 @@ npm run check             # typecheck, lint, unit tests
 npm run test:integration  # needs a rag_engine_test database; it gets wiped
 ```
 
-Integration tests run against real Postgres and the real embedding model. They cover concurrent duplicate uploads, two workers racing for the same queue, crash recovery, NOTIFY wake-up, SSRF through redirects, identifier matching, rank fusion, document filters, and that questions find the sections that answer them.
+Integration tests run against real Postgres and the real embedding model. They cover concurrent duplicate uploads, two workers racing for the same queue, crash recovery, NOTIFY wake-up, SSRF through redirects, identifier matching, rank fusion, document filters, and that questions find the sections that answer them. Answer tests use the real reranker and a stand-in for Claude, so they need no API key and spend nothing. They cover citations, cache hits and misses, cache invalidation, refusals and missing credentials.
 
 ## License
 

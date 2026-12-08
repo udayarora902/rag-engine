@@ -1,5 +1,6 @@
 import { readFile, stat } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
+import { answer } from './answer.ts';
 import { config } from './config.ts';
 import { pool } from './db.ts';
 import { getDocument, type Document } from './documents.ts';
@@ -14,7 +15,8 @@ const NODE_DOCS = ['fs', 'path', 'events', 'stream', 'buffer', 'http', 'process'
 const usage = `usage:
   npm run ingest -- [--wait] <file-or-url>...   queue files or URLs
   npm run seed   -- [--wait]                    queue the Node.js API docs (${NODE_DOCS_TAG})
-  npm run search -- [--mode hybrid|vector|keyword] [--limit n] <question>`;
+  npm run search -- [--mode hybrid|vector|keyword] [--limit n] <question>
+  npm run ask    -- [--no-cache] <question>              answer from your documents with Claude`;
 
 async function ingestOne(source: string): Promise<Document | null> {
   try {
@@ -55,7 +57,12 @@ async function waitFor(ids: string[]): Promise<void> {
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { wait: { type: 'boolean' }, mode: { type: 'string', default: 'hybrid' }, limit: { type: 'string', default: '5' } },
+  options: {
+    wait: { type: 'boolean' },
+    mode: { type: 'string', default: 'hybrid' },
+    limit: { type: 'string', default: '5' },
+    'no-cache': { type: 'boolean' },
+  },
 });
 const [command, ...rest] = positionals;
 
@@ -74,6 +81,22 @@ async function runSearch(question: string): Promise<void> {
     console.log(`\n${i + 1}. ${r.documentTitle} > ${r.headingPath.slice(1).join(' > ') || '(top)'}  [${ranks}]`);
     console.log(`   ${r.content.replace(/\s+/g, ' ').slice(0, 200)}${r.content.length > 200 ? '...' : ''}`);
   });
+}
+
+async function runAsk(question: string): Promise<void> {
+  try {
+    const a = await answer(question, { cache: !values['no-cache'] });
+    console.log(`\n${a.answer}\n`);
+    for (const s of a.sources) {
+      console.log(`[${s.n}] ${s.documentTitle} > ${s.headingPath.slice(1).join(' > ') || '(top)'}`);
+    }
+    const t = a.timings;
+    const from = a.cached ? `cache (similarity ${a.cached.similarity})` : a.model ?? 'no model call';
+    console.log(`\n${from}; retrieve ${t.retrieveMs} ms, rerank ${t.rerankMs} ms, generate ${t.generateMs} ms, total ${t.totalMs} ms`);
+  } catch (err) {
+    console.error((err as Error).message);
+    process.exitCode = 1;
+  }
 }
 
 async function runIngest(): Promise<void> {
@@ -98,6 +121,7 @@ async function runIngest(): Promise<void> {
 
 try {
   if (command === 'search' && rest.length) await runSearch(rest.join(' '));
+  else if (command === 'ask' && rest.length) await runAsk(rest.join(' '));
   else await runIngest();
 } finally {
   await pool.end();

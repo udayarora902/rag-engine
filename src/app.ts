@@ -1,4 +1,5 @@
 import multipart from '@fastify/multipart';
+import { answer, type CreateMessage } from './answer.ts';
 import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify';
 import { timingSafeEqual } from 'node:crypto';
 import { config } from './config.ts';
@@ -11,7 +12,10 @@ import { search, type SearchMode } from './search.ts';
 
 export interface AppOptions {
   ingestToken?: string;
+  answerToken?: string;
   maxUploadBytes?: number;
+  /** Replaces the Claude call, for tests. */
+  createMessage?: CreateMessage;
 }
 
 function serialize(d: Document) {
@@ -25,14 +29,18 @@ export async function buildApp(opts: AppOptions = {}) {
   const app = Fastify({ loggerInstance: log, bodyLimit: 64 * 1024 });
   await app.register(multipart, { limits: { fileSize: maxUploadBytes, files: 1, fields: 2, parts: 3 } });
 
-  const requireToken = async (req: FastifyRequest) => {
-    if (!ingestToken) return;
+  const answerToken = 'answerToken' in opts ? opts.answerToken : config.answerToken;
+
+  const tokenCheck = (token: string | undefined) => async (req: FastifyRequest) => {
+    if (!token) return;
     const given = Buffer.from(req.headers.authorization?.replace(/^Bearer /i, '') ?? '');
-    const expected = Buffer.from(ingestToken);
+    const expected = Buffer.from(token);
     if (given.length !== expected.length || !timingSafeEqual(given, expected)) {
       throw new HttpError(401, 'missing or invalid token');
     }
   };
+  const requireToken = tokenCheck(ingestToken);
+  const requireAnswerToken = tokenCheck(answerToken);
 
   app.setErrorHandler((err: Error & { statusCode?: number; validation?: unknown }, req, reply) => {
     if (err instanceof HttpError) return reply.code(err.status).send({ error: err.message });
@@ -119,6 +127,26 @@ export async function buildApp(opts: AppOptions = {}) {
     const started = performance.now();
     const results = await search(q, { limit: req.query.limit, mode: req.query.mode, documentIds: req.query.documentId });
     return { query: q, mode: req.query.mode, tookMs: Math.round(performance.now() - started), results };
+  });
+
+  app.post<{ Body: { question: string; documentIds?: string[]; cache: boolean } }>('/v1/answers', {
+    preHandler: requireAnswerToken,
+    schema: {
+      body: {
+        type: 'object',
+        properties: {
+          question: { type: 'string', minLength: 1, maxLength: 500 },
+          documentIds: { type: 'array', items: { type: 'string', format: 'uuid' }, maxItems: 20 },
+          // false skips reading and writing the cache.
+          cache: { type: 'boolean', default: true },
+        },
+        required: ['question'],
+        additionalProperties: false,
+      },
+    },
+  }, async (req) => {
+    const { question, documentIds, cache } = req.body;
+    return answer(question, { documentIds, cache }, opts.createMessage);
   });
 
   return app;
