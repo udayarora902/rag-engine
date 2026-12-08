@@ -8,6 +8,8 @@ export interface SearchOptions {
   mode?: SearchMode;
   /** Restrict results to these documents. */
   documentIds?: string[];
+  /** The question's embedding, when the caller already computed it. */
+  queryVector?: number[];
 }
 
 export interface SearchResult {
@@ -106,14 +108,14 @@ interface Row {
 }
 
 export async function search(query: string, opts: SearchOptions = {}): Promise<SearchResult[]> {
-  const { limit = 10, mode = 'hybrid', documentIds } = opts;
+  const { limit = 10, mode = 'hybrid', documentIds, queryVector } = opts;
   const text = query.trim();
   if (!text) return [];
 
   const useVector = mode !== 'keyword';
   const useKeyword = mode !== 'vector';
   // Keyword-only search never needs the model, so skip embedding entirely.
-  const vector = useVector ? toSqlVector(await embedQuery(text)) : null;
+  const vector = useVector ? toSqlVector(queryVector ?? (await embedQuery(text))) : null;
   const candidates = Math.max(CANDIDATES, limit);
 
   return withTransaction(async (client) => {
