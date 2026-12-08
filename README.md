@@ -9,8 +9,8 @@ RAG Engine is built in the open, one phase at a time. Each phase is measured bef
 | 1. Ingestion | Load Markdown, HTML, PDF and web pages, split them along their headings, embed and store them in Postgres | Done |
 | 2. Hybrid search | Keyword and vector search combined into one ranking | Done |
 | 3. Answers | Reranking, answers from Claude with numbered citations, and a semantic cache | Done |
-| 4. Evals | Recall@k, faithfulness and latency, measured on every change | Next |
-| 5. UI | Ask, ingest and compare eval runs in the browser | Planned |
+| 4. Evals | A labelled question set, retrieval and citation scores, and a baseline that catches regressions | Done |
+| 5. UI | Ask, ingest and compare eval runs in the browser | Next |
 
 ## What phase 1 does
 
@@ -118,7 +118,7 @@ question ──► hybrid search ──► rerank ──► Claude ──► ans
 ```
 
 1. **Retrieve.** Hybrid search returns 30 candidates.
-2. **Rerank.** A cross-encoder ([ms-marco-MiniLM-L-6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2), 23 MB, on your CPU) reads the question and each candidate together and keeps the best 8. Unlike the embedding model, it sees both texts at once, so it judges relevance better, but it has to run once per passage. That is why it only rescores what search already found.
+2. **Rerank.** A cross-encoder ([ms-marco-MiniLM-L-6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2), 23 MB, on your CPU) reads the question and each candidate together and keeps the best 8. Unlike the embedding model, it sees both texts at once, so in principle it judges relevance better, but it has to run once per passage. That is why it only rescores what search already found. On the Node.js docs it hasn't earned its place yet: see [Evals](#evals).
 3. **Answer.** The 8 passages go to Claude as search results with citations turned on. Claude cites the exact sentences it used, and each citation names the chunk it came from, so `[1]` always points at a real passage. Claude is told to answer only from the passages, and to say so when they don't cover the question.
 
 The response has the answer, the cited `sources` (document, heading path, quoted sentences), the 8 `passages` with their rerank scores and where search had ranked them, the model and token usage, and how long each stage took. `answered` is `false` when the answer cites nothing.
@@ -145,6 +145,46 @@ Repeat questions are answered from Postgres, without calling Claude.
 - **New documents invalidate it.** Each answer is stored with a fingerprint of the ready documents (count, chunk total, last update). Ingesting, reprocessing or deleting a document changes the fingerprint, and older answers are pruned on the next write. An answer whose documents changed while it was being written is not stored.
 
 On 9 pairs of questions, all 4 pairs that need different answers missed the cache, and 2 of the 5 rewordings hit it. The cache errs toward missing: a miss costs one Claude call, a wrong hit gives a wrong answer.
+
+## Evals
+
+```bash
+npm run eval                          # every retriever on the test questions
+npm run eval -- --split dev --misses  # the tuning questions, and the ones each retriever misses
+npm run eval -- --check               # fail if a score fell more than 0.02 below evals/baseline.json
+npm run eval -- --answers             # also answer every question with Claude and score the citations
+```
+
+[`evals/questions.json`](evals/questions.json) holds 74 questions about the seeded Node.js docs (`npm run seed`). 69 have an answer in the docs and 5 don't. Each answerable question names the sections that answer it, such as `child_process.exec(` or `Error events`. A result counts if it comes from one of those sections. Labels name sections rather than chunk ids, so they survive re-chunking, and the harness refuses to run if a label matches nothing. Most questions are worded the way people ask ("delete a directory and everything inside it"), not with the API name. All of them were written before any search ran.
+
+The questions are split in two. Dev questions are for trying changes; test questions only report the result, so a tweak can't be fitted to the numbers it is judged on. Evals search only the 12 seed documents, so anything else you have ingested doesn't change the scores.
+
+Test split, 34 answerable questions:
+
+| Retriever | Right section first | Top 3 | Top 5 | Top 8 | MRR@10 | Median latency |
+|---|---|---|---|---|---|---|
+| Keyword | 32.4% | 55.9% | 64.7% | 76.5% | 0.469 | 3 ms |
+| Vector | 52.9% | 76.5% | 85.3% | 85.3% | 0.659 | 10 ms |
+| Hybrid | 58.8% | 85.3% | 88.2% | 88.2% | **0.721** | 17 ms |
+| Hybrid + rerank (what answers use) | 55.9% | 73.5% | 88.2% | 91.2% | 0.672 | 750 ms |
+
+Latency is on an Apple Silicon laptop and includes embedding the question. One question is 2.9 points, so differences of a question or two are noise.
+
+What the numbers showed:
+
+- **Hybrid search ranks best.** It puts the right section first 6 points more often than vector search and has the best MRR. Keyword search alone is far behind.
+- **The reranker doesn't help on these docs.** Across all 69 questions it moved 31: it ranked 14 better and 17 worse. Claude sees the top 8 passages, and the right section is among them for 88.4% of questions with or without reranking. Reranking costs about 0.75 s per answer. It stays for now, since dropping it changes the answer pipeline and the cache rule. Better candidates to try next are a reranker trained on technical text, and sending Claude the hybrid top 8 directly.
+- **Rank fusion is already tuned well enough.** On the dev questions, RRF constants from 5 to 60 and weighting vector search double all landed within two questions of each other. The default stays at 60.
+- **The evals found a parser bug.** Headings lost their underscores, and their brackets were read as links: `child_process.exec(command[, options][, callback])` was stored as `childprocess.exec(command, options)`. Headings carry the most keyword weight and lead every embedding. After the fix, hybrid MRR on test went from 0.706 to 0.721, and dev was flat. The gain is small because most questions avoid API names. Documents ingested before the fix keep the old headings until they are deleted and ingested again.
+
+**Answers.** `--answers` sends every question through `/v1/answers` with the cache off, and reports:
+
+- how many answerable questions got an answer with citations;
+- how many cited at least one right section;
+- the share of all citations that point at a right section;
+- how many unanswerable questions Claude declined, citing nothing.
+
+That is one Claude call per question, roughly $1 to $3 for the whole set (an estimate from the cost above). It is tested against a stand-in for Claude. It has not yet been run against the real API, so there are no answer scores here yet.
 
 ## Configuration
 
@@ -181,7 +221,7 @@ A spot check on the Node.js docs: 24 questions, each written with its expected s
 | Keyword only | 7 / 24 | 17 / 24 | 0.474 | 3 ms |
 | Hybrid | 16 / 24 | 21 / 24 | 0.761 | 11 ms |
 
-Hybrid ranks the right section first more often; it doesn't find more of them. It also pushed one question ("read environment variables") from the top 5 down to 10th. With 24 questions this is a signal, not proof. The phase 4 eval harness measures this properly. Latency includes embedding the question. At 50,000 chunks, Postgres uses both the HNSW and full-text indexes, and the vector search takes about 11 ms.
+Hybrid ranks the right section first more often; it doesn't find more of them. It also pushed one question ("read environment variables") from the top 5 down to 10th. With 24 questions this is a signal, not proof. [Evals](#evals) now measures it on 69. Latency includes embedding the question. At 50,000 chunks, Postgres uses both the HNSW and full-text indexes, and the vector search takes about 11 ms.
 
 **Measured, not guessed.** Embedding one chunk at a time turned out faster than batching on CPU, and far lighter. Batches are padded to their longest chunk, and onnxruntime already uses every core for a single input. On `fs.md` (340 chunks, Apple Silicon):
 
@@ -197,6 +237,7 @@ Seeding all 12 pages went from 67 s to 35 s, and the worker's peak memory from 1
 ```bash
 npm run check             # typecheck, lint, unit tests
 npm run test:integration  # needs a rag_engine_test database; it gets wiped
+npm run eval -- --check   # needs the seeded docs; run it before changing retrieval
 ```
 
 Integration tests run against real Postgres and the real embedding model. They cover concurrent duplicate uploads, two workers racing for the same queue, crash recovery, NOTIFY wake-up, SSRF through redirects, identifier matching, rank fusion, document filters, and that questions find the sections that answer them. Answer tests use the real reranker and a stand-in for Claude, so they need no API key and spend nothing. They cover citations, cache hits and misses, cache invalidation, refusals and missing credentials.
