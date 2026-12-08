@@ -46,6 +46,11 @@ export async function warmUpReranker(): Promise<void> {
   await load();
 }
 
+/** What the reranker reads for a search result: its heading trail, then its text. */
+export function passageText(r: { headingPath: string[]; content: string }): string {
+  return `${r.headingPath.join(' > ')}\n${r.content}`;
+}
+
 /** Relevance scores (logits, higher is more relevant), one per passage, in input order. */
 export async function scorePassages(question: string, passages: string[]): Promise<number[]> {
   if (passages.length === 0) return [];
