@@ -2,15 +2,13 @@ import { readFile, stat } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { answer } from './answer.ts';
 import { config } from './config.ts';
+import { NODE_DOCS_TAG, SEED_URLS } from './corpus.ts';
 import { pool } from './db.ts';
 import { getDocument, type Document } from './documents.ts';
 import { HttpError } from './errors.ts';
 import { ingestBytes, ingestUrl } from './ingest/sources.ts';
 import { search, type SearchMode } from './search.ts';
 
-// Node.js API docs, pinned to a release so the corpus (and later the evals) never drift.
-const NODE_DOCS_TAG = 'v22.11.0';
-const NODE_DOCS = ['fs', 'path', 'events', 'stream', 'buffer', 'http', 'process', 'child_process', 'worker_threads', 'crypto', 'url', 'timers'];
 
 const usage = `usage:
   npm run ingest -- [--wait] <file-or-url>...   queue files or URLs
@@ -103,7 +101,7 @@ async function runIngest(): Promise<void> {
   let sources: string[];
   if (command === 'ingest' && rest.length) sources = rest;
   else if (command === 'seed') {
-    sources = NODE_DOCS.map((n) => `https://raw.githubusercontent.com/nodejs/node/${NODE_DOCS_TAG}/doc/api/${n}.md`);
+    sources = SEED_URLS;
   } else {
     console.error(usage);
     process.exitCode = 2;

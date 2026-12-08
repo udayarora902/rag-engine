@@ -10,7 +10,7 @@ import { config, type Effort } from './config.ts';
 import { embedQuery } from './embed.ts';
 import { HttpError } from './errors.ts';
 import { log } from './log.ts';
-import { RERANK_CANDIDATES, RERANK_TOP, rerank } from './rerank.ts';
+import { passageText, RERANK_CANDIDATES, RERANK_TOP, rerank } from './rerank.ts';
 import { search, type SearchResult } from './search.ts';
 
 /** How many of the top reranked passages a similar question must share to reuse an answer. */
@@ -235,7 +235,7 @@ export async function answer(
   const ranked = await rerank(
     question,
     candidates.map((c, i) => ({ ...c, searchRank: i + 1 })),
-    (c) => `${c.headingPath.join(' > ')}\n${c.content}`,
+    passageText,
     RERANK_TOP,
   );
   timings.rerankMs = since(t);

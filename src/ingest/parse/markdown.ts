@@ -15,8 +15,24 @@ export function stripInline(text: string): string {
     .replace(/<\/?[a-zA-Z][^>]*>/g, '');
 }
 
+/**
+ * Code spans are literal: `child_process.exec(command[, options])` keeps its
+ * underscore and brackets, which would otherwise read as emphasis and a link.
+ * Only the prose around them loses its markup.
+ */
 function cleanHeading(text: string): string {
-  return collapseWhitespace(stripInline(text).replace(/[`*_]/g, ''));
+  const code: string[] = [];
+  const prose = text.replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, (_m, _ticks, span: string) => {
+    code.push(span.trim());
+    return `\uE000${code.length - 1}\uE000`;
+  });
+  const cleaned = stripInline(prose)
+    .replace(/\*+/g, '')
+    // Underscores that open or close emphasis, not the ones inside snake_case.
+    .replace(/(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, '')
+    .replace(/`/g, '')
+    .replace(/\uE000(\d+)\uE000/g, (_m, i: string) => code[Number(i)]!);
+  return collapseWhitespace(cleaned);
 }
 
 export function parseMarkdown(source: string): Parsed {

@@ -47,6 +47,17 @@ describe('parseMarkdown', () => {
     assert.deepEqual(blocks[0]!.headingPath, ['Top', 'fs.open(path[, flags])']);
   });
 
+  it('keeps code in headings literal', () => {
+    const { blocks } = parseMarkdown(
+      '# Top\n\n## `child_process.exec(command[, options][, callback])`\n\nA.\n\n' +
+        '## [`fs.rm()`](fs.md) and __bold__ *em* snake_case\n\nB.',
+    );
+    assert.deepEqual(blocks.map((b) => b.headingPath[1]), [
+      'child_process.exec(command[, options][, callback])',
+      'fs.rm() and bold em snake_case',
+    ]);
+  });
+
   it('keeps the code of an unclosed fence', () => {
     const { blocks } = parseMarkdown('```js\nconst a = 1;');
     assert.equal(blocks.length, 1);
