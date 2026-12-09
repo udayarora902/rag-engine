@@ -1,4 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { answer, type CreateMessage } from '../answer.ts';
@@ -26,6 +27,16 @@ import {
 
 export const QUESTIONS_FILE = new URL('../../evals/questions.json', import.meta.url);
 export const BASELINE_FILE = new URL('../../evals/baseline.json', import.meta.url);
+export const RUNS_DIR = new URL('../../evals/runs/', import.meta.url);
+
+/** The commit a saved run measured, so runs can be told apart. Null outside a git checkout. */
+function gitCommit(): string | null {
+  try {
+    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return null;
+  }
+}
 
 type Retriever = (question: string, documentIds: string[]) => Promise<Hit[]>;
 
@@ -85,6 +96,7 @@ export async function unmatchedLabels(questions: EvalQuestion[], documentIds: st
 
 export interface QuestionResult {
   id: string;
+  question: string;
   rank: number | null;
   ms: number;
   top: string;
@@ -101,7 +113,7 @@ export async function evaluateRetrieval(
     const hits = await retriever(q.question, documentIds);
     const ms = performance.now() - t;
     const top = hits[0] ? `${hits[0].documentTitle} > ${hits[0].headingPath.slice(1).join(' > ')}` : '';
-    results.push({ id: q.id, rank: firstRelevantRank(q, hits), ms, top });
+    results.push({ id: q.id, question: q.question, rank: firstRelevantRank(q, hits), ms: Math.round(ms), top });
   }
   return { summary: summarize(results.map((r) => r.rank), results.map((r) => r.ms)), results };
 }
@@ -143,6 +155,7 @@ const usage = `usage: npm run eval -- [options]
   --json <file>             write every per-question result to a file
   --check                   fail if a metric dropped more than ${TOLERANCE} below evals/baseline.json
   --write-baseline          save this run (test split) as the new baseline
+  --save [--label <text>]   keep this run in evals/runs/, where the web UI compares runs
   --answers                 also answer every question with Claude and score the citations (costs money)`;
 
 async function main(): Promise<void> {
@@ -154,6 +167,8 @@ async function main(): Promise<void> {
       json: { type: 'string' },
       check: { type: 'boolean' },
       'write-baseline': { type: 'boolean' },
+      save: { type: 'boolean' },
+      label: { type: 'string' },
       answers: { type: 'boolean' },
       help: { type: 'boolean' },
     },
@@ -208,6 +223,13 @@ async function main(): Promise<void> {
   }
 
   if (values.json) await writeFile(values.json, `${JSON.stringify(report, null, 2)}\n`);
+  if (values.save) {
+    const createdAt = new Date().toISOString();
+    const file = new URL(`${createdAt.slice(0, 19).replace(/[:T]/g, '-')}-${split}.json`, RUNS_DIR);
+    await mkdir(RUNS_DIR, { recursive: true });
+    await writeFile(file, `${JSON.stringify({ label: values.label ?? null, createdAt, commit: gitCommit(), ...report }, null, 2)}\n`);
+    console.log(`\nsaved ${fileURLToPath(file)}`);
+  }
   if (values['write-baseline']) {
     await writeFile(BASELINE_FILE, `${JSON.stringify(current, null, 2)}\n`);
     console.log('\nwrote evals/baseline.json');

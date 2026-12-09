@@ -1,0 +1,2004 @@
+{
+  "label": "phase 4 defaults",
+  "createdAt": "2026-12-09T16:35:19.125Z",
+  "commit": "b910d19",
+  "split": "all",
+  "retrieval": {
+    "keyword": {
+      "summary": {
+        "questions": 69,
+        "hitAt": {
+          "1": 0.333,
+          "3": 0.565,
+          "5": 0.638,
+          "8": 0.725
+        },
+        "mrr": 0.476,
+        "p50Ms": 3,
+        "p95Ms": 9
+      },
+      "results": [
+        {
+          "id": "fs-read-whole",
+          "question": "read an entire file into a string",
+          "rank": 2,
+          "ms": 102,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-access",
+          "question": "check whether my process is allowed to read a file",
+          "rank": 5,
+          "ms": 17,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-watch",
+          "question": "get notified when a file on disk changes",
+          "rank": null,
+          "ms": 9,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-mkdir",
+          "question": "create a folder and any missing parent folders",
+          "rank": 2,
+          "ms": 4,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options]) > options.detached"
+        },
+        {
+          "id": "fs-rm",
+          "question": "delete a directory and everything inside it",
+          "rank": null,
+          "ms": 2,
+          "top": "File system > Callback API > fs.mkdtemp(prefix[, options], callback)"
+        },
+        {
+          "id": "fs-lstat",
+          "question": "how is lstat different from stat for symbolic links",
+          "rank": 1,
+          "ms": 3,
+          "top": "File system > Callback API > fs.lstat(path[, options], callback)"
+        },
+        {
+          "id": "fs-copy",
+          "question": "copy a file to another path",
+          "rank": null,
+          "ms": 3,
+          "top": "File system > Notes > File paths > File URL paths > Platform-specific considerations"
+        },
+        {
+          "id": "fs-append",
+          "question": "add a line to the end of a log file without overwriting it",
+          "rank": null,
+          "ms": 8,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-flags",
+          "question": "what do the open flags like 'a+' and 'wx' mean",
+          "rank": 2,
+          "ms": 4,
+          "top": "File system > Common Objects > fs.constants > FS constants > File open constants"
+        },
+        {
+          "id": "fs-readdir",
+          "question": "list the names of the files in a folder",
+          "rank": null,
+          "ms": 6,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-read-stream",
+          "question": "read a huge file piece by piece instead of loading it all",
+          "rank": null,
+          "ms": 4,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-exists",
+          "question": "is there a synchronous way to test if a path exists",
+          "rank": 2,
+          "ms": 3,
+          "top": "Path > path.resolve([...paths])"
+        },
+        {
+          "id": "path-join",
+          "question": "combine several path segments using the platform separator",
+          "rank": 2,
+          "ms": 6,
+          "top": "Path > path.resolve([...paths])"
+        },
+        {
+          "id": "path-extname",
+          "question": "get the extension of a file name",
+          "rank": null,
+          "ms": 3,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "path-resolve",
+          "question": "turn a relative path into an absolute path",
+          "rank": 1,
+          "ms": 2,
+          "top": "Path > path.resolve([...paths])"
+        },
+        {
+          "id": "path-windows",
+          "question": "why do path results differ between Windows and Linux",
+          "rank": 2,
+          "ms": 2,
+          "top": "Path > path.resolve([...paths])"
+        },
+        {
+          "id": "events-once",
+          "question": "register a listener that runs a single time and is then removed",
+          "rank": 8,
+          "ms": 4,
+          "top": "Events > Class: EventEmitter > emitter.removeListener(eventName, listener)"
+        },
+        {
+          "id": "events-error",
+          "question": "what happens when an 'error' event is emitted and nobody listens for it",
+          "rank": 2,
+          "ms": 4,
+          "top": "Events > Class: EventEmitter > Event: 'newListener'"
+        },
+        {
+          "id": "events-leak",
+          "question": "warning: possible EventEmitter memory leak detected, too many listeners",
+          "rank": 7,
+          "ms": 9,
+          "top": "Process > Process events > Event: 'warning'"
+        },
+        {
+          "id": "events-remove",
+          "question": "stop listening to an event I subscribed to earlier",
+          "rank": 9,
+          "ms": 2,
+          "top": "Events > Class: EventEmitter > Event: 'newListener'"
+        },
+        {
+          "id": "events-promise",
+          "question": "await the next occurrence of an event as a promise",
+          "rank": 1,
+          "ms": 4,
+          "top": "Events > events.once(emitter, name[, options]) > Awaiting multiple events emitted on process.nextTick()"
+        },
+        {
+          "id": "stream-backpressure",
+          "question": "what should I do when write() returns false",
+          "rank": 1,
+          "ms": 3,
+          "top": "Stream > API for stream consumers > Writable streams > Class: stream.Writable > writable.write(chunk[, encoding][, callback])"
+        },
+        {
+          "id": "stream-hwm",
+          "question": "what does the highWaterMark option control",
+          "rank": 1,
+          "ms": 3,
+          "top": "Stream > Types of streams > Buffering"
+        },
+        {
+          "id": "stream-pipeline",
+          "question": "connect several streams so errors are forwarded and everything is cleaned up",
+          "rank": 6,
+          "ms": 5,
+          "top": "Stream > API for stream consumers > Writable streams > Class: stream.Writable > writable.destroy([error])"
+        },
+        {
+          "id": "stream-transform",
+          "question": "write my own stream that modifies data as it passes through",
+          "rank": null,
+          "ms": 4,
+          "top": "Stream > API for stream consumers > Readable streams > Class: stream.Readable > Event: 'data'"
+        },
+        {
+          "id": "stream-modes",
+          "question": "difference between paused mode and flowing mode",
+          "rank": 1,
+          "ms": 1,
+          "top": "Stream > API for stream consumers > Readable streams > Two reading modes"
+        },
+        {
+          "id": "stream-objects",
+          "question": "make a stream carry JavaScript objects instead of bytes",
+          "rank": 2,
+          "ms": 11,
+          "top": "Stream > API for stream consumers > stream.compose(...streams)"
+        },
+        {
+          "id": "stream-for-await",
+          "question": "consume a readable stream with a for await loop",
+          "rank": 4,
+          "ms": 3,
+          "top": "Stream > API for stream consumers > Readable streams > Class: stream.Readable > readable.wrap(stream)"
+        },
+        {
+          "id": "buffer-base64",
+          "question": "encode binary data as a base64 string",
+          "rank": 1,
+          "ms": 4,
+          "top": "Buffer > Buffers and character encodings"
+        },
+        {
+          "id": "buffer-alloc",
+          "question": "allocate a zero-filled buffer of a given size",
+          "rank": 1,
+          "ms": 6,
+          "top": "Buffer > Class: Buffer > Static method: Buffer.alloc(size[, fill[, encoding]])"
+        },
+        {
+          "id": "buffer-unsafe",
+          "question": "why is allocUnsafe faster and could it leak old memory",
+          "rank": 1,
+          "ms": 2,
+          "top": "Buffer > Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe() > What makes Buffer.allocUnsafe() and Buffer.allocUnsafeSlow() \"unsafe\"?"
+        },
+        {
+          "id": "buffer-compare",
+          "question": "check whether two buffers contain exactly the same bytes",
+          "rank": null,
+          "ms": 4,
+          "top": "Buffer > Class: Buffer > Static method: Buffer.from(buffer)"
+        },
+        {
+          "id": "buffer-int32",
+          "question": "read a signed 32-bit little-endian integer at an offset",
+          "rank": 4,
+          "ms": 5,
+          "top": "Buffer > Class: Buffer > buf.writeInt32LE(value[, offset])"
+        },
+        {
+          "id": "http-server",
+          "question": "start a web server that replies hello world",
+          "rank": 2,
+          "ms": 2,
+          "top": "Child process > Class: ChildProcess > subprocess.send(message[, sendHandle[, options]][, callback]) > Example: sending a server object"
+        },
+        {
+          "id": "http-timeout",
+          "question": "give up on an outgoing request if the server takes too long",
+          "rank": 9,
+          "ms": 3,
+          "top": "Child process > Class: ChildProcess > subprocess.send(message[, sendHandle[, options]][, callback]) > Example: sending a server object"
+        },
+        {
+          "id": "http-keepalive",
+          "question": "reuse TCP connections across many outgoing requests",
+          "rank": 1,
+          "ms": 2,
+          "top": "HTTP > Class: http.Agent"
+        },
+        {
+          "id": "http-header",
+          "question": "set the content-type header on a response",
+          "rank": 2,
+          "ms": 5,
+          "top": "HTTP > Class: http.OutgoingMessage > outgoingMessage.setHeaders(headers)"
+        },
+        {
+          "id": "http-status",
+          "question": "get the standard text for an HTTP status code like 404",
+          "rank": 1,
+          "ms": 4,
+          "top": "HTTP > http.STATUS_CODES"
+        },
+        {
+          "id": "http-get",
+          "question": "make a simple GET request and read the response body",
+          "rank": 9,
+          "ms": 3,
+          "top": "HTTP > Class: http.ClientRequest"
+        },
+        {
+          "id": "proc-env",
+          "question": "read environment variables",
+          "rank": null,
+          "ms": 1,
+          "top": "File system > Callback API > fs.readFile(path[, options], callback) > Performance Considerations"
+        },
+        {
+          "id": "proc-uncaught",
+          "question": "catch exceptions that nothing else handled before the process crashes",
+          "rank": 1,
+          "ms": 3,
+          "top": "Process > Process events > Event: 'uncaughtException'"
+        },
+        {
+          "id": "proc-exit",
+          "question": "end the program with a non-zero exit code",
+          "rank": 1,
+          "ms": 4,
+          "top": "Process > process.exit([code])"
+        },
+        {
+          "id": "proc-unhandled",
+          "question": "find out about promise rejections nobody handled",
+          "rank": 1,
+          "ms": 2,
+          "top": "Process > Process events > Event: 'unhandledRejection'"
+        },
+        {
+          "id": "proc-hrtime",
+          "question": "measure elapsed time in nanoseconds",
+          "rank": 1,
+          "ms": 1,
+          "top": "Process > process.hrtime([time])"
+        },
+        {
+          "id": "proc-argv",
+          "question": "get the command line arguments my script was started with",
+          "rank": 5,
+          "ms": 3,
+          "top": "Worker threads > Notes > Launching worker threads from preload scripts"
+        },
+        {
+          "id": "proc-sigint",
+          "question": "run cleanup code when the user presses Ctrl+C",
+          "rank": null,
+          "ms": 3,
+          "top": "Process > process.exit([code])"
+        },
+        {
+          "id": "proc-nexttick",
+          "question": "when should I use process.nextTick instead of queueMicrotask",
+          "rank": 1,
+          "ms": 9,
+          "top": "Process > process.nextTick(callback[, ...args]) > When to use queueMicrotask() vs. process.nextTick()"
+        },
+        {
+          "id": "proc-beforeexit",
+          "question": "schedule more work when the event loop is about to empty",
+          "rank": 1,
+          "ms": 2,
+          "top": "Process > Process events > Event: 'beforeExit'"
+        },
+        {
+          "id": "cp-exec",
+          "question": "run a shell command and capture its output",
+          "rank": 2,
+          "ms": 1,
+          "top": "Child process > Synchronous process creation > child_process.spawnSync(command[, args][, options])"
+        },
+        {
+          "id": "cp-spawn",
+          "question": "start a program without going through a shell",
+          "rank": 1,
+          "ms": 1,
+          "top": "Child process > Asynchronous process creation > child_process.execFile(file[, args][, options][, callback])"
+        },
+        {
+          "id": "cp-fork",
+          "question": "run another Node.js script and exchange messages with it",
+          "rank": 1,
+          "ms": 7,
+          "top": "Child process > Class: ChildProcess > subprocess.send(message[, sendHandle[, options]][, callback])"
+        },
+        {
+          "id": "cp-maxbuffer",
+          "question": "my child process output gets cut off when it is very large",
+          "rank": null,
+          "ms": 3,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options]) > options.detached"
+        },
+        {
+          "id": "cp-detached",
+          "question": "keep a child running after the parent exits",
+          "rank": 1,
+          "ms": 2,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options]) > options.detached"
+        },
+        {
+          "id": "worker-to-main",
+          "question": "send a result from a worker thread back to the main thread",
+          "rank": 3,
+          "ms": 2,
+          "top": "Worker threads > worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+        },
+        {
+          "id": "worker-data",
+          "question": "pass startup data into a new worker thread",
+          "rank": 1,
+          "ms": 4,
+          "top": "Worker threads > Class: Worker > new Worker(filename[, options])"
+        },
+        {
+          "id": "worker-channel",
+          "question": "create a two-way communication channel between threads",
+          "rank": 8,
+          "ms": 7,
+          "top": "Worker threads > Class: Worker"
+        },
+        {
+          "id": "crypto-uuid",
+          "question": "generate a random UUID",
+          "rank": 1,
+          "ms": 1,
+          "top": "Crypto > node:crypto module methods and properties > crypto.randomUUID([options])"
+        },
+        {
+          "id": "crypto-sha256",
+          "question": "compute the sha256 digest of a string",
+          "rank": 6,
+          "ms": 2,
+          "top": "Buffer > Class: Buffer > new Buffer(string[, encoding])"
+        },
+        {
+          "id": "crypto-password",
+          "question": "derive a key from a user password for storage",
+          "rank": 3,
+          "ms": 1,
+          "top": "Crypto > node:crypto module methods and properties > crypto.createPublicKey(key)"
+        },
+        {
+          "id": "crypto-timing",
+          "question": "compare two secret tokens without leaking timing information",
+          "rank": 3,
+          "ms": 3,
+          "top": "File system > Common Objects > Class: fs.Stats > Stat time values"
+        },
+        {
+          "id": "crypto-hmac",
+          "question": "sign a message with a shared secret key",
+          "rank": null,
+          "ms": 2,
+          "top": "Crypto > node:crypto module methods and properties > crypto.createPublicKey(key)"
+        },
+        {
+          "id": "crypto-aes",
+          "question": "encrypt data with AES using a key and an IV",
+          "rank": 3,
+          "ms": 4,
+          "top": "Crypto > node:crypto module methods and properties > crypto.publicDecrypt(key, buffer)"
+        },
+        {
+          "id": "url-query",
+          "question": "parse a URL and read one of its query string parameters",
+          "rank": 10,
+          "ms": 5,
+          "top": "URL > The WHATWG URL API > Class: URL > new URL(input[, base])"
+        },
+        {
+          "id": "url-file",
+          "question": "convert a file system path into a file:// URL",
+          "rank": 4,
+          "ms": 3,
+          "top": "File system > Notes > File paths > File URL paths > Platform-specific considerations"
+        },
+        {
+          "id": "url-to-path",
+          "question": "turn import.meta.url into a normal file path",
+          "rank": null,
+          "ms": 6,
+          "top": "File system > Notes > File paths > File URL paths > Platform-specific considerations"
+        },
+        {
+          "id": "timers-immediate",
+          "question": "run a callback right after I/O events in the current loop iteration",
+          "rank": 1,
+          "ms": 7,
+          "top": "Timers > Scheduling timers > setImmediate(callback[, ...args])"
+        },
+        {
+          "id": "timers-unref",
+          "question": "stop a pending timer from keeping the process alive",
+          "rank": null,
+          "ms": 2,
+          "top": "Child process > Asynchronous process creation > child_process.fork(modulePath[, args][, options])"
+        },
+        {
+          "id": "timers-sleep",
+          "question": "wait for a delay using await instead of a callback",
+          "rank": 6,
+          "ms": 4,
+          "top": "Timers > Scheduling timers > setTimeout(callback[, delay[, ...args]])"
+        },
+        {
+          "id": "timers-clear",
+          "question": "cancel a repeating interval",
+          "rank": 2,
+          "ms": 1,
+          "top": "Timers > Cancelling timers"
+        }
+      ]
+    },
+    "vector": {
+      "summary": {
+        "questions": 69,
+        "hitAt": {
+          "1": 0.522,
+          "3": 0.783,
+          "5": 0.855,
+          "8": 0.855
+        },
+        "mrr": 0.661,
+        "p50Ms": 13,
+        "p95Ms": 17
+      },
+      "results": [
+        {
+          "id": "fs-read-whole",
+          "question": "read an entire file into a string",
+          "rank": 2,
+          "ms": 211,
+          "top": "File system > Notes > File paths > String paths"
+        },
+        {
+          "id": "fs-access",
+          "question": "check whether my process is allowed to read a file",
+          "rank": 1,
+          "ms": 17,
+          "top": "File system > Callback API > fs.access(path[, mode], callback)"
+        },
+        {
+          "id": "fs-watch",
+          "question": "get notified when a file on disk changes",
+          "rank": 1,
+          "ms": 11,
+          "top": "File system > Callback API > fs.watch(filename[, options][, listener]) > Caveats > Availability"
+        },
+        {
+          "id": "fs-mkdir",
+          "question": "create a folder and any missing parent folders",
+          "rank": 1,
+          "ms": 13,
+          "top": "File system > Callback API > fs.mkdir(path[, options], callback)"
+        },
+        {
+          "id": "fs-rm",
+          "question": "delete a directory and everything inside it",
+          "rank": null,
+          "ms": 12,
+          "top": "File system > Callback API > fs.opendir(path[, options], callback)"
+        },
+        {
+          "id": "fs-lstat",
+          "question": "how is lstat different from stat for symbolic links",
+          "rank": 1,
+          "ms": 12,
+          "top": "File system > Callback API > fs.lstat(path[, options], callback)"
+        },
+        {
+          "id": "fs-copy",
+          "question": "copy a file to another path",
+          "rank": 1,
+          "ms": 13,
+          "top": "File system > Callback API > fs.cp(src, dest[, options], callback)"
+        },
+        {
+          "id": "fs-append",
+          "question": "add a line to the end of a log file without overwriting it",
+          "rank": null,
+          "ms": 15,
+          "top": "File system > Callback API > fs.createWriteStream(path[, options])"
+        },
+        {
+          "id": "fs-flags",
+          "question": "what do the open flags like 'a+' and 'wx' mean",
+          "rank": 1,
+          "ms": 13,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-readdir",
+          "question": "list the names of the files in a folder",
+          "rank": 2,
+          "ms": 13,
+          "top": "Buffer > Class: File > file.name"
+        },
+        {
+          "id": "fs-read-stream",
+          "question": "read a huge file piece by piece instead of loading it all",
+          "rank": 2,
+          "ms": 11,
+          "top": "File system > Callback API > fs.readFile(path[, options], callback) > Performance Considerations"
+        },
+        {
+          "id": "fs-exists",
+          "question": "is there a synchronous way to test if a path exists",
+          "rank": 1,
+          "ms": 14,
+          "top": "File system > Synchronous API > fs.existsSync(path)"
+        },
+        {
+          "id": "path-join",
+          "question": "combine several path segments using the platform separator",
+          "rank": 2,
+          "ms": 14,
+          "top": "Path > path.sep"
+        },
+        {
+          "id": "path-extname",
+          "question": "get the extension of a file name",
+          "rank": 3,
+          "ms": 16,
+          "top": "Buffer > Class: File > file.name"
+        },
+        {
+          "id": "path-resolve",
+          "question": "turn a relative path into an absolute path",
+          "rank": 1,
+          "ms": 11,
+          "top": "Path > path.resolve([...paths])"
+        },
+        {
+          "id": "path-windows",
+          "question": "why do path results differ between Windows and Linux",
+          "rank": 1,
+          "ms": 12,
+          "top": "Path > Windows vs. POSIX"
+        },
+        {
+          "id": "events-once",
+          "question": "register a listener that runs a single time and is then removed",
+          "rank": null,
+          "ms": 12,
+          "top": "Events > Class: EventEmitter > emitter.removeListener(eventName, listener)"
+        },
+        {
+          "id": "events-error",
+          "question": "what happens when an 'error' event is emitted and nobody listens for it",
+          "rank": 1,
+          "ms": 12,
+          "top": "Events > Error events"
+        },
+        {
+          "id": "events-leak",
+          "question": "warning: possible EventEmitter memory leak detected, too many listeners",
+          "rank": 1,
+          "ms": 13,
+          "top": "Events > Class: EventEmitter > emitter.setMaxListeners(n)"
+        },
+        {
+          "id": "events-remove",
+          "question": "stop listening to an event I subscribed to earlier",
+          "rank": 5,
+          "ms": 14,
+          "top": "Events > EventTarget and Event API > Class: Event > event.stopImmediatePropagation()"
+        },
+        {
+          "id": "events-promise",
+          "question": "await the next occurrence of an event as a promise",
+          "rank": 1,
+          "ms": 13,
+          "top": "Events > events.once(emitter, name[, options]) > Awaiting multiple events emitted on process.nextTick()"
+        },
+        {
+          "id": "stream-backpressure",
+          "question": "what should I do when write() returns false",
+          "rank": 1,
+          "ms": 12,
+          "top": "Stream > API for stream implementers > Implementing a writable stream > writable._write(chunk, encoding, callback)"
+        },
+        {
+          "id": "stream-hwm",
+          "question": "what does the highWaterMark option control",
+          "rank": 3,
+          "ms": 11,
+          "top": "Stream > API for stream consumers > Writable streams > Class: stream.Writable > writable.writableHighWaterMark"
+        },
+        {
+          "id": "stream-pipeline",
+          "question": "connect several streams so errors are forwarded and everything is cleaned up",
+          "rank": 4,
+          "ms": 13,
+          "top": "Stream > Types of streams > stream.finished(stream[, options])"
+        },
+        {
+          "id": "stream-transform",
+          "question": "write my own stream that modifies data as it passes through",
+          "rank": null,
+          "ms": 13,
+          "top": "Stream > API for stream consumers > Writable streams > Class: stream.Writable > writable.write(chunk[, encoding][, callback])"
+        },
+        {
+          "id": "stream-modes",
+          "question": "difference between paused mode and flowing mode",
+          "rank": 1,
+          "ms": 11,
+          "top": "Stream > API for stream consumers > Readable streams > Two reading modes"
+        },
+        {
+          "id": "stream-objects",
+          "question": "make a stream carry JavaScript objects instead of bytes",
+          "rank": 1,
+          "ms": 14,
+          "top": "Stream > Types of streams > Object mode"
+        },
+        {
+          "id": "stream-for-await",
+          "question": "consume a readable stream with a for await loop",
+          "rank": 1,
+          "ms": 13,
+          "top": "Stream > API for stream consumers > Readable streams > Class: stream.Readable > readable[Symbol.asyncIterator]()"
+        },
+        {
+          "id": "buffer-base64",
+          "question": "encode binary data as a base64 string",
+          "rank": 3,
+          "ms": 12,
+          "top": "Buffer > node:buffer module APIs > buffer.btoa(data)"
+        },
+        {
+          "id": "buffer-alloc",
+          "question": "allocate a zero-filled buffer of a given size",
+          "rank": 2,
+          "ms": 7,
+          "top": "Buffer > Class: Buffer > Static method: Buffer.allocUnsafeSlow(size)"
+        },
+        {
+          "id": "buffer-unsafe",
+          "question": "why is allocUnsafe faster and could it leak old memory",
+          "rank": 1,
+          "ms": 14,
+          "top": "Buffer > Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe() > What makes Buffer.allocUnsafe() and Buffer.allocUnsafeSlow() \"unsafe\"?"
+        },
+        {
+          "id": "buffer-compare",
+          "question": "check whether two buffers contain exactly the same bytes",
+          "rank": 1,
+          "ms": 15,
+          "top": "Buffer > Class: Buffer > buf.equals(otherBuffer)"
+        },
+        {
+          "id": "buffer-int32",
+          "question": "read a signed 32-bit little-endian integer at an offset",
+          "rank": 4,
+          "ms": 11,
+          "top": "Buffer > Class: Buffer > buf.readBigInt64LE([offset])"
+        },
+        {
+          "id": "http-server",
+          "question": "start a web server that replies hello world",
+          "rank": 2,
+          "ms": 17,
+          "top": "HTTP > http.get(url[, options][, callback])"
+        },
+        {
+          "id": "http-timeout",
+          "question": "give up on an outgoing request if the server takes too long",
+          "rank": 2,
+          "ms": 11,
+          "top": "HTTP > Class: http.Server > server.requestTimeout"
+        },
+        {
+          "id": "http-keepalive",
+          "question": "reuse TCP connections across many outgoing requests",
+          "rank": 3,
+          "ms": 13,
+          "top": "HTTP > Class: http.ClientRequest > request.reusedSocket"
+        },
+        {
+          "id": "http-header",
+          "question": "set the content-type header on a response",
+          "rank": 1,
+          "ms": 10,
+          "top": "HTTP > Class: http.ServerResponse > response.writeHead(statusCode[, statusMessage][, headers])"
+        },
+        {
+          "id": "http-status",
+          "question": "get the standard text for an HTTP status code like 404",
+          "rank": 1,
+          "ms": 12,
+          "top": "HTTP > http.STATUS_CODES"
+        },
+        {
+          "id": "http-get",
+          "question": "make a simple GET request and read the response body",
+          "rank": 1,
+          "ms": 14,
+          "top": "HTTP > http.get(url[, options][, callback])"
+        },
+        {
+          "id": "proc-env",
+          "question": "read environment variables",
+          "rank": 1,
+          "ms": 13,
+          "top": "Process > process.env"
+        },
+        {
+          "id": "proc-uncaught",
+          "question": "catch exceptions that nothing else handled before the process crashes",
+          "rank": 2,
+          "ms": 16,
+          "top": "Process > Process events > Event: 'uncaughtExceptionMonitor'"
+        },
+        {
+          "id": "proc-exit",
+          "question": "end the program with a non-zero exit code",
+          "rank": 1,
+          "ms": 11,
+          "top": "Process > process.exitCode"
+        },
+        {
+          "id": "proc-unhandled",
+          "question": "find out about promise rejections nobody handled",
+          "rank": 1,
+          "ms": 11,
+          "top": "Process > Process events > Event: 'rejectionHandled'"
+        },
+        {
+          "id": "proc-hrtime",
+          "question": "measure elapsed time in nanoseconds",
+          "rank": 1,
+          "ms": 15,
+          "top": "Process > process.hrtime([time])"
+        },
+        {
+          "id": "proc-argv",
+          "question": "get the command line arguments my script was started with",
+          "rank": 1,
+          "ms": 13,
+          "top": "Process > process.argv"
+        },
+        {
+          "id": "proc-sigint",
+          "question": "run cleanup code when the user presses Ctrl+C",
+          "rank": null,
+          "ms": 13,
+          "top": "Child process > Synchronous process creation > child_process.execSync(command[, options])"
+        },
+        {
+          "id": "proc-nexttick",
+          "question": "when should I use process.nextTick instead of queueMicrotask",
+          "rank": 1,
+          "ms": 12,
+          "top": "Process > process.nextTick(callback[, ...args]) > When to use queueMicrotask() vs. process.nextTick()"
+        },
+        {
+          "id": "proc-beforeexit",
+          "question": "schedule more work when the event loop is about to empty",
+          "rank": null,
+          "ms": 13,
+          "top": "Worker threads > Class: Worker > worker.performance > performance.eventLoopUtilization([utilization1[, utilization2]])"
+        },
+        {
+          "id": "cp-exec",
+          "question": "run a shell command and capture its output",
+          "rank": 2,
+          "ms": 14,
+          "top": "Child process > Asynchronous process creation > child_process.execFile(file[, args][, options][, callback])"
+        },
+        {
+          "id": "cp-spawn",
+          "question": "start a program without going through a shell",
+          "rank": 1,
+          "ms": 14,
+          "top": "Child process > Asynchronous process creation > child_process.execFile(file[, args][, options][, callback])"
+        },
+        {
+          "id": "cp-fork",
+          "question": "run another Node.js script and exchange messages with it",
+          "rank": 2,
+          "ms": 11,
+          "top": "Process > process.send(message[, sendHandle[, options]][, callback])"
+        },
+        {
+          "id": "cp-maxbuffer",
+          "question": "my child process output gets cut off when it is very large",
+          "rank": 10,
+          "ms": 14,
+          "top": "Child process > Synchronous process creation > child_process.execSync(command[, options])"
+        },
+        {
+          "id": "cp-detached",
+          "question": "keep a child running after the parent exits",
+          "rank": 1,
+          "ms": 7,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options]) > options.detached"
+        },
+        {
+          "id": "worker-to-main",
+          "question": "send a result from a worker thread back to the main thread",
+          "rank": null,
+          "ms": 10,
+          "top": "Worker threads > Class: Worker > worker.postMessage(value[, transferList])"
+        },
+        {
+          "id": "worker-data",
+          "question": "pass startup data into a new worker thread",
+          "rank": 1,
+          "ms": 13,
+          "top": "Worker threads > Class: Worker > new Worker(filename[, options])"
+        },
+        {
+          "id": "worker-channel",
+          "question": "create a two-way communication channel between threads",
+          "rank": 2,
+          "ms": 17,
+          "top": "Worker threads > Class: Worker"
+        },
+        {
+          "id": "crypto-uuid",
+          "question": "generate a random UUID",
+          "rank": 1,
+          "ms": 10,
+          "top": "Crypto > node:crypto module methods and properties > crypto.randomUUID([options])"
+        },
+        {
+          "id": "crypto-sha256",
+          "question": "compute the sha256 digest of a string",
+          "rank": 1,
+          "ms": 12,
+          "top": "Crypto > Class: Hash > hash.digest([encoding])"
+        },
+        {
+          "id": "crypto-password",
+          "question": "derive a key from a user password for storage",
+          "rank": 1,
+          "ms": 23,
+          "top": "Crypto > node:crypto module methods and properties > crypto.pbkdf2(password, salt, iterations, keylen, digest, callback)"
+        },
+        {
+          "id": "crypto-timing",
+          "question": "compare two secret tokens without leaking timing information",
+          "rank": 1,
+          "ms": 16,
+          "top": "Crypto > node:crypto module methods and properties > crypto.timingSafeEqual(a, b)"
+        },
+        {
+          "id": "crypto-hmac",
+          "question": "sign a message with a shared secret key",
+          "rank": null,
+          "ms": 12,
+          "top": "Crypto > Class: ECDH > ecdh.setPublicKey(publicKey[, encoding])"
+        },
+        {
+          "id": "crypto-aes",
+          "question": "encrypt data with AES using a key and an IV",
+          "rank": 2,
+          "ms": 14,
+          "top": "Crypto > node:crypto module methods and properties > crypto.createDecipheriv(algorithm, key, iv[, options])"
+        },
+        {
+          "id": "url-query",
+          "question": "parse a URL and read one of its query string parameters",
+          "rank": 4,
+          "ms": 13,
+          "top": "URL > Legacy URL API > url.parse(urlString[, parseQueryString[, slashesDenoteHost]])"
+        },
+        {
+          "id": "url-file",
+          "question": "convert a file system path into a file:// URL",
+          "rank": 1,
+          "ms": 13,
+          "top": "URL > The WHATWG URL API > url.pathToFileURL(path[, options])"
+        },
+        {
+          "id": "url-to-path",
+          "question": "turn import.meta.url into a normal file path",
+          "rank": 2,
+          "ms": 14,
+          "top": "URL > The WHATWG URL API > url.pathToFileURL(path[, options])"
+        },
+        {
+          "id": "timers-immediate",
+          "question": "run a callback right after I/O events in the current loop iteration",
+          "rank": 5,
+          "ms": 17,
+          "top": "Process > process.nextTick(callback[, ...args])"
+        },
+        {
+          "id": "timers-unref",
+          "question": "stop a pending timer from keeping the process alive",
+          "rank": null,
+          "ms": 8,
+          "top": "Timers > Class: Immediate > immediate[Symbol.dispose]()"
+        },
+        {
+          "id": "timers-sleep",
+          "question": "wait for a delay using await instead of a callback",
+          "rank": 2,
+          "ms": 11,
+          "top": "Timers > Scheduling timers > setTimeout(callback[, delay[, ...args]])"
+        },
+        {
+          "id": "timers-clear",
+          "question": "cancel a repeating interval",
+          "rank": 1,
+          "ms": 11,
+          "top": "Timers > Cancelling timers > clearInterval(timeout)"
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "questions": 69,
+        "hitAt": {
+          "1": 0.594,
+          "3": 0.812,
+          "5": 0.841,
+          "8": 0.884
+        },
+        "mrr": 0.707,
+        "p50Ms": 14,
+        "p95Ms": 19
+      },
+      "results": [
+        {
+          "id": "fs-read-whole",
+          "question": "read an entire file into a string",
+          "rank": 1,
+          "ms": 20,
+          "top": "File system > Callback API > fs.readFile(path[, options], callback) > Performance Considerations"
+        },
+        {
+          "id": "fs-access",
+          "question": "check whether my process is allowed to read a file",
+          "rank": 2,
+          "ms": 15,
+          "top": "Process > process.permission > process.permission.has(scope[, reference])"
+        },
+        {
+          "id": "fs-watch",
+          "question": "get notified when a file on disk changes",
+          "rank": 1,
+          "ms": 14,
+          "top": "File system > Callback API > fs.watchFile(filename[, options], listener)"
+        },
+        {
+          "id": "fs-mkdir",
+          "question": "create a folder and any missing parent folders",
+          "rank": 1,
+          "ms": 12,
+          "top": "File system > Callback API > fs.mkdir(path[, options], callback)"
+        },
+        {
+          "id": "fs-rm",
+          "question": "delete a directory and everything inside it",
+          "rank": null,
+          "ms": 13,
+          "top": "File system > Callback API > fs.opendir(path[, options], callback)"
+        },
+        {
+          "id": "fs-lstat",
+          "question": "how is lstat different from stat for symbolic links",
+          "rank": 1,
+          "ms": 13,
+          "top": "File system > Callback API > fs.lstat(path[, options], callback)"
+        },
+        {
+          "id": "fs-copy",
+          "question": "copy a file to another path",
+          "rank": 1,
+          "ms": 14,
+          "top": "File system > Promises API > fsPromises.copyFile(src, dest[, mode])"
+        },
+        {
+          "id": "fs-append",
+          "question": "add a line to the end of a log file without overwriting it",
+          "rank": 3,
+          "ms": 19,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-flags",
+          "question": "what do the open flags like 'a+' and 'wx' mean",
+          "rank": 1,
+          "ms": 14,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-readdir",
+          "question": "list the names of the files in a folder",
+          "rank": 2,
+          "ms": 14,
+          "top": "File system > Notes > File paths > File URL paths > Platform-specific considerations"
+        },
+        {
+          "id": "fs-read-stream",
+          "question": "read a huge file piece by piece instead of loading it all",
+          "rank": 6,
+          "ms": 19,
+          "top": "File system > Callback API > fs.readFile(path[, options], callback) > Performance Considerations"
+        },
+        {
+          "id": "fs-exists",
+          "question": "is there a synchronous way to test if a path exists",
+          "rank": 1,
+          "ms": 14,
+          "top": "File system > Callback API > fs.exists(path, callback)"
+        },
+        {
+          "id": "path-join",
+          "question": "combine several path segments using the platform separator",
+          "rank": 1,
+          "ms": 18,
+          "top": "Path > path.join([...paths])"
+        },
+        {
+          "id": "path-extname",
+          "question": "get the extension of a file name",
+          "rank": null,
+          "ms": 14,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "path-resolve",
+          "question": "turn a relative path into an absolute path",
+          "rank": 1,
+          "ms": 12,
+          "top": "Path > path.resolve([...paths])"
+        },
+        {
+          "id": "path-windows",
+          "question": "why do path results differ between Windows and Linux",
+          "rank": 1,
+          "ms": 15,
+          "top": "Path > Windows vs. POSIX"
+        },
+        {
+          "id": "events-once",
+          "question": "register a listener that runs a single time and is then removed",
+          "rank": 6,
+          "ms": 15,
+          "top": "Events > Class: EventEmitter > emitter.removeListener(eventName, listener)"
+        },
+        {
+          "id": "events-error",
+          "question": "what happens when an 'error' event is emitted and nobody listens for it",
+          "rank": 1,
+          "ms": 15,
+          "top": "Events > Error events"
+        },
+        {
+          "id": "events-leak",
+          "question": "warning: possible EventEmitter memory leak detected, too many listeners",
+          "rank": 1,
+          "ms": 15,
+          "top": "Events > events.defaultMaxListeners"
+        },
+        {
+          "id": "events-remove",
+          "question": "stop listening to an event I subscribed to earlier",
+          "rank": 1,
+          "ms": 13,
+          "top": "Events > Class: EventEmitter > emitter.removeListener(eventName, listener)"
+        },
+        {
+          "id": "events-promise",
+          "question": "await the next occurrence of an event as a promise",
+          "rank": 1,
+          "ms": 12,
+          "top": "Events > events.once(emitter, name[, options]) > Awaiting multiple events emitted on process.nextTick()"
+        },
+        {
+          "id": "stream-backpressure",
+          "question": "what should I do when write() returns false",
+          "rank": 2,
+          "ms": 13,
+          "top": "Stream > API for stream implementers > Implementing a writable stream > new stream.Writable([options])"
+        },
+        {
+          "id": "stream-hwm",
+          "question": "what does the highWaterMark option control",
+          "rank": 2,
+          "ms": 14,
+          "top": "Stream > API for stream implementers > Implementing a duplex stream > new stream.Duplex(options)"
+        },
+        {
+          "id": "stream-pipeline",
+          "question": "connect several streams so errors are forwarded and everything is cleaned up",
+          "rank": 2,
+          "ms": 15,
+          "top": "Stream > API for stream consumers > stream.finished(stream[, options], callback)"
+        },
+        {
+          "id": "stream-transform",
+          "question": "write my own stream that modifies data as it passes through",
+          "rank": 6,
+          "ms": 14,
+          "top": "Stream > API for stream consumers > Writable streams > Class: stream.Writable > writable.write(chunk[, encoding][, callback])"
+        },
+        {
+          "id": "stream-modes",
+          "question": "difference between paused mode and flowing mode",
+          "rank": 1,
+          "ms": 12,
+          "top": "Stream > API for stream consumers > Readable streams > Two reading modes"
+        },
+        {
+          "id": "stream-objects",
+          "question": "make a stream carry JavaScript objects instead of bytes",
+          "rank": 1,
+          "ms": 26,
+          "top": "Stream > Types of streams > Object mode"
+        },
+        {
+          "id": "stream-for-await",
+          "question": "consume a readable stream with a for await loop",
+          "rank": 1,
+          "ms": 14,
+          "top": "Stream > API for stream consumers > Readable streams > Class: stream.Readable > readable[Symbol.asyncIterator]()"
+        },
+        {
+          "id": "buffer-base64",
+          "question": "encode binary data as a base64 string",
+          "rank": 1,
+          "ms": 15,
+          "top": "Buffer > Buffers and character encodings"
+        },
+        {
+          "id": "buffer-alloc",
+          "question": "allocate a zero-filled buffer of a given size",
+          "rank": 1,
+          "ms": 15,
+          "top": "Buffer > Class: Buffer > Static method: Buffer.alloc(size[, fill[, encoding]])"
+        },
+        {
+          "id": "buffer-unsafe",
+          "question": "why is allocUnsafe faster and could it leak old memory",
+          "rank": 1,
+          "ms": 11,
+          "top": "Buffer > Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe() > What makes Buffer.allocUnsafe() and Buffer.allocUnsafeSlow() \"unsafe\"?"
+        },
+        {
+          "id": "buffer-compare",
+          "question": "check whether two buffers contain exactly the same bytes",
+          "rank": 1,
+          "ms": 17,
+          "top": "Buffer > Class: Buffer > buf.equals(otherBuffer)"
+        },
+        {
+          "id": "buffer-int32",
+          "question": "read a signed 32-bit little-endian integer at an offset",
+          "rank": 3,
+          "ms": 14,
+          "top": "Buffer > Class: Buffer > buf.readBigInt64LE([offset])"
+        },
+        {
+          "id": "http-server",
+          "question": "start a web server that replies hello world",
+          "rank": 1,
+          "ms": 15,
+          "top": "HTTP > http.createServer([options][, requestListener])"
+        },
+        {
+          "id": "http-timeout",
+          "question": "give up on an outgoing request if the server takes too long",
+          "rank": 4,
+          "ms": 14,
+          "top": "HTTP > Class: http.Server > server.requestTimeout"
+        },
+        {
+          "id": "http-keepalive",
+          "question": "reuse TCP connections across many outgoing requests",
+          "rank": 1,
+          "ms": 15,
+          "top": "HTTP > Class: http.Agent > new Agent([options])"
+        },
+        {
+          "id": "http-header",
+          "question": "set the content-type header on a response",
+          "rank": 1,
+          "ms": 14,
+          "top": "HTTP > Class: http.ServerResponse > response.setHeader(name, value)"
+        },
+        {
+          "id": "http-status",
+          "question": "get the standard text for an HTTP status code like 404",
+          "rank": 1,
+          "ms": 14,
+          "top": "HTTP > http.STATUS_CODES"
+        },
+        {
+          "id": "http-get",
+          "question": "make a simple GET request and read the response body",
+          "rank": 2,
+          "ms": 15,
+          "top": "HTTP > Class: http.ClientRequest"
+        },
+        {
+          "id": "proc-env",
+          "question": "read environment variables",
+          "rank": 10,
+          "ms": 11,
+          "top": "Child process > "
+        },
+        {
+          "id": "proc-uncaught",
+          "question": "catch exceptions that nothing else handled before the process crashes",
+          "rank": 2,
+          "ms": 15,
+          "top": "Process > Process events > Event: 'uncaughtExceptionMonitor'"
+        },
+        {
+          "id": "proc-exit",
+          "question": "end the program with a non-zero exit code",
+          "rank": 1,
+          "ms": 15,
+          "top": "Process > process.exit([code])"
+        },
+        {
+          "id": "proc-unhandled",
+          "question": "find out about promise rejections nobody handled",
+          "rank": 1,
+          "ms": 12,
+          "top": "Process > Process events > Event: 'rejectionHandled'"
+        },
+        {
+          "id": "proc-hrtime",
+          "question": "measure elapsed time in nanoseconds",
+          "rank": 1,
+          "ms": 11,
+          "top": "Process > process.hrtime([time])"
+        },
+        {
+          "id": "proc-argv",
+          "question": "get the command line arguments my script was started with",
+          "rank": 1,
+          "ms": 18,
+          "top": "Process > process.argv"
+        },
+        {
+          "id": "proc-sigint",
+          "question": "run cleanup code when the user presses Ctrl+C",
+          "rank": null,
+          "ms": 13,
+          "top": "Child process > Class: ChildProcess > Event: 'close'"
+        },
+        {
+          "id": "proc-nexttick",
+          "question": "when should I use process.nextTick instead of queueMicrotask",
+          "rank": 1,
+          "ms": 16,
+          "top": "Process > process.nextTick(callback[, ...args]) > When to use queueMicrotask() vs. process.nextTick()"
+        },
+        {
+          "id": "proc-beforeexit",
+          "question": "schedule more work when the event loop is about to empty",
+          "rank": 4,
+          "ms": 13,
+          "top": "Events > Handling events only once"
+        },
+        {
+          "id": "cp-exec",
+          "question": "run a shell command and capture its output",
+          "rank": 3,
+          "ms": 11,
+          "top": "Child process > Synchronous process creation > child_process.spawnSync(command[, args][, options])"
+        },
+        {
+          "id": "cp-spawn",
+          "question": "start a program without going through a shell",
+          "rank": 1,
+          "ms": 15,
+          "top": "Child process > Asynchronous process creation > child_process.execFile(file[, args][, options][, callback])"
+        },
+        {
+          "id": "cp-fork",
+          "question": "run another Node.js script and exchange messages with it",
+          "rank": 1,
+          "ms": 18,
+          "top": "Child process > Class: ChildProcess > subprocess.send(message[, sendHandle[, options]][, callback])"
+        },
+        {
+          "id": "cp-maxbuffer",
+          "question": "my child process output gets cut off when it is very large",
+          "rank": null,
+          "ms": 14,
+          "top": "Child process > Synchronous process creation > child_process.execSync(command[, options])"
+        },
+        {
+          "id": "cp-detached",
+          "question": "keep a child running after the parent exits",
+          "rank": 1,
+          "ms": 12,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options]) > options.detached"
+        },
+        {
+          "id": "worker-to-main",
+          "question": "send a result from a worker thread back to the main thread",
+          "rank": 2,
+          "ms": 13,
+          "top": "Worker threads > worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+        },
+        {
+          "id": "worker-data",
+          "question": "pass startup data into a new worker thread",
+          "rank": 1,
+          "ms": 16,
+          "top": "Worker threads > Class: Worker > new Worker(filename[, options])"
+        },
+        {
+          "id": "worker-channel",
+          "question": "create a two-way communication channel between threads",
+          "rank": 2,
+          "ms": 17,
+          "top": "Worker threads > Class: Worker"
+        },
+        {
+          "id": "crypto-uuid",
+          "question": "generate a random UUID",
+          "rank": 1,
+          "ms": 14,
+          "top": "Crypto > node:crypto module methods and properties > crypto.randomUUID([options])"
+        },
+        {
+          "id": "crypto-sha256",
+          "question": "compute the sha256 digest of a string",
+          "rank": 1,
+          "ms": 13,
+          "top": "Crypto > node:crypto module methods and properties > crypto.hash(algorithm, data[, outputEncoding])"
+        },
+        {
+          "id": "crypto-password",
+          "question": "derive a key from a user password for storage",
+          "rank": 1,
+          "ms": 15,
+          "top": "Crypto > node:crypto module methods and properties > crypto.pbkdf2(password, salt, iterations, keylen, digest, callback)"
+        },
+        {
+          "id": "crypto-timing",
+          "question": "compare two secret tokens without leaking timing information",
+          "rank": 1,
+          "ms": 16,
+          "top": "Crypto > node:crypto module methods and properties > crypto.timingSafeEqual(a, b)"
+        },
+        {
+          "id": "crypto-hmac",
+          "question": "sign a message with a shared secret key",
+          "rank": null,
+          "ms": 17,
+          "top": "Crypto > Class: Sign"
+        },
+        {
+          "id": "crypto-aes",
+          "question": "encrypt data with AES using a key and an IV",
+          "rank": 1,
+          "ms": 16,
+          "top": "Crypto > Class: Cipher"
+        },
+        {
+          "id": "url-query",
+          "question": "parse a URL and read one of its query string parameters",
+          "rank": 3,
+          "ms": 15,
+          "top": "URL > Legacy URL API > url.parse(urlString[, parseQueryString[, slashesDenoteHost]])"
+        },
+        {
+          "id": "url-file",
+          "question": "convert a file system path into a file:// URL",
+          "rank": 1,
+          "ms": 18,
+          "top": "URL > The WHATWG URL API > url.pathToFileURL(path[, options])"
+        },
+        {
+          "id": "url-to-path",
+          "question": "turn import.meta.url into a normal file path",
+          "rank": null,
+          "ms": 15,
+          "top": "File system > Notes > File paths > File URL paths > Platform-specific considerations"
+        },
+        {
+          "id": "timers-immediate",
+          "question": "run a callback right after I/O events in the current loop iteration",
+          "rank": 2,
+          "ms": 17,
+          "top": "Process > process.nextTick(callback[, ...args])"
+        },
+        {
+          "id": "timers-unref",
+          "question": "stop a pending timer from keeping the process alive",
+          "rank": null,
+          "ms": 13,
+          "top": "Process > Process events > Event: 'beforeExit'"
+        },
+        {
+          "id": "timers-sleep",
+          "question": "wait for a delay using await instead of a callback",
+          "rank": 3,
+          "ms": 17,
+          "top": "Timers > Scheduling timers > setTimeout(callback[, delay[, ...args]])"
+        },
+        {
+          "id": "timers-clear",
+          "question": "cancel a repeating interval",
+          "rank": 1,
+          "ms": 10,
+          "top": "Timers > Cancelling timers > clearInterval(timeout)"
+        }
+      ]
+    },
+    "hybrid+rerank": {
+      "summary": {
+        "questions": 69,
+        "hitAt": {
+          "1": 0.565,
+          "3": 0.754,
+          "5": 0.855,
+          "8": 0.884
+        },
+        "mrr": 0.671,
+        "p50Ms": 788,
+        "p95Ms": 1331
+      },
+      "results": [
+        {
+          "id": "fs-read-whole",
+          "question": "read an entire file into a string",
+          "rank": 1,
+          "ms": 1081,
+          "top": "File system > Promises API > Class: FileHandle > filehandle.readFile(options)"
+        },
+        {
+          "id": "fs-access",
+          "question": "check whether my process is allowed to read a file",
+          "rank": 3,
+          "ms": 889,
+          "top": "Process > process.permission > process.permission.has(scope[, reference])"
+        },
+        {
+          "id": "fs-watch",
+          "question": "get notified when a file on disk changes",
+          "rank": 1,
+          "ms": 691,
+          "top": "File system > Callback API > fs.watchFile(filename[, options], listener)"
+        },
+        {
+          "id": "fs-mkdir",
+          "question": "create a folder and any missing parent folders",
+          "rank": 3,
+          "ms": 871,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options]) > options.stdio"
+        },
+        {
+          "id": "fs-rm",
+          "question": "delete a directory and everything inside it",
+          "rank": null,
+          "ms": 751,
+          "top": "File system > Callback API > fs.unlink(path, callback)"
+        },
+        {
+          "id": "fs-lstat",
+          "question": "how is lstat different from stat for symbolic links",
+          "rank": 1,
+          "ms": 786,
+          "top": "File system > Promises API > fsPromises.lstat(path[, options])"
+        },
+        {
+          "id": "fs-copy",
+          "question": "copy a file to another path",
+          "rank": 1,
+          "ms": 736,
+          "top": "File system > Promises API > fsPromises.cp(src, dest[, options])"
+        },
+        {
+          "id": "fs-append",
+          "question": "add a line to the end of a log file without overwriting it",
+          "rank": null,
+          "ms": 788,
+          "top": "File system > Callback API > fs.createWriteStream(path[, options])"
+        },
+        {
+          "id": "fs-flags",
+          "question": "what do the open flags like 'a+' and 'wx' mean",
+          "rank": 1,
+          "ms": 760,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-readdir",
+          "question": "list the names of the files in a folder",
+          "rank": 1,
+          "ms": 695,
+          "top": "File system > Promises API > fsPromises.readdir(path[, options])"
+        },
+        {
+          "id": "fs-read-stream",
+          "question": "read a huge file piece by piece instead of loading it all",
+          "rank": 3,
+          "ms": 833,
+          "top": "Stream > API for stream consumers > Readable streams > Class: stream.Readable > readable.read([size])"
+        },
+        {
+          "id": "fs-exists",
+          "question": "is there a synchronous way to test if a path exists",
+          "rank": 1,
+          "ms": 724,
+          "top": "File system > Synchronous API > fs.existsSync(path)"
+        },
+        {
+          "id": "path-join",
+          "question": "combine several path segments using the platform separator",
+          "rank": 1,
+          "ms": 760,
+          "top": "Path > path.join([...paths])"
+        },
+        {
+          "id": "path-extname",
+          "question": "get the extension of a file name",
+          "rank": 7,
+          "ms": 806,
+          "top": "Buffer > Class: File > file.name"
+        },
+        {
+          "id": "path-resolve",
+          "question": "turn a relative path into an absolute path",
+          "rank": 2,
+          "ms": 824,
+          "top": "File system > Notes > File paths > String paths"
+        },
+        {
+          "id": "path-windows",
+          "question": "why do path results differ between Windows and Linux",
+          "rank": 1,
+          "ms": 793,
+          "top": "Path > Windows vs. POSIX"
+        },
+        {
+          "id": "events-once",
+          "question": "register a listener that runs a single time and is then removed",
+          "rank": 4,
+          "ms": 787,
+          "top": "Events > Class: EventEmitter > emitter.removeListener(eventName, listener)"
+        },
+        {
+          "id": "events-error",
+          "question": "what happens when an 'error' event is emitted and nobody listens for it",
+          "rank": 1,
+          "ms": 786,
+          "top": "Events > Error events"
+        },
+        {
+          "id": "events-leak",
+          "question": "warning: possible EventEmitter memory leak detected, too many listeners",
+          "rank": 1,
+          "ms": 726,
+          "top": "Events > Class: EventEmitter > emitter.setMaxListeners(n)"
+        },
+        {
+          "id": "events-remove",
+          "question": "stop listening to an event I subscribed to earlier",
+          "rank": null,
+          "ms": 734,
+          "top": "Events > events.addAbortListener(signal, listener)"
+        },
+        {
+          "id": "events-promise",
+          "question": "await the next occurrence of an event as a promise",
+          "rank": 1,
+          "ms": 774,
+          "top": "Events > events.once(emitter, name[, options]) > Awaiting multiple events emitted on process.nextTick()"
+        },
+        {
+          "id": "stream-backpressure",
+          "question": "what should I do when write() returns false",
+          "rank": 1,
+          "ms": 973,
+          "top": "Stream > API for stream consumers > Writable streams > Class: stream.Writable > Event: 'drain'"
+        },
+        {
+          "id": "stream-hwm",
+          "question": "what does the highWaterMark option control",
+          "rank": 1,
+          "ms": 783,
+          "top": "Stream > Types of streams > Buffering"
+        },
+        {
+          "id": "stream-pipeline",
+          "question": "connect several streams so errors are forwarded and everything is cleaned up",
+          "rank": 1,
+          "ms": 764,
+          "top": "Stream > API for stream consumers > stream.pipeline(streams, callback)"
+        },
+        {
+          "id": "stream-transform",
+          "question": "write my own stream that modifies data as it passes through",
+          "rank": null,
+          "ms": 836,
+          "top": "Stream > API for stream implementers > Implementing a writable stream > new stream.Writable([options])"
+        },
+        {
+          "id": "stream-modes",
+          "question": "difference between paused mode and flowing mode",
+          "rank": 1,
+          "ms": 759,
+          "top": "Stream > API for stream consumers > Readable streams > Two reading modes"
+        },
+        {
+          "id": "stream-objects",
+          "question": "make a stream carry JavaScript objects instead of bytes",
+          "rank": 1,
+          "ms": 1339,
+          "top": "Stream > Types of streams > Object mode"
+        },
+        {
+          "id": "stream-for-await",
+          "question": "consume a readable stream with a for await loop",
+          "rank": 1,
+          "ms": 1584,
+          "top": "Stream > API for stream consumers > Readable streams > Class: stream.Readable > readable[Symbol.asyncIterator]()"
+        },
+        {
+          "id": "buffer-base64",
+          "question": "encode binary data as a base64 string",
+          "rank": 3,
+          "ms": 794,
+          "top": "Buffer > node:buffer module APIs > buffer.atob(data)"
+        },
+        {
+          "id": "buffer-alloc",
+          "question": "allocate a zero-filled buffer of a given size",
+          "rank": 2,
+          "ms": 773,
+          "top": "Buffer > Class: Buffer > Static method: Buffer.allocUnsafeSlow(size)"
+        },
+        {
+          "id": "buffer-unsafe",
+          "question": "why is allocUnsafe faster and could it leak old memory",
+          "rank": 1,
+          "ms": 790,
+          "top": "Buffer > Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe() > What makes Buffer.allocUnsafe() and Buffer.allocUnsafeSlow() \"unsafe\"?"
+        },
+        {
+          "id": "buffer-compare",
+          "question": "check whether two buffers contain exactly the same bytes",
+          "rank": 1,
+          "ms": 1193,
+          "top": "Buffer > Class: Buffer > buf.equals(otherBuffer)"
+        },
+        {
+          "id": "buffer-int32",
+          "question": "read a signed 32-bit little-endian integer at an offset",
+          "rank": 1,
+          "ms": 1421,
+          "top": "Buffer > Class: Buffer > buf.readInt32LE([offset])"
+        },
+        {
+          "id": "http-server",
+          "question": "start a web server that replies hello world",
+          "rank": 2,
+          "ms": 1331,
+          "top": "HTTP > http.get(url[, options][, callback])"
+        },
+        {
+          "id": "http-timeout",
+          "question": "give up on an outgoing request if the server takes too long",
+          "rank": null,
+          "ms": 799,
+          "top": "HTTP > Class: http.Server > server.requestTimeout"
+        },
+        {
+          "id": "http-keepalive",
+          "question": "reuse TCP connections across many outgoing requests",
+          "rank": 1,
+          "ms": 707,
+          "top": "HTTP > Class: http.Agent"
+        },
+        {
+          "id": "http-header",
+          "question": "set the content-type header on a response",
+          "rank": 1,
+          "ms": 732,
+          "top": "HTTP > Class: http.ServerResponse > response.setHeader(name, value)"
+        },
+        {
+          "id": "http-status",
+          "question": "get the standard text for an HTTP status code like 404",
+          "rank": 1,
+          "ms": 686,
+          "top": "HTTP > http.STATUS_CODES"
+        },
+        {
+          "id": "http-get",
+          "question": "make a simple GET request and read the response body",
+          "rank": 4,
+          "ms": 776,
+          "top": "HTTP > Class: http.ServerResponse > response.write(chunk[, encoding][, callback])"
+        },
+        {
+          "id": "proc-env",
+          "question": "read environment variables",
+          "rank": 4,
+          "ms": 992,
+          "top": "Child process > "
+        },
+        {
+          "id": "proc-uncaught",
+          "question": "catch exceptions that nothing else handled before the process crashes",
+          "rank": 2,
+          "ms": 926,
+          "top": "Process > Process events > Event: 'uncaughtExceptionMonitor'"
+        },
+        {
+          "id": "proc-exit",
+          "question": "end the program with a non-zero exit code",
+          "rank": 4,
+          "ms": 972,
+          "top": "Child process > Synchronous process creation > child_process.execFileSync(file[, args][, options])"
+        },
+        {
+          "id": "proc-unhandled",
+          "question": "find out about promise rejections nobody handled",
+          "rank": 1,
+          "ms": 819,
+          "top": "Process > Process events > Event: 'unhandledRejection'"
+        },
+        {
+          "id": "proc-hrtime",
+          "question": "measure elapsed time in nanoseconds",
+          "rank": 1,
+          "ms": 828,
+          "top": "Process > process.hrtime([time])"
+        },
+        {
+          "id": "proc-argv",
+          "question": "get the command line arguments my script was started with",
+          "rank": 1,
+          "ms": 991,
+          "top": "Process > process.argv"
+        },
+        {
+          "id": "proc-sigint",
+          "question": "run cleanup code when the user presses Ctrl+C",
+          "rank": null,
+          "ms": 858,
+          "top": "Child process > Class: ChildProcess > Event: 'exit'"
+        },
+        {
+          "id": "proc-nexttick",
+          "question": "when should I use process.nextTick instead of queueMicrotask",
+          "rank": 1,
+          "ms": 695,
+          "top": "Process > process.nextTick(callback[, ...args]) > When to use queueMicrotask() vs. process.nextTick()"
+        },
+        {
+          "id": "proc-beforeexit",
+          "question": "schedule more work when the event loop is about to empty",
+          "rank": 1,
+          "ms": 717,
+          "top": "Process > Process events > Event: 'beforeExit'"
+        },
+        {
+          "id": "cp-exec",
+          "question": "run a shell command and capture its output",
+          "rank": 3,
+          "ms": 756,
+          "top": "Child process > Asynchronous process creation > child_process.execFile(file[, args][, options][, callback])"
+        },
+        {
+          "id": "cp-spawn",
+          "question": "start a program without going through a shell",
+          "rank": 1,
+          "ms": 681,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options])"
+        },
+        {
+          "id": "cp-fork",
+          "question": "run another Node.js script and exchange messages with it",
+          "rank": 3,
+          "ms": 761,
+          "top": "Worker threads > Class: MessagePort > port.start()"
+        },
+        {
+          "id": "cp-maxbuffer",
+          "question": "my child process output gets cut off when it is very large",
+          "rank": 5,
+          "ms": 789,
+          "top": "Child process > Synchronous process creation > child_process.execSync(command[, options])"
+        },
+        {
+          "id": "cp-detached",
+          "question": "keep a child running after the parent exits",
+          "rank": 1,
+          "ms": 857,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options]) > options.detached"
+        },
+        {
+          "id": "worker-to-main",
+          "question": "send a result from a worker thread back to the main thread",
+          "rank": 4,
+          "ms": 777,
+          "top": "Worker threads > worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+        },
+        {
+          "id": "worker-data",
+          "question": "pass startup data into a new worker thread",
+          "rank": 2,
+          "ms": 745,
+          "top": "Worker threads > worker.getEnvironmentData(key)"
+        },
+        {
+          "id": "worker-channel",
+          "question": "create a two-way communication channel between threads",
+          "rank": 2,
+          "ms": 808,
+          "top": "Worker threads > Class: Worker"
+        },
+        {
+          "id": "crypto-uuid",
+          "question": "generate a random UUID",
+          "rank": 1,
+          "ms": 702,
+          "top": "Crypto > node:crypto module methods and properties > crypto.randomUUID([options])"
+        },
+        {
+          "id": "crypto-sha256",
+          "question": "compute the sha256 digest of a string",
+          "rank": 1,
+          "ms": 739,
+          "top": "Crypto > node:crypto module methods and properties > crypto.createHash(algorithm[, options])"
+        },
+        {
+          "id": "crypto-password",
+          "question": "derive a key from a user password for storage",
+          "rank": 1,
+          "ms": 704,
+          "top": "Crypto > node:crypto module methods and properties > crypto.pbkdf2Sync(password, salt, iterations, keylen, digest)"
+        },
+        {
+          "id": "crypto-timing",
+          "question": "compare two secret tokens without leaking timing information",
+          "rank": 1,
+          "ms": 734,
+          "top": "Crypto > node:crypto module methods and properties > crypto.timingSafeEqual(a, b)"
+        },
+        {
+          "id": "crypto-hmac",
+          "question": "sign a message with a shared secret key",
+          "rank": null,
+          "ms": 735,
+          "top": "Crypto > Class: ECDH > ecdh.setPublicKey(publicKey[, encoding])"
+        },
+        {
+          "id": "crypto-aes",
+          "question": "encrypt data with AES using a key and an IV",
+          "rank": 4,
+          "ms": 736,
+          "top": "Crypto > Class: Decipher"
+        },
+        {
+          "id": "url-query",
+          "question": "parse a URL and read one of its query string parameters",
+          "rank": 1,
+          "ms": 898,
+          "top": "URL > The WHATWG URL API > Class: URLSearchParams > new URLSearchParams(string)"
+        },
+        {
+          "id": "url-file",
+          "question": "convert a file system path into a file:// URL",
+          "rank": 1,
+          "ms": 810,
+          "top": "URL > The WHATWG URL API > url.pathToFileURL(path[, options])"
+        },
+        {
+          "id": "url-to-path",
+          "question": "turn import.meta.url into a normal file path",
+          "rank": 1,
+          "ms": 887,
+          "top": "URL > The WHATWG URL API > url.fileURLToPath(url[, options])"
+        },
+        {
+          "id": "timers-immediate",
+          "question": "run a callback right after I/O events in the current loop iteration",
+          "rank": 1,
+          "ms": 848,
+          "top": "Timers > Scheduling timers > setImmediate(callback[, ...args])"
+        },
+        {
+          "id": "timers-unref",
+          "question": "stop a pending timer from keeping the process alive",
+          "rank": null,
+          "ms": 808,
+          "top": "Timers > Cancelling timers"
+        },
+        {
+          "id": "timers-sleep",
+          "question": "wait for a delay using await instead of a callback",
+          "rank": 3,
+          "ms": 885,
+          "top": "Timers > Scheduling timers > setInterval(callback[, delay[, ...args]])"
+        },
+        {
+          "id": "timers-clear",
+          "question": "cancel a repeating interval",
+          "rank": 7,
+          "ms": 838,
+          "top": "Timers > Timers Promises API > timersPromises.setInterval([delay[, value[, options]]])"
+        }
+      ]
+    }
+  }
+}
