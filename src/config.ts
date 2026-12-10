@@ -19,6 +19,12 @@ function effort(): Effort {
   return raw as Effort;
 }
 
+function provider(): 'api' | 'cli' {
+  const raw = process.env.ANSWER_PROVIDER || 'api';
+  if (raw !== 'api' && raw !== 'cli') throw new Error(`ANSWER_PROVIDER must be api or cli, got "${raw}"`);
+  return raw;
+}
+
 function int(name: string, fallback: number, min = 1): number {
   const raw = process.env[name];
   if (raw === undefined || raw === '') return fallback;
@@ -43,6 +49,9 @@ export const config = {
   // uncached answer is a paid Claude call, so set it before exposing the API.
   answerToken: process.env.ANSWER_TOKEN || undefined,
   answerModel: process.env.ANSWER_MODEL || 'claude-opus-5-5',
+  // api: the Anthropic API (ANTHROPIC_API_KEY). cli: the Claude Code CLI signed in on this
+  // machine, for local use on a Claude subscription.
+  answerProvider: provider(),
   answerEffort: effort(),
   // Cosine similarity a new question needs to an answered one before the cache
   // checks whether both retrieve the same passages.

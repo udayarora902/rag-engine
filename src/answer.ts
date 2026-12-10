@@ -75,7 +75,11 @@ export type CreateMessage = (params: MessageCreateParamsNonStreaming) => Promise
 
 let client: Anthropic | undefined;
 
-const defaultCreate: CreateMessage = (params) => {
+const defaultCreate: CreateMessage = async (params) => {
+  if (config.answerProvider === 'cli') {
+    const { createMessageViaCli } = await import('./claude-cli.ts');
+    return createMessageViaCli(params);
+  }
   // Created on first use, so the rest of the API runs without Claude credentials.
   client ??= new Anthropic({ timeout: 60_000 });
   return client.beta.messages.create(params);
@@ -145,7 +149,8 @@ export function formatAnswer(message: BetaMessage, passages: SearchResult[]): { 
     // Markers go after the cited words but before any trailing whitespace.
     const markers = cited.map((s) => `[${s.n}]`).join('');
     const [, body = '', trailing = ''] = /^([\s\S]*?)(\s*)$/.exec(block.text) ?? [];
-    text += body + markers + trailing;
+    // After a closing code fence the markers go on their own line, so the fence still closes.
+    text += body + (markers && body.endsWith('```') ? `\n${markers}` : markers) + trailing;
   }
   return { text: text.trim(), sources };
 }
