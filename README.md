@@ -111,6 +111,12 @@ curl -H 'content-type: application/json' \
      http://127.0.0.1:3000/v1/answers
 ```
 
+**Without an API key.** On your own machine, `ANSWER_PROVIDER=cli` sends answers through the [Claude Code](https://claude.com/claude-code) CLI you're signed in to, so they run on your Claude subscription. It calls `claude -p` with no tools, settings or MCP servers. The CLI can't return citations itself, so Claude returns its quotes as JSON, and any quote the cited passage doesn't contain is dropped. It adds a few seconds per answer. Use it locally only: everyone who reaches the API would be spending your subscription.
+
+```bash
+ANSWER_PROVIDER=cli npm start
+```
+
 ```
 question ──► hybrid search ──► rerank ──► Claude ──► answer with [1] [2] citations
               30 candidates     top 8      cites the passages it used
@@ -216,6 +222,7 @@ All settings are environment variables; see [`.env.example`](.env.example).
 | `MAX_CHUNKS_PER_DOCUMENT` | `5000` | Larger documents fail with a clear error instead of running for hours |
 | `ANTHROPIC_API_KEY` | unset | Needed only for answers |
 | `ANSWER_TOKEN` | unset | When set, `POST /v1/answers` needs `Authorization: Bearer <token>`. Set it before exposing the API. |
+| `ANSWER_PROVIDER` | `api` | `cli` answers through the signed-in Claude Code CLI instead of the API, for local use |
 | `ANSWER_MODEL` | `claude-opus-5-5` | |
 | `ANSWER_EFFORT` | `medium` | `low`, `medium`, `high`, `xhigh` or `max`: how much Claude thinks before answering |
 | `CACHE_SIMILARITY` | `0.9` | How close a reworded question must be before the cache compares passages |
