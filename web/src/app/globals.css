@@ -1086,3 +1086,8 @@ a.btn {
     grid-template-columns: minmax(0, 1fr) 56px 64px;
   }
 }
+
+/* Focus moves here so screen readers read the answer; it is not a control, so no ring. */
+.result:focus {
+  outline: none;
+}
