@@ -10,7 +10,8 @@ RAG Engine is built in the open, one phase at a time. Each phase is measured bef
 | 2. Hybrid search | Keyword and vector search combined into one ranking | Done |
 | 3. Answers | Reranking, answers from Claude with numbered citations, and a semantic cache | Done |
 | 4. Evals | A labelled question set, retrieval and citation scores, and a baseline that catches regressions | Done |
-| 5. UI | Ask, ingest and compare eval runs in the browser | Next |
+| 5. UI | Ask, ingest and compare eval runs in the browser | Done |
+| 6. Live demo | Hosted Postgres with pgvector, the API and the UI online | Next |
 
 ## What phase 1 does
 
@@ -186,7 +187,24 @@ What the numbers showed:
 
 That is one Claude call per question, roughly $1 to $3 for the whole set (an estimate from the cost above). It is tested against a stand-in for Claude. It has not yet been run against the real API, so there are no answer scores here yet.
 
-## Configuration
+## Web UI
+
+![An answer with its first source highlighted in the margin](web/public/og.png)
+
+```bash
+npm start                     # the API, on 127.0.0.1:3000
+npm run worker                # reads documents you add
+cd web && npm install && npm run build && npm start   # the UI, on http://127.0.0.1:4400
+```
+
+The UI lives in [`web/`](web) (Next.js). It talks to the API through its own `/api/rag` path, so the browser never needs CORS. Set `RAG_API_URL` before `npm run build` if the API isn't on `http://127.0.0.1:3000`.
+
+- **Ask.** The answer is set as reading text, and each source sits in the margin beside it. Pointing at a citation, or tapping it on a phone, highlights the exact sentences that source was quoted for. If the server has no Claude credentials, or Claude is busy, it shows what search found instead of an error.
+- **Documents.** Add a URL or upload a file and watch it go from queued to ready.
+- **Evals.** The scores of every retriever from the latest saved run, a question-by-question comparison of any two retrievers, and a comparison between runs. Save a run with `npm run eval -- --split all --save --label "what changed"`; the page reads `evals/runs/` when the UI is built.
+
+The design notes are in [`web/DESIGN.md`](web/DESIGN.md). Every page was checked in a production build at desktop and phone widths: no console errors, no axe accessibility violations, every keyboard focus stop visible, and layout shift under 0.02.
+
 
 All settings are environment variables; see [`.env.example`](.env.example).
 
