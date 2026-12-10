@@ -21,6 +21,14 @@ const passage = (chunkId: number, heading: string): SearchResult => ({
 const passages = [passage(11, 'Buffering'), passage(12, 'Backpressure'), passage(13, 'Piping')];
 
 describe('formatAnswer', () => {
+  it('puts markers on their own line after a closing code fence, so the fence still closes', () => {
+    const { text } = formatAnswer(message([
+      { text: 'Like this:\n\n```js\nwriter.once("drain", write);\n```', cite: [{ source: 'chunk:12' }] },
+      { text: '\n\nDone.' },
+    ]), passages);
+    assert.equal(text, 'Like this:\n\n```js\nwriter.once("drain", write);\n```\n[1]\n\nDone.');
+  });
+
   it('numbers sources in order of first citation and puts markers before trailing space', () => {
     const { text, sources } = formatAnswer(message([
       { text: 'Writes are buffered ', cite: [{ source: 'chunk:12', text: 'buffered' }] },

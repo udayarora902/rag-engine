@@ -583,6 +583,26 @@ code {
   margin: 0.6em 0;
 }
 
+.answer-code {
+  margin: 0.9em 0;
+}
+
+.answer-code pre {
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 16px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+.answer-code figcaption {
+  font-size: 18px;
+  line-height: 1;
+  margin-top: 4px;
+}
+
 .cite {
   position: relative;
   font-family: var(--sans);

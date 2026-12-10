@@ -38,29 +38,49 @@ function inline(text: string, props: Props, key: string): ReactNode[] {
 }
 
 /**
- * Claude is asked for plain prose, but short lists happen. Blank lines split paragraphs;
- * runs of "- " or "1. " lines become lists.
+ * Claude is asked for plain prose, but short lists and code examples happen. Fenced code
+ * becomes a code block (with the markers that cite it underneath), blank lines split
+ * paragraphs, and runs of "- " or "1. " lines become lists.
  */
 export function AnswerText(props: Props) {
-  const blocks = props.text.trim().split(/\n{2,}/);
+  const parts = props.text.trim().split(/(```[\w-]*\n[\s\S]*?```\n?(?:\[\d+\])*)/g);
   return (
     <>
-      {blocks.map((block, b) => {
-        const lines = block.split('\n');
-        const bullet = lines.every((l) => /^\s*[-*]\s+/.test(l));
-        const numbered = lines.every((l) => /^\s*\d+[.)]\s+/.test(l));
-        if (lines.length > 1 && (bullet || numbered)) {
-          const Tag = numbered ? 'ol' : 'ul';
+      {parts.map((part, p) => {
+        const fence = part.match(/^```([\w-]*)\n([\s\S]*?)```\n?((?:\[\d+\])*)$/);
+        if (fence) {
           return (
-            <Tag key={b}>
-              {lines.map((l, i) => (
-                <li key={i}>{inline(l.replace(/^\s*(?:[-*]|\d+[.)])\s+/, ''), props, `${b}-${i}`)}</li>
-              ))}
-            </Tag>
+            <figure key={p} className="answer-code">
+              <pre>
+                <code data-lang={fence[1] || undefined}>{fence[2]!.replace(/\n$/, '')}</code>
+              </pre>
+              {fence[3] && <figcaption>{inline(fence[3], props, `${p}-c`)}</figcaption>}
+            </figure>
           );
         }
-        return <p key={b}>{inline(block.replace(/\n/g, ' '), props, String(b))}</p>;
+        return prose(part, props, String(p));
       })}
     </>
   );
+}
+
+function prose(text: string, props: Props, key: string) {
+  const blocks = text.trim().split(/\n{2,}/).filter(Boolean);
+  return blocks.map((block, b) => {
+    const lines = block.split('\n');
+    const bullet = lines.every((l) => /^\s*[-*]\s+/.test(l));
+    const numbered = lines.every((l) => /^\s*\d+[.)]\s+/.test(l));
+    const k = `${key}-${b}`;
+    if (lines.length > 1 && (bullet || numbered)) {
+      const Tag = numbered ? 'ol' : 'ul';
+      return (
+        <Tag key={k}>
+          {lines.map((l, i) => (
+            <li key={i}>{inline(l.replace(/^\s*(?:[-*]|\d+[.)])\s+/, ''), props, `${k}-${i}`)}</li>
+          ))}
+        </Tag>
+      );
+    }
+    return <p key={k}>{inline(block.replace(/\n/g, ' '), props, k)}</p>;
+  });
 }
