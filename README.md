@@ -197,7 +197,22 @@ What the numbers showed:
 - the share of all citations that point at a right section;
 - how many unanswerable questions Claude declined, citing nothing.
 
-That is one Claude call per question, roughly $1 to $3 for the whole set (an estimate from the cost above). It is tested against a stand-in for Claude. It has not yet been run against the real API, so there are no answer scores here yet.
+That is one Claude call per question, roughly $1 to $3 for the whole set through the API (an estimate from the cost above), or nothing extra on a Claude subscription with `ANSWER_PROVIDER=cli`.
+
+Test split, run on December 11, 2026 with Claude Opus 5.5 through the Claude Code CLI ([saved run](evals/runs/2026-12-11-08-42-47-test.json)):
+
+| | Result |
+|---|---|
+| Answerable questions answered with citations | 34 of 34 (100%) |
+| Answers citing at least one right section | 31 of 34 (91.2%) |
+| Citations that point at a right section | 61.2% |
+| Unanswerable questions declined with no citations | 1 of 3 |
+| Errors | 0 |
+
+- **Grounding is high.** 91.2% of answers cite a section the question was labelled with, close to the 91.2% of questions whose right section reaches Claude at all (hybrid + rerank, top 8). Claude rarely misses a right passage it was given.
+- **Precision is lower on purpose.** Answers usually cite two to four passages, and the extra ones are often related sections (a sibling method, an event the API emits) that the labels don't name. A citation outside the labels is not necessarily wrong.
+- **All three unanswerable questions were refused.** Each answer opens by saying the documents don't cover it ("Your documents don't explain how to set memory limits on a Kubernetes pod"). In two of them Claude then points to the nearest Node.js passages, such as Worker `resourceLimits`, and cites them, so the strict metric counts them as answered. Read by hand, none of the three invents an answer.
+- The CLI reports no token counts, so the run shows 0 tokens.
 
 ## Web UI
 

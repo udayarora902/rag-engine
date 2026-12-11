@@ -1,0 +1,3073 @@
+{
+  "label": "answers via Claude Code CLI, phase 6",
+  "createdAt": "2026-12-11T08:42:47.054Z",
+  "commit": "7749cfc",
+  "split": "test",
+  "retrieval": {
+    "keyword": {
+      "summary": {
+        "questions": 34,
+        "hitAt": {
+          "1": 0.324,
+          "3": 0.559,
+          "5": 0.647,
+          "8": 0.765
+        },
+        "mrr": 0.469,
+        "p50Ms": 4,
+        "p95Ms": 13
+      },
+      "results": [
+        {
+          "id": "fs-access",
+          "question": "check whether my process is allowed to read a file",
+          "rank": 5,
+          "ms": 28,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-mkdir",
+          "question": "create a folder and any missing parent folders",
+          "rank": 2,
+          "ms": 5,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options]) > options.detached"
+        },
+        {
+          "id": "fs-lstat",
+          "question": "how is lstat different from stat for symbolic links",
+          "rank": 1,
+          "ms": 5,
+          "top": "File system > Callback API > fs.lstat(path[, options], callback)"
+        },
+        {
+          "id": "fs-append",
+          "question": "add a line to the end of a log file without overwriting it",
+          "rank": null,
+          "ms": 13,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-readdir",
+          "question": "list the names of the files in a folder",
+          "rank": null,
+          "ms": 6,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-exists",
+          "question": "is there a synchronous way to test if a path exists",
+          "rank": 2,
+          "ms": 3,
+          "top": "Path > path.resolve([...paths])"
+        },
+        {
+          "id": "path-extname",
+          "question": "get the extension of a file name",
+          "rank": null,
+          "ms": 5,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "path-windows",
+          "question": "why do path results differ between Windows and Linux",
+          "rank": 2,
+          "ms": 3,
+          "top": "Path > path.resolve([...paths])"
+        },
+        {
+          "id": "events-error",
+          "question": "what happens when an 'error' event is emitted and nobody listens for it",
+          "rank": 2,
+          "ms": 6,
+          "top": "Events > Class: EventEmitter > Event: 'newListener'"
+        },
+        {
+          "id": "events-remove",
+          "question": "stop listening to an event I subscribed to earlier",
+          "rank": 9,
+          "ms": 3,
+          "top": "Events > Class: EventEmitter > Event: 'newListener'"
+        },
+        {
+          "id": "stream-backpressure",
+          "question": "what should I do when write() returns false",
+          "rank": 1,
+          "ms": 4,
+          "top": "Stream > API for stream consumers > Writable streams > Class: stream.Writable > writable.write(chunk[, encoding][, callback])"
+        },
+        {
+          "id": "stream-pipeline",
+          "question": "connect several streams so errors are forwarded and everything is cleaned up",
+          "rank": 6,
+          "ms": 6,
+          "top": "Stream > API for stream consumers > Writable streams > Class: stream.Writable > writable.destroy([error])"
+        },
+        {
+          "id": "stream-modes",
+          "question": "difference between paused mode and flowing mode",
+          "rank": 1,
+          "ms": 2,
+          "top": "Stream > API for stream consumers > Readable streams > Two reading modes"
+        },
+        {
+          "id": "stream-for-await",
+          "question": "consume a readable stream with a for await loop",
+          "rank": 4,
+          "ms": 4,
+          "top": "Stream > API for stream consumers > Readable streams > Class: stream.Readable > readable.wrap(stream)"
+        },
+        {
+          "id": "buffer-alloc",
+          "question": "allocate a zero-filled buffer of a given size",
+          "rank": 1,
+          "ms": 10,
+          "top": "Buffer > Class: Buffer > Static method: Buffer.alloc(size[, fill[, encoding]])"
+        },
+        {
+          "id": "buffer-compare",
+          "question": "check whether two buffers contain exactly the same bytes",
+          "rank": null,
+          "ms": 7,
+          "top": "Buffer > Class: Buffer > Static method: Buffer.from(buffer)"
+        },
+        {
+          "id": "http-server",
+          "question": "start a web server that replies hello world",
+          "rank": 2,
+          "ms": 4,
+          "top": "Child process > Class: ChildProcess > subprocess.send(message[, sendHandle[, options]][, callback]) > Example: sending a server object"
+        },
+        {
+          "id": "http-keepalive",
+          "question": "reuse TCP connections across many outgoing requests",
+          "rank": 1,
+          "ms": 3,
+          "top": "HTTP > Class: http.Agent"
+        },
+        {
+          "id": "http-status",
+          "question": "get the standard text for an HTTP status code like 404",
+          "rank": 1,
+          "ms": 6,
+          "top": "HTTP > http.STATUS_CODES"
+        },
+        {
+          "id": "proc-env",
+          "question": "read environment variables",
+          "rank": null,
+          "ms": 2,
+          "top": "File system > Callback API > fs.readFile(path[, options], callback) > Performance Considerations"
+        },
+        {
+          "id": "proc-exit",
+          "question": "end the program with a non-zero exit code",
+          "rank": 1,
+          "ms": 5,
+          "top": "Process > process.exit([code])"
+        },
+        {
+          "id": "proc-hrtime",
+          "question": "measure elapsed time in nanoseconds",
+          "rank": 1,
+          "ms": 2,
+          "top": "Process > process.hrtime([time])"
+        },
+        {
+          "id": "proc-sigint",
+          "question": "run cleanup code when the user presses Ctrl+C",
+          "rank": null,
+          "ms": 3,
+          "top": "Process > process.exit([code])"
+        },
+        {
+          "id": "proc-beforeexit",
+          "question": "schedule more work when the event loop is about to empty",
+          "rank": 1,
+          "ms": 3,
+          "top": "Process > Process events > Event: 'beforeExit'"
+        },
+        {
+          "id": "cp-spawn",
+          "question": "start a program without going through a shell",
+          "rank": 1,
+          "ms": 2,
+          "top": "Child process > Asynchronous process creation > child_process.execFile(file[, args][, options][, callback])"
+        },
+        {
+          "id": "cp-maxbuffer",
+          "question": "my child process output gets cut off when it is very large",
+          "rank": null,
+          "ms": 4,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options]) > options.detached"
+        },
+        {
+          "id": "worker-to-main",
+          "question": "send a result from a worker thread back to the main thread",
+          "rank": 3,
+          "ms": 2,
+          "top": "Worker threads > worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+        },
+        {
+          "id": "worker-channel",
+          "question": "create a two-way communication channel between threads",
+          "rank": 8,
+          "ms": 4,
+          "top": "Worker threads > Class: Worker"
+        },
+        {
+          "id": "crypto-sha256",
+          "question": "compute the sha256 digest of a string",
+          "rank": 6,
+          "ms": 3,
+          "top": "Buffer > Class: Buffer > new Buffer(string[, encoding])"
+        },
+        {
+          "id": "crypto-timing",
+          "question": "compare two secret tokens without leaking timing information",
+          "rank": 3,
+          "ms": 3,
+          "top": "File system > Common Objects > Class: fs.Stats > Stat time values"
+        },
+        {
+          "id": "crypto-aes",
+          "question": "encrypt data with AES using a key and an IV",
+          "rank": 3,
+          "ms": 4,
+          "top": "Crypto > node:crypto module methods and properties > crypto.publicDecrypt(key, buffer)"
+        },
+        {
+          "id": "url-file",
+          "question": "convert a file system path into a file:// URL",
+          "rank": 4,
+          "ms": 3,
+          "top": "File system > Notes > File paths > File URL paths > Platform-specific considerations"
+        },
+        {
+          "id": "timers-immediate",
+          "question": "run a callback right after I/O events in the current loop iteration",
+          "rank": 1,
+          "ms": 6,
+          "top": "Timers > Scheduling timers > setImmediate(callback[, ...args])"
+        },
+        {
+          "id": "timers-sleep",
+          "question": "wait for a delay using await instead of a callback",
+          "rank": 6,
+          "ms": 4,
+          "top": "Timers > Scheduling timers > setTimeout(callback[, delay[, ...args]])"
+        }
+      ]
+    },
+    "vector": {
+      "summary": {
+        "questions": 34,
+        "hitAt": {
+          "1": 0.529,
+          "3": 0.765,
+          "5": 0.853,
+          "8": 0.853
+        },
+        "mrr": 0.659,
+        "p50Ms": 10,
+        "p95Ms": 16
+      },
+      "results": [
+        {
+          "id": "fs-access",
+          "question": "check whether my process is allowed to read a file",
+          "rank": 1,
+          "ms": 232,
+          "top": "File system > Callback API > fs.access(path[, mode], callback)"
+        },
+        {
+          "id": "fs-mkdir",
+          "question": "create a folder and any missing parent folders",
+          "rank": 1,
+          "ms": 10,
+          "top": "File system > Callback API > fs.mkdir(path[, options], callback)"
+        },
+        {
+          "id": "fs-lstat",
+          "question": "how is lstat different from stat for symbolic links",
+          "rank": 1,
+          "ms": 10,
+          "top": "File system > Callback API > fs.lstat(path[, options], callback)"
+        },
+        {
+          "id": "fs-append",
+          "question": "add a line to the end of a log file without overwriting it",
+          "rank": null,
+          "ms": 10,
+          "top": "File system > Callback API > fs.createWriteStream(path[, options])"
+        },
+        {
+          "id": "fs-readdir",
+          "question": "list the names of the files in a folder",
+          "rank": 2,
+          "ms": 11,
+          "top": "Buffer > Class: File > file.name"
+        },
+        {
+          "id": "fs-exists",
+          "question": "is there a synchronous way to test if a path exists",
+          "rank": 1,
+          "ms": 16,
+          "top": "File system > Synchronous API > fs.existsSync(path)"
+        },
+        {
+          "id": "path-extname",
+          "question": "get the extension of a file name",
+          "rank": 3,
+          "ms": 10,
+          "top": "Buffer > Class: File > file.name"
+        },
+        {
+          "id": "path-windows",
+          "question": "why do path results differ between Windows and Linux",
+          "rank": 1,
+          "ms": 10,
+          "top": "Path > Windows vs. POSIX"
+        },
+        {
+          "id": "events-error",
+          "question": "what happens when an 'error' event is emitted and nobody listens for it",
+          "rank": 1,
+          "ms": 10,
+          "top": "Events > Error events"
+        },
+        {
+          "id": "events-remove",
+          "question": "stop listening to an event I subscribed to earlier",
+          "rank": 5,
+          "ms": 9,
+          "top": "Events > EventTarget and Event API > Class: Event > event.stopImmediatePropagation()"
+        },
+        {
+          "id": "stream-backpressure",
+          "question": "what should I do when write() returns false",
+          "rank": 1,
+          "ms": 11,
+          "top": "Stream > API for stream implementers > Implementing a writable stream > writable._write(chunk, encoding, callback)"
+        },
+        {
+          "id": "stream-pipeline",
+          "question": "connect several streams so errors are forwarded and everything is cleaned up",
+          "rank": 4,
+          "ms": 10,
+          "top": "Stream > Types of streams > stream.finished(stream[, options])"
+        },
+        {
+          "id": "stream-modes",
+          "question": "difference between paused mode and flowing mode",
+          "rank": 1,
+          "ms": 11,
+          "top": "Stream > API for stream consumers > Readable streams > Two reading modes"
+        },
+        {
+          "id": "stream-for-await",
+          "question": "consume a readable stream with a for await loop",
+          "rank": 1,
+          "ms": 10,
+          "top": "Stream > API for stream consumers > Readable streams > Class: stream.Readable > readable[Symbol.asyncIterator]()"
+        },
+        {
+          "id": "buffer-alloc",
+          "question": "allocate a zero-filled buffer of a given size",
+          "rank": 2,
+          "ms": 9,
+          "top": "Buffer > Class: Buffer > Static method: Buffer.allocUnsafeSlow(size)"
+        },
+        {
+          "id": "buffer-compare",
+          "question": "check whether two buffers contain exactly the same bytes",
+          "rank": 1,
+          "ms": 11,
+          "top": "Buffer > Class: Buffer > buf.equals(otherBuffer)"
+        },
+        {
+          "id": "http-server",
+          "question": "start a web server that replies hello world",
+          "rank": 2,
+          "ms": 9,
+          "top": "HTTP > http.get(url[, options][, callback])"
+        },
+        {
+          "id": "http-keepalive",
+          "question": "reuse TCP connections across many outgoing requests",
+          "rank": 3,
+          "ms": 11,
+          "top": "HTTP > Class: http.ClientRequest > request.reusedSocket"
+        },
+        {
+          "id": "http-status",
+          "question": "get the standard text for an HTTP status code like 404",
+          "rank": 1,
+          "ms": 9,
+          "top": "HTTP > http.STATUS_CODES"
+        },
+        {
+          "id": "proc-env",
+          "question": "read environment variables",
+          "rank": 1,
+          "ms": 9,
+          "top": "Process > process.env"
+        },
+        {
+          "id": "proc-exit",
+          "question": "end the program with a non-zero exit code",
+          "rank": 1,
+          "ms": 10,
+          "top": "Process > process.exitCode"
+        },
+        {
+          "id": "proc-hrtime",
+          "question": "measure elapsed time in nanoseconds",
+          "rank": 1,
+          "ms": 11,
+          "top": "Process > process.hrtime([time])"
+        },
+        {
+          "id": "proc-sigint",
+          "question": "run cleanup code when the user presses Ctrl+C",
+          "rank": null,
+          "ms": 14,
+          "top": "Child process > Synchronous process creation > child_process.execSync(command[, options])"
+        },
+        {
+          "id": "proc-beforeexit",
+          "question": "schedule more work when the event loop is about to empty",
+          "rank": null,
+          "ms": 9,
+          "top": "Worker threads > Class: Worker > worker.performance > performance.eventLoopUtilization([utilization1[, utilization2]])"
+        },
+        {
+          "id": "cp-spawn",
+          "question": "start a program without going through a shell",
+          "rank": 1,
+          "ms": 10,
+          "top": "Child process > Asynchronous process creation > child_process.execFile(file[, args][, options][, callback])"
+        },
+        {
+          "id": "cp-maxbuffer",
+          "question": "my child process output gets cut off when it is very large",
+          "rank": 10,
+          "ms": 11,
+          "top": "Child process > Synchronous process creation > child_process.execSync(command[, options])"
+        },
+        {
+          "id": "worker-to-main",
+          "question": "send a result from a worker thread back to the main thread",
+          "rank": null,
+          "ms": 9,
+          "top": "Worker threads > Class: Worker > worker.postMessage(value[, transferList])"
+        },
+        {
+          "id": "worker-channel",
+          "question": "create a two-way communication channel between threads",
+          "rank": 2,
+          "ms": 10,
+          "top": "Worker threads > Class: Worker"
+        },
+        {
+          "id": "crypto-sha256",
+          "question": "compute the sha256 digest of a string",
+          "rank": 1,
+          "ms": 10,
+          "top": "Crypto > Class: Hash > hash.digest([encoding])"
+        },
+        {
+          "id": "crypto-timing",
+          "question": "compare two secret tokens without leaking timing information",
+          "rank": 1,
+          "ms": 11,
+          "top": "Crypto > node:crypto module methods and properties > crypto.timingSafeEqual(a, b)"
+        },
+        {
+          "id": "crypto-aes",
+          "question": "encrypt data with AES using a key and an IV",
+          "rank": 2,
+          "ms": 11,
+          "top": "Crypto > node:crypto module methods and properties > crypto.createDecipheriv(algorithm, key, iv[, options])"
+        },
+        {
+          "id": "url-file",
+          "question": "convert a file system path into a file:// URL",
+          "rank": 1,
+          "ms": 10,
+          "top": "URL > The WHATWG URL API > url.pathToFileURL(path[, options])"
+        },
+        {
+          "id": "timers-immediate",
+          "question": "run a callback right after I/O events in the current loop iteration",
+          "rank": 5,
+          "ms": 11,
+          "top": "Process > process.nextTick(callback[, ...args])"
+        },
+        {
+          "id": "timers-sleep",
+          "question": "wait for a delay using await instead of a callback",
+          "rank": 2,
+          "ms": 11,
+          "top": "Timers > Scheduling timers > setTimeout(callback[, delay[, ...args]])"
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "questions": 34,
+        "hitAt": {
+          "1": 0.588,
+          "3": 0.853,
+          "5": 0.882,
+          "8": 0.882
+        },
+        "mrr": 0.721,
+        "p50Ms": 11,
+        "p95Ms": 14
+      },
+      "results": [
+        {
+          "id": "fs-access",
+          "question": "check whether my process is allowed to read a file",
+          "rank": 2,
+          "ms": 13,
+          "top": "Process > process.permission > process.permission.has(scope[, reference])"
+        },
+        {
+          "id": "fs-mkdir",
+          "question": "create a folder and any missing parent folders",
+          "rank": 1,
+          "ms": 10,
+          "top": "File system > Callback API > fs.mkdir(path[, options], callback)"
+        },
+        {
+          "id": "fs-lstat",
+          "question": "how is lstat different from stat for symbolic links",
+          "rank": 1,
+          "ms": 10,
+          "top": "File system > Callback API > fs.lstat(path[, options], callback)"
+        },
+        {
+          "id": "fs-append",
+          "question": "add a line to the end of a log file without overwriting it",
+          "rank": 3,
+          "ms": 14,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "fs-readdir",
+          "question": "list the names of the files in a folder",
+          "rank": 2,
+          "ms": 11,
+          "top": "File system > Notes > File paths > File URL paths > Platform-specific considerations"
+        },
+        {
+          "id": "fs-exists",
+          "question": "is there a synchronous way to test if a path exists",
+          "rank": 1,
+          "ms": 11,
+          "top": "File system > Callback API > fs.exists(path, callback)"
+        },
+        {
+          "id": "path-extname",
+          "question": "get the extension of a file name",
+          "rank": null,
+          "ms": 10,
+          "top": "File system > Notes > File system flags"
+        },
+        {
+          "id": "path-windows",
+          "question": "why do path results differ between Windows and Linux",
+          "rank": 1,
+          "ms": 11,
+          "top": "Path > Windows vs. POSIX"
+        },
+        {
+          "id": "events-error",
+          "question": "what happens when an 'error' event is emitted and nobody listens for it",
+          "rank": 1,
+          "ms": 14,
+          "top": "Events > Error events"
+        },
+        {
+          "id": "events-remove",
+          "question": "stop listening to an event I subscribed to earlier",
+          "rank": 1,
+          "ms": 12,
+          "top": "Events > Class: EventEmitter > emitter.removeListener(eventName, listener)"
+        },
+        {
+          "id": "stream-backpressure",
+          "question": "what should I do when write() returns false",
+          "rank": 2,
+          "ms": 11,
+          "top": "Stream > API for stream implementers > Implementing a writable stream > new stream.Writable([options])"
+        },
+        {
+          "id": "stream-pipeline",
+          "question": "connect several streams so errors are forwarded and everything is cleaned up",
+          "rank": 2,
+          "ms": 13,
+          "top": "Stream > API for stream consumers > stream.finished(stream[, options], callback)"
+        },
+        {
+          "id": "stream-modes",
+          "question": "difference between paused mode and flowing mode",
+          "rank": 1,
+          "ms": 9,
+          "top": "Stream > API for stream consumers > Readable streams > Two reading modes"
+        },
+        {
+          "id": "stream-for-await",
+          "question": "consume a readable stream with a for await loop",
+          "rank": 1,
+          "ms": 11,
+          "top": "Stream > API for stream consumers > Readable streams > Class: stream.Readable > readable[Symbol.asyncIterator]()"
+        },
+        {
+          "id": "buffer-alloc",
+          "question": "allocate a zero-filled buffer of a given size",
+          "rank": 1,
+          "ms": 13,
+          "top": "Buffer > Class: Buffer > Static method: Buffer.alloc(size[, fill[, encoding]])"
+        },
+        {
+          "id": "buffer-compare",
+          "question": "check whether two buffers contain exactly the same bytes",
+          "rank": 1,
+          "ms": 14,
+          "top": "Buffer > Class: Buffer > buf.equals(otherBuffer)"
+        },
+        {
+          "id": "http-server",
+          "question": "start a web server that replies hello world",
+          "rank": 1,
+          "ms": 11,
+          "top": "HTTP > http.createServer([options][, requestListener])"
+        },
+        {
+          "id": "http-keepalive",
+          "question": "reuse TCP connections across many outgoing requests",
+          "rank": 1,
+          "ms": 8,
+          "top": "HTTP > Class: http.Agent > new Agent([options])"
+        },
+        {
+          "id": "http-status",
+          "question": "get the standard text for an HTTP status code like 404",
+          "rank": 1,
+          "ms": 16,
+          "top": "HTTP > http.STATUS_CODES"
+        },
+        {
+          "id": "proc-env",
+          "question": "read environment variables",
+          "rank": 10,
+          "ms": 8,
+          "top": "Child process > "
+        },
+        {
+          "id": "proc-exit",
+          "question": "end the program with a non-zero exit code",
+          "rank": 1,
+          "ms": 14,
+          "top": "Process > process.exit([code])"
+        },
+        {
+          "id": "proc-hrtime",
+          "question": "measure elapsed time in nanoseconds",
+          "rank": 1,
+          "ms": 11,
+          "top": "Process > process.hrtime([time])"
+        },
+        {
+          "id": "proc-sigint",
+          "question": "run cleanup code when the user presses Ctrl+C",
+          "rank": null,
+          "ms": 11,
+          "top": "Child process > Class: ChildProcess > Event: 'close'"
+        },
+        {
+          "id": "proc-beforeexit",
+          "question": "schedule more work when the event loop is about to empty",
+          "rank": 4,
+          "ms": 11,
+          "top": "Events > Handling events only once"
+        },
+        {
+          "id": "cp-spawn",
+          "question": "start a program without going through a shell",
+          "rank": 1,
+          "ms": 10,
+          "top": "Child process > Asynchronous process creation > child_process.execFile(file[, args][, options][, callback])"
+        },
+        {
+          "id": "cp-maxbuffer",
+          "question": "my child process output gets cut off when it is very large",
+          "rank": null,
+          "ms": 11,
+          "top": "Child process > Synchronous process creation > child_process.execSync(command[, options])"
+        },
+        {
+          "id": "worker-to-main",
+          "question": "send a result from a worker thread back to the main thread",
+          "rank": 2,
+          "ms": 10,
+          "top": "Worker threads > worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+        },
+        {
+          "id": "worker-channel",
+          "question": "create a two-way communication channel between threads",
+          "rank": 2,
+          "ms": 11,
+          "top": "Worker threads > Class: Worker"
+        },
+        {
+          "id": "crypto-sha256",
+          "question": "compute the sha256 digest of a string",
+          "rank": 1,
+          "ms": 10,
+          "top": "Crypto > node:crypto module methods and properties > crypto.hash(algorithm, data[, outputEncoding])"
+        },
+        {
+          "id": "crypto-timing",
+          "question": "compare two secret tokens without leaking timing information",
+          "rank": 1,
+          "ms": 11,
+          "top": "Crypto > node:crypto module methods and properties > crypto.timingSafeEqual(a, b)"
+        },
+        {
+          "id": "crypto-aes",
+          "question": "encrypt data with AES using a key and an IV",
+          "rank": 1,
+          "ms": 12,
+          "top": "Crypto > Class: Cipher"
+        },
+        {
+          "id": "url-file",
+          "question": "convert a file system path into a file:// URL",
+          "rank": 1,
+          "ms": 11,
+          "top": "URL > The WHATWG URL API > url.pathToFileURL(path[, options])"
+        },
+        {
+          "id": "timers-immediate",
+          "question": "run a callback right after I/O events in the current loop iteration",
+          "rank": 2,
+          "ms": 13,
+          "top": "Process > process.nextTick(callback[, ...args])"
+        },
+        {
+          "id": "timers-sleep",
+          "question": "wait for a delay using await instead of a callback",
+          "rank": 3,
+          "ms": 12,
+          "top": "Timers > Scheduling timers > setTimeout(callback[, delay[, ...args]])"
+        }
+      ]
+    },
+    "hybrid+rerank": {
+      "summary": {
+        "questions": 34,
+        "hitAt": {
+          "1": 0.559,
+          "3": 0.735,
+          "5": 0.882,
+          "8": 0.912
+        },
+        "mrr": 0.672,
+        "p50Ms": 559,
+        "p95Ms": 720
+      },
+      "results": [
+        {
+          "id": "fs-access",
+          "question": "check whether my process is allowed to read a file",
+          "rank": 3,
+          "ms": 744,
+          "top": "Process > process.permission > process.permission.has(scope[, reference])"
+        },
+        {
+          "id": "fs-mkdir",
+          "question": "create a folder and any missing parent folders",
+          "rank": 3,
+          "ms": 720,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options]) > options.stdio"
+        },
+        {
+          "id": "fs-lstat",
+          "question": "how is lstat different from stat for symbolic links",
+          "rank": 1,
+          "ms": 580,
+          "top": "File system > Promises API > fsPromises.lstat(path[, options])"
+        },
+        {
+          "id": "fs-append",
+          "question": "add a line to the end of a log file without overwriting it",
+          "rank": null,
+          "ms": 638,
+          "top": "File system > Callback API > fs.createWriteStream(path[, options])"
+        },
+        {
+          "id": "fs-readdir",
+          "question": "list the names of the files in a folder",
+          "rank": 1,
+          "ms": 540,
+          "top": "File system > Promises API > fsPromises.readdir(path[, options])"
+        },
+        {
+          "id": "fs-exists",
+          "question": "is there a synchronous way to test if a path exists",
+          "rank": 1,
+          "ms": 553,
+          "top": "File system > Synchronous API > fs.existsSync(path)"
+        },
+        {
+          "id": "path-extname",
+          "question": "get the extension of a file name",
+          "rank": 7,
+          "ms": 547,
+          "top": "Buffer > Class: File > file.name"
+        },
+        {
+          "id": "path-windows",
+          "question": "why do path results differ between Windows and Linux",
+          "rank": 1,
+          "ms": 557,
+          "top": "Path > Windows vs. POSIX"
+        },
+        {
+          "id": "events-error",
+          "question": "what happens when an 'error' event is emitted and nobody listens for it",
+          "rank": 1,
+          "ms": 582,
+          "top": "Events > Error events"
+        },
+        {
+          "id": "events-remove",
+          "question": "stop listening to an event I subscribed to earlier",
+          "rank": null,
+          "ms": 527,
+          "top": "Events > events.addAbortListener(signal, listener)"
+        },
+        {
+          "id": "stream-backpressure",
+          "question": "what should I do when write() returns false",
+          "rank": 1,
+          "ms": 577,
+          "top": "Stream > API for stream consumers > Writable streams > Class: stream.Writable > Event: 'drain'"
+        },
+        {
+          "id": "stream-pipeline",
+          "question": "connect several streams so errors are forwarded and everything is cleaned up",
+          "rank": 1,
+          "ms": 589,
+          "top": "Stream > API for stream consumers > stream.pipeline(streams, callback)"
+        },
+        {
+          "id": "stream-modes",
+          "question": "difference between paused mode and flowing mode",
+          "rank": 1,
+          "ms": 525,
+          "top": "Stream > API for stream consumers > Readable streams > Two reading modes"
+        },
+        {
+          "id": "stream-for-await",
+          "question": "consume a readable stream with a for await loop",
+          "rank": 1,
+          "ms": 569,
+          "top": "Stream > API for stream consumers > Readable streams > Class: stream.Readable > readable[Symbol.asyncIterator]()"
+        },
+        {
+          "id": "buffer-alloc",
+          "question": "allocate a zero-filled buffer of a given size",
+          "rank": 2,
+          "ms": 564,
+          "top": "Buffer > Class: Buffer > Static method: Buffer.allocUnsafeSlow(size)"
+        },
+        {
+          "id": "buffer-compare",
+          "question": "check whether two buffers contain exactly the same bytes",
+          "rank": 1,
+          "ms": 550,
+          "top": "Buffer > Class: Buffer > buf.equals(otherBuffer)"
+        },
+        {
+          "id": "http-server",
+          "question": "start a web server that replies hello world",
+          "rank": 2,
+          "ms": 525,
+          "top": "HTTP > http.get(url[, options][, callback])"
+        },
+        {
+          "id": "http-keepalive",
+          "question": "reuse TCP connections across many outgoing requests",
+          "rank": 1,
+          "ms": 543,
+          "top": "HTTP > Class: http.Agent"
+        },
+        {
+          "id": "http-status",
+          "question": "get the standard text for an HTTP status code like 404",
+          "rank": 1,
+          "ms": 582,
+          "top": "HTTP > http.STATUS_CODES"
+        },
+        {
+          "id": "proc-env",
+          "question": "read environment variables",
+          "rank": 4,
+          "ms": 559,
+          "top": "Child process > "
+        },
+        {
+          "id": "proc-exit",
+          "question": "end the program with a non-zero exit code",
+          "rank": 4,
+          "ms": 595,
+          "top": "Child process > Synchronous process creation > child_process.execFileSync(file[, args][, options])"
+        },
+        {
+          "id": "proc-hrtime",
+          "question": "measure elapsed time in nanoseconds",
+          "rank": 1,
+          "ms": 542,
+          "top": "Process > process.hrtime([time])"
+        },
+        {
+          "id": "proc-sigint",
+          "question": "run cleanup code when the user presses Ctrl+C",
+          "rank": null,
+          "ms": 614,
+          "top": "Child process > Class: ChildProcess > Event: 'exit'"
+        },
+        {
+          "id": "proc-beforeexit",
+          "question": "schedule more work when the event loop is about to empty",
+          "rank": 1,
+          "ms": 498,
+          "top": "Process > Process events > Event: 'beforeExit'"
+        },
+        {
+          "id": "cp-spawn",
+          "question": "start a program without going through a shell",
+          "rank": 1,
+          "ms": 563,
+          "top": "Child process > Asynchronous process creation > child_process.spawn(command[, args][, options])"
+        },
+        {
+          "id": "cp-maxbuffer",
+          "question": "my child process output gets cut off when it is very large",
+          "rank": 5,
+          "ms": 568,
+          "top": "Child process > Synchronous process creation > child_process.execSync(command[, options])"
+        },
+        {
+          "id": "worker-to-main",
+          "question": "send a result from a worker thread back to the main thread",
+          "rank": 4,
+          "ms": 542,
+          "top": "Worker threads > worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+        },
+        {
+          "id": "worker-channel",
+          "question": "create a two-way communication channel between threads",
+          "rank": 2,
+          "ms": 543,
+          "top": "Worker threads > Class: Worker"
+        },
+        {
+          "id": "crypto-sha256",
+          "question": "compute the sha256 digest of a string",
+          "rank": 1,
+          "ms": 560,
+          "top": "Crypto > node:crypto module methods and properties > crypto.createHash(algorithm[, options])"
+        },
+        {
+          "id": "crypto-timing",
+          "question": "compare two secret tokens without leaking timing information",
+          "rank": 1,
+          "ms": 555,
+          "top": "Crypto > node:crypto module methods and properties > crypto.timingSafeEqual(a, b)"
+        },
+        {
+          "id": "crypto-aes",
+          "question": "encrypt data with AES using a key and an IV",
+          "rank": 4,
+          "ms": 566,
+          "top": "Crypto > Class: Decipher"
+        },
+        {
+          "id": "url-file",
+          "question": "convert a file system path into a file:// URL",
+          "rank": 1,
+          "ms": 590,
+          "top": "URL > The WHATWG URL API > url.pathToFileURL(path[, options])"
+        },
+        {
+          "id": "timers-immediate",
+          "question": "run a callback right after I/O events in the current loop iteration",
+          "rank": 1,
+          "ms": 557,
+          "top": "Timers > Scheduling timers > setImmediate(callback[, ...args])"
+        },
+        {
+          "id": "timers-sleep",
+          "question": "wait for a delay using await instead of a callback",
+          "rank": 3,
+          "ms": 545,
+          "top": "Timers > Scheduling timers > setInterval(callback[, delay[, ...args]])"
+        }
+      ]
+    }
+  },
+  "answers": {
+    "summary": {
+      "answerable": 34,
+      "answeredRate": 1,
+      "groundedRate": 0.912,
+      "citationPrecision": 0.612,
+      "unanswerable": 3,
+      "abstainRate": 0.333,
+      "errors": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    "outcomes": [
+      {
+        "id": "fs-access",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4880,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "process.permission",
+              "process.permission.has(scope[, reference])"
+            ],
+            "page": null,
+            "quotes": [
+              "Verifies that the process is able to access the given scope and reference.",
+              "If no reference is provided, a global scope is assumed, for instance,\n`process.permission.has('fs.read')` will check if the process has ALL\nfile system read permissions.",
+              "process.permission.has('fs.read', './README.md');"
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 3979,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Common Objects",
+              "fs.constants",
+              "FS constants",
+              "File access constants"
+            ],
+            "page": null,
+            "quotes": [
+              "R_OK\nFlag indicating that the file can be read by the calling process."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 3746,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Callback API",
+              "fs.access(path[, mode], callback)"
+            ],
+            "page": null,
+            "quotes": [
+              "Instead, user code should open/read/write the\nfile directly and handle the error raised if the file is not accessible."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "fs-mkdir",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 3715,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Promises API",
+              "fsPromises.mkdir(path[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "Returns: {Promise} Upon success, fulfills with `undefined` if `recursive`\nis `false`, or the first directory path created if `recursive` is `true`.",
+              "The optional `options` argument can be an integer specifying `mode` (permission\nand sticky bits), or an object with a `mode` property and a `recursive`\nproperty indicating whether parent directories should be created."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 3785,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Callback API",
+              "fs.mkdir(path[, options], callback)"
+            ],
+            "page": null,
+            "quotes": [
+              "`path` can still be `undefined` when `recursive` is `true`, if no directory was\ncreated (for instance, if it was previously created).",
+              "If `recursive` is false and the directory exists,\nan `EEXIST` error occurs."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "fs-lstat",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 3784,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Callback API",
+              "fs.lstat(path[, options], callback)"
+            ],
+            "page": null,
+            "quotes": [
+              "`lstat()` is identical to `stat()`, except that if `path` is a symbolic\nlink, then the link itself is stat-ed, not the file that it refers to."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 3810,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Callback API",
+              "fs.stat(path[, options], callback)"
+            ],
+            "page": null,
+            "quotes": [
+              "`fs.stat()` follows symbolic links. Use `fs.lstat()` to look at the\nlinks themselves."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 3935,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Common Objects",
+              "Class: fs.Stats",
+              "stats.isSymbolicLink()"
+            ],
+            "page": null,
+            "quotes": [
+              "This method is only valid when using `fs.lstat()`."
+            ]
+          },
+          {
+            "n": 4,
+            "chunkId": 3931,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Common Objects",
+              "Class: fs.Stats",
+              "stats.isDirectory()"
+            ],
+            "page": null,
+            "quotes": [
+              "If the {fs.Stats} object was obtained from calling `fs.lstat()` on a\nsymbolic link which resolves to a directory, this method will return `false`."
+            ]
+          },
+          {
+            "n": 5,
+            "chunkId": 3714,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Promises API",
+              "fsPromises.lstat(path[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "Equivalent to `fsPromises.stat()` unless `path` refers to a symbolic link,\nin which case the link itself is stat-ed, not the file that it refers to."
+            ]
+          },
+          {
+            "n": 6,
+            "chunkId": 3862,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Synchronous API",
+              "fs.lstatSync(path[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "Retrieves the {fs.Stats} for the symbolic link referred to by `path`."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "fs-append",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 3766,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Callback API",
+              "fs.createWriteStream(path[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "Modifying a file rather than\nreplacing it may require the `flags` option to be set to `r+` rather than the\ndefault `w`."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 3831,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Callback API",
+              "fs.write(fd, string[, position[, encoding]], callback)"
+            ],
+            "page": null,
+            "quotes": [
+              "On Linux, positional writes don't work when the file is opened in append mode.\nThe kernel ignores the position argument and always appends the data to\nthe end of the file.",
+              "It is unsafe to use `fs.write()` multiple times on the same file without waiting\nfor the callback. For this scenario, `fs.createWriteStream()` is\nrecommended."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "fs-readdir",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 3721,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Promises API",
+              "fsPromises.readdir(path[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "Returns: {Promise}  Fulfills with an array of the names of the files in\nthe directory excluding `'.'` and `'..'`.",
+              "In recursive mode, it will list all files, sub files, and\ndirectories."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 3796,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Callback API",
+              "fs.readdir(path[, options], callback)"
+            ],
+            "page": null,
+            "quotes": [
+              "The callback gets two arguments `(err, files)`\nwhere `files` is an array of the names of the files in the directory excluding\n`'.'` and `'..'`."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 3867,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Synchronous API",
+              "fs.readdirSync(path[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "Returns: {string\\[]|Buffer\\[]|fs.Dirent\\[]}"
+            ]
+          },
+          {
+            "n": 4,
+            "chunkId": 3907,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Common Objects",
+              "Class: fs.Dirent",
+              "dirent.name"
+            ],
+            "page": null,
+            "quotes": [
+              "The file name that this {fs.Dirent} object refers to."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "fs-exists",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 3849,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Synchronous API",
+              "fs.existsSync(path)"
+            ],
+            "page": null,
+            "quotes": [
+              "Returns `true` if the path exists, `false` otherwise.",
+              "`fs.exists()` is deprecated, but `fs.existsSync()` is not."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 3878,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Synchronous API",
+              "fs.statSync(path[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "`throwIfNoEntry` {boolean} Whether an exception will be thrown\nif no file system entry exists, rather than returning `undefined`."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 3769,
+            "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+            "documentTitle": "File system",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+            "headingPath": [
+              "File system",
+              "Callback API",
+              "fs.exists(path, callback)"
+            ],
+            "page": null,
+            "quotes": [
+              "Doing\nso introduces a race condition, since other processes may change the file's\nstate between the two calls."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "path-extname",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4011,
+            "documentId": "6a2b2495-659d-4d1c-8592-528108b509de",
+            "documentTitle": "Path",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/path.md",
+            "headingPath": [
+              "Path",
+              "path.extname(path)"
+            ],
+            "page": null,
+            "quotes": [
+              "The `path.extname()` method returns the extension of the `path`, from the last\noccurrence of the `.` (period) character to end of string in the last portion of\nthe `path`.",
+              "If there is no `.` in the last portion of the `path`, or if\nthere are no `.` characters other than the first character of\nthe basename of `path` (see `path.basename()`) , an empty string is returned.",
+              "A `TypeError` is thrown if `path` is not a string."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4008,
+            "documentId": "6a2b2495-659d-4d1c-8592-528108b509de",
+            "documentTitle": "Path",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/path.md",
+            "headingPath": [
+              "Path",
+              "path.basename(path[, suffix])"
+            ],
+            "page": null,
+            "quotes": [
+              "path.basename('/foo/bar/baz/asdf/quux.html', '.html');\n// Returns: 'quux'",
+              "For example, `C:\\\\foo.html` and\n`C:\\\\foo.HTML` refer to the same file, but `basename` treats the extension as a\ncase-sensitive string:"
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "path-windows",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4006,
+            "documentId": "6a2b2495-659d-4d1c-8592-528108b509de",
+            "documentTitle": "Path",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/path.md",
+            "headingPath": [
+              "Path",
+              "Windows vs. POSIX"
+            ],
+            "page": null,
+            "quotes": [
+              "The default operation of the `node:path` module varies based on the operating\nsystem on which a Node.js application is running. Specifically, when running on\na Windows operating system, the `node:path` module will assume that\nWindows-style paths are being used.",
+              "To achieve consistent results when working with Windows file paths on any\noperating system, use `path.win32`:",
+              "To achieve consistent results when working with POSIX file paths on any\noperating system, use `path.posix`:"
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4026,
+            "documentId": "6a2b2495-659d-4d1c-8592-528108b509de",
+            "documentTitle": "Path",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/path.md",
+            "headingPath": [
+              "Path",
+              "path.sep"
+            ],
+            "page": null,
+            "quotes": [
+              "Provides the platform-specific path segment separator:",
+              "On Windows, both the forward slash (`/`) and backward slash (`\\`) are accepted\nas path segment separators; however, the `path` methods only add backward\nslashes (`\\`)."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 4007,
+            "documentId": "6a2b2495-659d-4d1c-8592-528108b509de",
+            "documentTitle": "Path",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/path.md",
+            "headingPath": [
+              "Path",
+              "Windows vs. POSIX"
+            ],
+            "page": null,
+            "quotes": [
+              "On Windows Node.js follows the concept of per-drive working directory."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "events-error",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4037,
+            "documentId": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+            "documentTitle": "Events",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+            "headingPath": [
+              "Events",
+              "Error events"
+            ],
+            "page": null,
+            "quotes": [
+              "If an `EventEmitter` does _not_ have at least one listener registered for the\n`'error'` event, and an `'error'` event is emitted, the error is thrown, a\nstack trace is printed, and the Node.js process exits.",
+              "As a best practice, listeners should always be added for the `'error'` events.",
+              "To guard against crashing the Node.js process the `domain` module can be\nused. (Note, however, that the `node:domain` module is deprecated.)"
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4074,
+            "documentId": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+            "documentTitle": "Events",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+            "headingPath": [
+              "Events",
+              "events.errorMonitor"
+            ],
+            "page": null,
+            "quotes": [
+              "Installing a listener using this symbol does not change the behavior once an\n`'error'` event is emitted. Therefore, the process will still crash if no\nregular `'error'` listener is installed."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "events-remove",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4132,
+            "documentId": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+            "documentTitle": "Events",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+            "headingPath": [
+              "Events",
+              "EventTarget and Event API",
+              "Class: EventTarget",
+              "eventTarget.addEventListener(type, listener[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "`signal` {AbortSignal} The listener will be removed when the given\nAbortSignal object's `abort()` method is called.",
+              "If the `once` option is `true`, the `listener` is removed after the\nnext time a `type` event is dispatched."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4090,
+            "documentId": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+            "documentTitle": "Events",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+            "headingPath": [
+              "Events",
+              "events.on(emitter, eventName[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "`signal` {AbortSignal} Can be used to cancel awaiting events."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 4096,
+            "documentId": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+            "documentTitle": "Events",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+            "headingPath": [
+              "Events",
+              "events.addAbortListener(signal, listener)"
+            ],
+            "page": null,
+            "quotes": [
+              "Returns: {Disposable} A Disposable that removes the `abort` listener.",
+              "Returns a disposable so that it may be unsubscribed from more easily."
+            ]
+          },
+          {
+            "n": 4,
+            "chunkId": 4036,
+            "documentId": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+            "documentTitle": "Events",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+            "headingPath": [
+              "Events",
+              "Handling events only once"
+            ],
+            "page": null,
+            "quotes": [
+              "Once the event is emitted,\nthe listener is unregistered and _then_ called."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "stream-backpressure",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4194,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "Writable streams",
+              "Class: stream.Writable",
+              "writable.write(chunk[, encoding][, callback])"
+            ],
+            "page": null,
+            "quotes": [
+              "Once `write()` returns false, do not write more chunks\nuntil the `'drain'` event is emitted.",
+              "While calling `write()` on a stream that\nis not draining is allowed, Node.js will buffer all written chunks until\nmaximum memory usage occurs, at which point it will abort unconditionally.",
+              "Since TCP sockets may never\ndrain if the remote peer does not read the data, writing a socket that is\nnot draining may lead to a remotely exploitable vulnerability.",
+              "If the data to be written can be generated or fetched on demand, it is\nrecommended to encapsulate the logic into a `Readable` and use\n`stream.pipe()`."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4193,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "Writable streams",
+              "Class: stream.Writable",
+              "writable.write(chunk[, encoding][, callback])"
+            ],
+            "page": null,
+            "quotes": [
+              "The return value is `true` if the internal buffer is less than the\n`highWaterMark` configured when the stream was created after admitting `chunk`."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 4169,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "Writable streams",
+              "Class: stream.Writable",
+              "Event: 'drain'"
+            ],
+            "page": null,
+            "quotes": [
+              "If a call to `stream.write(chunk)` returns `false`, the\n`'drain'` event will be emitted when it is appropriate to resume writing data\nto the stream."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "stream-pipeline",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4271,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "stream.pipeline(streams, callback)"
+            ],
+            "page": null,
+            "quotes": [
+              "A module method to pipe between streams and generators forwarding errors and\nproperly cleaning up and provide a callback when the pipeline is complete.",
+              "The `pipeline` API provides a promise version.",
+              "`stream.pipeline()` will call `stream.destroy(err)` on all streams except:"
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4272,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "stream.pipeline(streams, callback)"
+            ],
+            "page": null,
+            "quotes": [
+              "`stream.pipeline()` closes all the streams when an error is raised.",
+              "`stream.pipeline()` leaves dangling event listeners on the streams\nafter the `callback` has been invoked. In the case of reuse of streams after\nfailure, this can cause event listener leaks and swallowed errors.",
+              "The `IncomingRequest` usage with `pipeline` could lead to an unexpected behavior\nonce it would destroy the socket without sending the expected response."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "stream-modes",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4197,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "Readable streams",
+              "Two reading modes"
+            ],
+            "page": null,
+            "quotes": [
+              "In flowing mode, data is read from the underlying system automatically\nand provided to an application as quickly as possible using events via the\n`EventEmitter` interface.",
+              "In paused mode, the `stream.read()` method must be called\nexplicitly to read chunks of data from the stream.",
+              "All `Readable` streams begin in paused mode but can be switched to flowing\nmode in one of the following ways:",
+              "If there are no pipe destinations, by calling the\n`stream.pause()` method."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4214,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "Readable streams",
+              "Class: stream.Readable",
+              "readable.pause()"
+            ],
+            "page": null,
+            "quotes": [
+              "Any data that\nbecomes available will remain in the internal buffer.",
+              "The `readable.pause()` method has no effect if there is a `'readable'`\nevent listener."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 4198,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "Readable streams",
+              "Two reading modes"
+            ],
+            "page": null,
+            "quotes": [
+              "If a `Readable` is switched into flowing mode and there are no consumers\navailable to handle the data, that data will be lost.",
+              "For backward compatibility reasons, removing `'data'` event handlers will\n**not** automatically pause the stream.",
+              "Adding a `'readable'` event handler automatically makes the stream\nstop flowing, and the data has to be consumed via\n`readable.read()`."
+            ]
+          },
+          {
+            "n": 4,
+            "chunkId": 4232,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "Readable streams",
+              "Class: stream.Readable",
+              "readable.resume()"
+            ],
+            "page": null,
+            "quotes": [
+              "The `readable.resume()` method has no effect if there is a `'readable'`\nevent listener."
+            ]
+          },
+          {
+            "n": 5,
+            "chunkId": 4219,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "Readable streams",
+              "Class: stream.Readable",
+              "readable.read([size])"
+            ],
+            "page": null,
+            "quotes": [
+              "The `readable.read()` method should only be called on `Readable` streams\noperating in paused mode. In flowing mode, `readable.read()` is called\nautomatically until the internal buffer is fully drained."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "stream-for-await",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4239,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "Readable streams",
+              "Class: stream.Readable",
+              "readable[Symbol.asyncIterator]()"
+            ],
+            "page": null,
+            "quotes": [
+              "* Returns: {AsyncIterator} to fully consume the stream.",
+              "If the loop terminates with a `break`, `return`, or a `throw`, the stream will\nbe destroyed.",
+              "The stream will be read in chunks of size equal to the `highWaterMark`\noption."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4242,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "API for stream consumers",
+              "Readable streams",
+              "Class: stream.Readable",
+              "readable.iterator([options])"
+            ],
+            "page": null,
+            "quotes": [
+              "* `destroyOnReturn` {boolean} When set to `false`, calling `return` on the\nasync iterator, or exiting a `for await...of` iteration using a `break`,\n`return`, or `throw` will not destroy the stream.",
+              "> Stability: 1 - Experimental"
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 4344,
+            "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+            "documentTitle": "Stream",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+            "headingPath": [
+              "Stream",
+              "Additional notes",
+              "Streams compatibility with async generators and async iterators",
+              "Consuming readable streams with async iterators"
+            ],
+            "page": null,
+            "quotes": [
+              "Async iterators register a permanent error handler on the stream to prevent any\nunhandled post-destroy errors."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "buffer-alloc",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4382,
+            "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+            "documentTitle": "Buffer",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+            "headingPath": [
+              "Buffer",
+              "Class: Buffer",
+              "Static method: Buffer.alloc(size[, fill[, encoding]])"
+            ],
+            "page": null,
+            "quotes": [
+              "Allocates a new `Buffer` of `size` bytes. If `fill` is `undefined`, the\n`Buffer` will be zero-filled.",
+              "If `size` is larger than\n`buffer.constants.MAX_LENGTH` or smaller than 0, `ERR_OUT_OF_RANGE`\nis thrown."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4385,
+            "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+            "documentTitle": "Buffer",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+            "headingPath": [
+              "Buffer",
+              "Class: Buffer",
+              "Static method: Buffer.allocUnsafe(size)"
+            ],
+            "page": null,
+            "quotes": [
+              "The underlying memory for `Buffer` instances created in this way is _not\ninitialized_. The contents of the newly created `Buffer` are unknown and\n_may contain sensitive data_. Use `Buffer.alloc()` instead to initialize\n`Buffer` instances with zeroes."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "buffer-compare",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4426,
+            "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+            "documentTitle": "Buffer",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+            "headingPath": [
+              "Buffer",
+              "Class: Buffer",
+              "buf.equals(otherBuffer)"
+            ],
+            "page": null,
+            "quotes": [
+              "Returns `true` if both `buf` and `otherBuffer` have exactly the same bytes,\n`false` otherwise. Equivalent to\n`buf.compare(otherBuffer) === 0`.",
+              "* `otherBuffer` {Buffer|Uint8Array} A `Buffer` or `Uint8Array` with which to\ncompare `buf`.",
+              "console.log(buf1.equals(buf2));\n// Prints: true"
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "http-server",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4737,
+            "documentId": "6c7ba518-bd84-40cf-be29-90a41a394aa2",
+            "documentTitle": "HTTP",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/http.md",
+            "headingPath": [
+              "HTTP",
+              "http.createServer([options][, requestListener])"
+            ],
+            "page": null,
+            "quotes": [
+              "Returns a new instance of `http.Server`.",
+              "The `requestListener` is a function which is automatically\nadded to the `'request'` event.",
+              "import http from 'node:http';"
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4738,
+            "documentId": "6c7ba518-bd84-40cf-be29-90a41a394aa2",
+            "documentTitle": "HTTP",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/http.md",
+            "headingPath": [
+              "HTTP",
+              "http.createServer([options][, requestListener])"
+            ],
+            "page": null,
+            "quotes": [
+              "// Listen to the request event\nserver.on('request', (request, res) => {"
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 4633,
+            "documentId": "6c7ba518-bd84-40cf-be29-90a41a394aa2",
+            "documentTitle": "HTTP",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/http.md",
+            "headingPath": [
+              "HTTP",
+              "Class: http.Server",
+              "server.close([callback])"
+            ],
+            "page": null,
+            "quotes": [
+              "Stops the server from accepting new connections and closes all connections\nconnected to this server which are not sending a request or waiting for\na response."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "http-keepalive",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4553,
+            "documentId": "6c7ba518-bd84-40cf-be29-90a41a394aa2",
+            "documentTitle": "HTTP",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/http.md",
+            "headingPath": [
+              "HTTP",
+              "Class: http.Agent"
+            ],
+            "page": null,
+            "quotes": [
+              "It maintains a queue of pending requests\nfor a given host and port, reusing a single socket connection for each\nuntil the queue is empty, at which time the socket is either destroyed\nor put into a pool where it is kept to be used again for requests to the\nsame host and port.",
+              "Whether it is destroyed or pooled depends on the\n`keepAlive` option.",
+              "Pooled connections have TCP Keep-Alive enabled for them, but servers may\nstill close idle connections, in which case they will be removed from the\npool and a new connection will be made when a new HTTP request is made for\nthat host and port.",
+              "It is good practice, to `destroy()` an `Agent` instance when it is no\nlonger in use, because unused sockets consume OS resources."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4555,
+            "documentId": "6c7ba518-bd84-40cf-be29-90a41a394aa2",
+            "documentTitle": "HTTP",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/http.md",
+            "headingPath": [
+              "HTTP",
+              "Class: http.Agent",
+              "new Agent([options])"
+            ],
+            "page": null,
+            "quotes": [
+              "`keepAlive` {boolean} Keep sockets around even when there are no outstanding requests, so they can be used for future requests without having to reestablish a TCP connection.",
+              "If the host attempts to open more connections than `maxSockets`, the additional requests will enter into a pending request queue, and will enter active connection state when an existing connection terminates."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 4608,
+            "documentId": "6c7ba518-bd84-40cf-be29-90a41a394aa2",
+            "documentTitle": "HTTP",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/http.md",
+            "headingPath": [
+              "HTTP",
+              "Class: http.ClientRequest",
+              "request.reusedSocket"
+            ],
+            "page": null,
+            "quotes": [
+              "When sending request through a keep-alive enabled agent, the underlying socket\nmight be reused. But if server closes connection at unfortunate time, client\nmay run into a 'ECONNRESET' error."
+            ]
+          },
+          {
+            "n": 4,
+            "chunkId": 4609,
+            "documentId": "6c7ba518-bd84-40cf-be29-90a41a394aa2",
+            "documentTitle": "HTTP",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/http.md",
+            "headingPath": [
+              "HTTP",
+              "Class: http.ClientRequest",
+              "request.reusedSocket"
+            ],
+            "page": null,
+            "quotes": [
+              "By marking a request whether it reused socket or not, we can do\nautomatic error retry base on it."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "http-status",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4733,
+            "documentId": "6c7ba518-bd84-40cf-be29-90a41a394aa2",
+            "documentTitle": "HTTP",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/http.md",
+            "headingPath": [
+              "HTTP",
+              "http.STATUS_CODES"
+            ],
+            "page": null,
+            "quotes": [
+              "A collection of all the standard HTTP response status codes, and the\nshort description of each. For example, `http.STATUS_CODES[404] === 'Not\nFound'`."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4668,
+            "documentId": "6c7ba518-bd84-40cf-be29-90a41a394aa2",
+            "documentTitle": "HTTP",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/http.md",
+            "headingPath": [
+              "HTTP",
+              "Class: http.ServerResponse",
+              "response.statusMessage"
+            ],
+            "page": null,
+            "quotes": [
+              "If this is left as `undefined` then the standard\nmessage for the status code will be used."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "proc-env",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4827,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "process.env"
+            ],
+            "page": null,
+            "quotes": [
+              "import { env } from 'node:process';",
+              "On Windows operating systems, environment variables are case-insensitive.",
+              "Changes to `process.env` will not be visible\nacross `Worker` threads, and only the main thread can make changes that\nare visible to the operating system or to native add-ons."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 5045,
+            "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+            "documentTitle": "Worker threads",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+            "headingPath": [
+              "Worker threads",
+              "worker.SHARE_ENV"
+            ],
+            "page": null,
+            "quotes": [
+              "A special value that can be passed as the `env` option of the `Worker`\nconstructor, to indicate that the current thread and the Worker thread should\nshare read and write access to the same set of environment variables."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "proc-exit",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4830,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "process.exit([code])"
+            ],
+            "page": null,
+            "quotes": [
+              "The `process.exit()` method instructs Node.js to terminate the process\nsynchronously with an exit status of `code`.",
+              "The shell that executed Node.js should see the exit code as `1`.",
+              "Calling `process.exit()` will force the process to exit as quickly as possible\neven if there are still asynchronous operations pending that have not yet\ncompleted fully, including I/O operations to `process.stdout` and\n`process.stderr`.",
+              "The `process.exitCode` property can be set to\ntell the process which exit code to use when the process exits gracefully."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4833,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "process.exitCode"
+            ],
+            "page": null,
+            "quotes": [
+              "Specifying a code to `process.exit(code)` will override any\nprevious setting of `process.exitCode`."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "proc-hrtime",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4863,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "process.hrtime.bigint()"
+            ],
+            "page": null,
+            "quotes": [
+              "The `bigint` version of the `process.hrtime()` method returning the\ncurrent high-resolution real time in nanoseconds as a `bigint`.",
+              "Unlike `process.hrtime()`, it does not support an additional `time`\nargument since the difference can just be computed directly\nby subtraction of the two `bigint`s.",
+              "const start = hrtime.bigint();"
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4861,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "process.hrtime([time])"
+            ],
+            "page": null,
+            "quotes": [
+              "These times are relative to an arbitrary time in the\npast, and not related to the time of day and therefore not subject to clock\ndrift.",
+              "> Stability: 3 - Legacy. Use `process.hrtime.bigint()` instead."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 4862,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "process.hrtime([time])"
+            ],
+            "page": null,
+            "quotes": [
+              "console.log(`Benchmark took ${diff[0] * NS_PER_SEC + diff[1]} nanoseconds`);"
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "proc-sigint",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4767,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "Process events",
+              "Event: 'exit'"
+            ],
+            "page": null,
+            "quotes": [
+              "The `'exit'` event is emitted when the Node.js process is about to exit as a\nresult of either:",
+              "Listener functions **must** only perform **synchronous** operations. The Node.js\nprocess will exit immediately after calling the `'exit'` event listeners\ncausing any additional work still queued in the event loop to be abandoned."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4989,
+            "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+            "documentTitle": "Child process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+            "headingPath": [
+              "Child process",
+              "Class: ChildProcess",
+              "Event: 'exit'"
+            ],
+            "page": null,
+            "quotes": [
+              "Node.js establishes signal handlers for `SIGINT` and `SIGTERM` and Node.js\nprocesses will not terminate immediately due to receipt of those signals.",
+              "Rather, Node.js will perform a sequence of cleanup actions and then will\nre-raise the handled signal."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "proc-beforeexit",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4764,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "Process events",
+              "Event: 'beforeExit'"
+            ],
+            "page": null,
+            "quotes": [
+              "The `'beforeExit'` event is emitted when Node.js empties its event loop and has\nno additional work to schedule.",
+              "Normally, the Node.js process will exit when\nthere is no work scheduled, but a listener registered on the `'beforeExit'`\nevent can make asynchronous calls, and thereby cause the Node.js process to\ncontinue.",
+              "The listener callback function is invoked with the value of\n`process.exitCode` passed as the only argument.",
+              "The `'beforeExit'` event is _not_ emitted for conditions causing explicit\ntermination, such as calling `process.exit()` or uncaught exceptions.",
+              "The `'beforeExit'` should _not_ be used as an alternative to the `'exit'` event\nunless the intention is to schedule additional work."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4767,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "Process events",
+              "Event: 'exit'"
+            ],
+            "page": null,
+            "quotes": [
+              "Listener functions **must** only perform **synchronous** operations. The Node.js\nprocess will exit immediately after calling the `'exit'` event listeners\ncausing any additional work still queued in the event loop to be abandoned."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "cp-spawn",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4946,
+            "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+            "documentTitle": "Child process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+            "headingPath": [
+              "Child process",
+              "Asynchronous process creation",
+              "child_process.execFile(file[, args][, options][, callback])"
+            ],
+            "page": null,
+            "quotes": [
+              "Rather, the specified\nexecutable `file` is spawned directly as a new process making it slightly more\nefficient than `child_process.exec()`.",
+              "Since a shell is\nnot spawned, behaviors such as I/O redirection and file globbing are not\nsupported."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4956,
+            "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+            "documentTitle": "Child process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+            "headingPath": [
+              "Child process",
+              "Asynchronous process creation",
+              "child_process.spawn(command[, args][, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "**Default:** `false` (no shell)."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 4936,
+            "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+            "documentTitle": "Child process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+            "headingPath": [
+              "Child process",
+              "Asynchronous process creation",
+              "Spawning .bat and .cmd files on Windows"
+            ],
+            "page": null,
+            "quotes": [
+              "On Windows,\nhowever, `.bat` and `.cmd` files are not executable on their own without a\nterminal, and therefore cannot be launched using `child_process.execFile()`."
+            ]
+          },
+          {
+            "n": 4,
+            "chunkId": 4949,
+            "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+            "documentTitle": "Child process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+            "headingPath": [
+              "Child process",
+              "Asynchronous process creation",
+              "child_process.execFile(file[, args][, options][, callback])"
+            ],
+            "page": null,
+            "quotes": [
+              "const { execFile } = require('node:child_process');"
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "cp-maxbuffer",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4938,
+            "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+            "documentTitle": "Child process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+            "headingPath": [
+              "Child process",
+              "Asynchronous process creation",
+              "child_process.exec(command[, options][, callback])"
+            ],
+            "page": null,
+            "quotes": [
+              "* `maxBuffer` {number} Largest amount of data in bytes allowed on stdout or stderr. If exceeded, the child process is terminated and any output is truncated."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4979,
+            "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+            "documentTitle": "Child process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+            "headingPath": [
+              "Child process",
+              "Synchronous process creation",
+              "child_process.execSync(command[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "* `maxBuffer` {number} Largest amount of data in bytes allowed on stdout or stderr. If exceeded, the child process is terminated and any output is truncated."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 4982,
+            "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+            "documentTitle": "Child process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+            "headingPath": [
+              "Child process",
+              "Synchronous process creation",
+              "child_process.spawnSync(command[, args][, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "* `maxBuffer` {number} Largest amount of data in bytes allowed on stdout or stderr. If exceeded, the child process is terminated and any output is truncated."
+            ]
+          },
+          {
+            "n": 4,
+            "chunkId": 4975,
+            "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+            "documentTitle": "Child process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+            "headingPath": [
+              "Child process",
+              "Synchronous process creation",
+              "child_process.execFileSync(file[, args][, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "* `maxBuffer` {number} Largest amount of data in bytes allowed on stdout or stderr. If exceeded, the child process is terminated."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "worker-to-main",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 5038,
+            "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+            "documentTitle": "Worker threads",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+            "headingPath": [
+              "Worker threads",
+              "worker.parentPort"
+            ],
+            "page": null,
+            "quotes": [
+              "Messages sent using\n`parentPort.postMessage()` are available in the parent thread\nusing `worker.on('message')`",
+              "If this thread is a `Worker`, this is a `MessagePort`\nallowing communication with the parent thread."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 5084,
+            "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+            "documentTitle": "Worker threads",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+            "headingPath": [
+              "Worker threads",
+              "Class: Worker",
+              "Event: 'message'"
+            ],
+            "page": null,
+            "quotes": [
+              "The `'message'` event is emitted when the worker thread has invoked\n`require('node:worker_threads').parentPort.postMessage()`.",
+              "All messages sent from the worker thread are emitted before the\n`'exit'` event is emitted on the `Worker` object."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 5040,
+            "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+            "documentTitle": "Worker threads",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+            "headingPath": [
+              "Worker threads",
+              "worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+            ],
+            "page": null,
+            "quotes": [
+              "This method should be used when the target thread is not the direct\nparent or child of the current thread."
+            ]
+          },
+          {
+            "n": 4,
+            "chunkId": 5041,
+            "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+            "documentTitle": "Worker threads",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+            "headingPath": [
+              "Worker threads",
+              "worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+            ],
+            "page": null,
+            "quotes": [
+              "await postMessageToThread(0, { message: 'ping' });"
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "worker-channel",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 5057,
+            "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+            "documentTitle": "Worker threads",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+            "headingPath": [
+              "Worker threads",
+              "Class: MessageChannel"
+            ],
+            "page": null,
+            "quotes": [
+              "The `MessageChannel` has no methods of its own. `new MessageChannel()`\nyields an object with `port1` and `port2` properties, which refer to linked\n`MessagePort` instances."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 5076,
+            "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+            "documentTitle": "Worker threads",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+            "headingPath": [
+              "Worker threads",
+              "Class: Worker"
+            ],
+            "page": null,
+            "quotes": [
+              "users can create\na `MessageChannel` object on either thread and pass one of the\n`MessagePort`s on that `MessageChannel` to the other thread through a\npre-existing channel, such as the global one.",
+              "While the `MessagePort` object on the parent\nside is not directly exposed, its functionalities are exposed through\n`worker.postMessage()` and the `worker.on('message')` event\non the `Worker` object for the parent thread."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 5065,
+            "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+            "documentTitle": "Worker threads",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+            "headingPath": [
+              "Worker threads",
+              "Class: MessagePort",
+              "port.postMessage(value[, transferList])"
+            ],
+            "page": null,
+            "quotes": [
+              "// This can be used, for example, to create communication channels between\n// multiple `Worker` threads that are children of the same parent thread."
+            ]
+          },
+          {
+            "n": 4,
+            "chunkId": 5062,
+            "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+            "documentTitle": "Worker threads",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+            "headingPath": [
+              "Worker threads",
+              "Class: MessagePort",
+              "port.close()"
+            ],
+            "page": null,
+            "quotes": [
+              "Disables further sending of messages on either side of the connection."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "crypto-sha256",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 5167,
+            "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+            "documentTitle": "Crypto",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+            "headingPath": [
+              "Crypto",
+              "Class: Hash"
+            ],
+            "page": null,
+            "quotes": [
+              "const hash = createHash('sha256');\n\nhash.update('some data to hash');\nconsole.log(hash.digest('hex'));"
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 5170,
+            "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+            "documentTitle": "Crypto",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+            "headingPath": [
+              "Crypto",
+              "Class: Hash",
+              "hash.digest([encoding])"
+            ],
+            "page": null,
+            "quotes": [
+              "If `encoding` is provided a string will be returned; otherwise\na `Buffer` is returned.",
+              "The `Hash` object can not be used again after `hash.digest()` method has been\ncalled."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 5252,
+            "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+            "documentTitle": "Crypto",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+            "headingPath": [
+              "Crypto",
+              "node:crypto module methods and properties",
+              "crypto.hash(algorithm, data[, outputEncoding])"
+            ],
+            "page": null,
+            "quotes": [
+              "A utility for creating one-shot hash digests of data. It can be faster than\nthe object-based `crypto.createHash()` when hashing a smaller amount of data\n(<= 5MB) that's readily available.",
+              "Stability: 1.2 - Release candidate"
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "crypto-timing",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 5324,
+            "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+            "documentTitle": "Crypto",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+            "headingPath": [
+              "Crypto",
+              "node:crypto module methods and properties",
+              "crypto.timingSafeEqual(a, b)"
+            ],
+            "page": null,
+            "quotes": [
+              "This function compares the underlying bytes that represent the given\n`ArrayBuffer`, `TypedArray`, or `DataView` instances using a constant-time\nalgorithm.",
+              "This is suitable for\ncomparing HMAC digests or secret values like authentication cookies or\ncapability urls.",
+              "`a` and `b` must both be `Buffer`s, `TypedArray`s, or `DataView`s, and they\nmust have the same byte length. An error is thrown if `a` and `b` have\ndifferent byte lengths.",
+              "When both of the inputs are `Float32Array`s or\n`Float64Array`s, this function might return unexpected results due to IEEE 754\nencoding of floating-point numbers.",
+              "Use of `crypto.timingSafeEqual` does not guarantee that the _surrounding_ code\nis timing-safe."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 5184,
+            "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+            "documentTitle": "Crypto",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+            "headingPath": [
+              "Crypto",
+              "Class: KeyObject",
+              "keyObject.equals(otherKeyObject)"
+            ],
+            "page": null,
+            "quotes": [
+              "Returns `true` or `false` depending on whether the keys have exactly the same\ntype, value, and parameters. This method is not\nconstant time."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "crypto-aes",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 5115,
+            "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+            "documentTitle": "Crypto",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+            "headingPath": [
+              "Crypto",
+              "Class: Cipher"
+            ],
+            "page": null,
+            "quotes": [
+              "// First, we'll generate the key. The key length is dependent on the algorithm.\n// In this case for aes192, it is 24 bytes (192 bits).",
+              "const cipher = createCipheriv(algorithm, key, iv);"
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 5233,
+            "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+            "documentTitle": "Crypto",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+            "headingPath": [
+              "Crypto",
+              "node:crypto module methods and properties",
+              "crypto.createCipheriv(algorithm, key, iv[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "Both arguments must be `'utf8'` encoded strings,\nBuffers, `TypedArray`, or `DataView`s. The `key` may optionally be\na `KeyObject` of type `secret`.",
+              "Initialization vectors should be unpredictable and unique; ideally, they will be\ncryptographically random. They do not have to be secret: IVs are typically just\nadded to ciphertext messages unencrypted."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 5132,
+            "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+            "documentTitle": "Crypto",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+            "headingPath": [
+              "Crypto",
+              "Class: Decipher"
+            ],
+            "page": null,
+            "quotes": [
+              "let decrypted = decipher.update(encrypted, 'hex', 'utf8');\ndecrypted += decipher.final('utf8');"
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "url-file",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 5408,
+            "documentId": "557f927d-d402-40aa-a9c8-e3448ab17b4a",
+            "documentTitle": "URL",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/url.md",
+            "headingPath": [
+              "URL",
+              "The WHATWG URL API",
+              "url.pathToFileURL(path[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "This function ensures that `path` is resolved absolutely, and that the URL\ncontrol characters are correctly encoded when converting into a File URL.",
+              "* Returns: {URL} The file URL object.",
+              "`true` if the `path` should be\ntreated as a windows filepath, `false` for posix, and\n`undefined` for the system default."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 5403,
+            "documentId": "557f927d-d402-40aa-a9c8-e3448ab17b4a",
+            "documentTitle": "URL",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/url.md",
+            "headingPath": [
+              "URL",
+              "The WHATWG URL API",
+              "url.fileURLToPath(url[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "This function ensures the correct decodings of percent-encoded characters as\nwell as ensuring a cross-platform valid absolute path string."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "timers-immediate",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 5454,
+            "documentId": "d557fcc3-887d-4622-9825-493007765359",
+            "documentTitle": "Timers",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/timers.md",
+            "headingPath": [
+              "Timers",
+              "Scheduling timers",
+              "setImmediate(callback[, ...args])"
+            ],
+            "page": null,
+            "quotes": [
+              "Schedules the \"immediate\" execution of the `callback` after I/O events'\ncallbacks.",
+              "* Returns: {Immediate} for use with `clearImmediate()`",
+              "When multiple calls to `setImmediate()` are made, the `callback` functions are\nqueued for execution in the order in which they are created. The entire callback\nqueue is processed every event loop iteration.",
+              "If an immediate timer is queued\nfrom inside an executing callback, that timer will not be triggered until the\nnext event loop iteration.",
+              "This method has a custom variant for promises that is available using\n`timersPromises.setImmediate()`."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "timers-sleep",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 5463,
+            "documentId": "d557fcc3-887d-4622-9825-493007765359",
+            "documentTitle": "Timers",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/timers.md",
+            "headingPath": [
+              "Timers",
+              "Timers Promises API",
+              "timersPromises.setTimeout([delay[, value[, options]]])"
+            ],
+            "page": null,
+            "quotes": [
+              "* `delay` {number} The number of milliseconds to wait before fulfilling the\npromise. **Default:** `1`.",
+              "* `signal` {AbortSignal} An optional `AbortSignal` that can be used to\ncancel the scheduled `Timeout`."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 5456,
+            "documentId": "d557fcc3-887d-4622-9825-493007765359",
+            "documentTitle": "Timers",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/timers.md",
+            "headingPath": [
+              "Timers",
+              "Scheduling timers",
+              "setTimeout(callback[, delay[, ...args]])"
+            ],
+            "page": null,
+            "quotes": [
+              "This method has a custom variant for promises that is available using\n`timersPromises.setTimeout()`."
+            ]
+          },
+          {
+            "n": 3,
+            "chunkId": 5467,
+            "documentId": "d557fcc3-887d-4622-9825-493007765359",
+            "documentTitle": "Timers",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/timers.md",
+            "headingPath": [
+              "Timers",
+              "Timers Promises API",
+              "timersPromises.scheduler.wait(delay[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "Calling `timersPromises.scheduler.wait(delay, options)` is equivalent\nto calling `timersPromises.setTimeout(delay, undefined, options)`.",
+              "> Stability: 1 - Experimental"
+            ]
+          },
+          {
+            "n": 4,
+            "chunkId": 5465,
+            "documentId": "d557fcc3-887d-4622-9825-493007765359",
+            "documentTitle": "Timers",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/timers.md",
+            "headingPath": [
+              "Timers",
+              "Timers Promises API",
+              "timersPromises.setInterval([delay[, value[, options]]])"
+            ],
+            "page": null,
+            "quotes": [
+              "Returns an async iterator that generates values in an interval of `delay` ms."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "none-webpack",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 4017,
+            "documentId": "6a2b2495-659d-4d1c-8592-528108b509de",
+            "documentTitle": "Path",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/path.md",
+            "headingPath": [
+              "Path",
+              "path.join([...paths])"
+            ],
+            "page": null,
+            "quotes": [
+              "The `path.join()` method joins all given `path` segments together using the\nplatform-specific separator as a delimiter, then normalizes the resulting path."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4012,
+            "documentId": "6a2b2495-659d-4d1c-8592-528108b509de",
+            "documentTitle": "Path",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/path.md",
+            "headingPath": [
+              "Path",
+              "path.format(pathObject)"
+            ],
+            "page": null,
+            "quotes": [
+              "The `path.format()` method returns a path string from an object. This is the\nopposite of `path.parse()`."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "none-postgres",
+        "sources": [],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      {
+        "id": "none-k8s",
+        "sources": [
+          {
+            "n": 1,
+            "chunkId": 5080,
+            "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+            "documentTitle": "Worker threads",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+            "headingPath": [
+              "Worker threads",
+              "Class: Worker",
+              "new Worker(filename[, options])"
+            ],
+            "page": null,
+            "quotes": [
+              "`resourceLimits` {Object} An optional set of resource limits for the new JS engine instance.",
+              "`maxOldGenerationSizeMb` {number} The maximum size of the main heap in MB."
+            ]
+          },
+          {
+            "n": 2,
+            "chunkId": 4807,
+            "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+            "documentTitle": "Process",
+            "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+            "headingPath": [
+              "Process",
+              "process.constrainedMemory()"
+            ],
+            "page": null,
+            "quotes": [
+              "Gets the amount of memory available to the process (in bytes) based on\nlimits imposed by the OS."
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      }
+    ]
+  }
+}
