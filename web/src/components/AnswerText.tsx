@@ -54,7 +54,7 @@ export function AnswerText(props: Props) {
               <pre>
                 <code data-lang={fence[1] || undefined}>{fence[2]!.replace(/\n$/, '')}</code>
               </pre>
-              {fence[3] && <figcaption>{inline(fence[3], props, `${p}-c`)}</figcaption>}
+              {fence[3] && <figcaption>From {inline(fence[3], props, `${p}-c`)}</figcaption>}
             </figure>
           );
         }

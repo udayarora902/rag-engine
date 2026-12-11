@@ -42,6 +42,11 @@ export const config = {
   // When set, write endpoints require `Authorization: Bearer <token>`.
   ingestToken: process.env.INGEST_TOKEN || undefined,
   maxUploadBytes: int('MAX_UPLOAD_MB', 20) * 1024 * 1024,
+  // Requests per minute per client IP. 0 turns a limit off.
+  answerRateLimit: int('ANSWER_RATE_LIMIT', 10, 0),
+  ingestRateLimit: int('INGEST_RATE_LIMIT', 30, 0),
+  // Addresses allowed to set X-Forwarded-For (the web app), comma separated.
+  trustProxy: (process.env.TRUST_PROXY ?? '127.0.0.1,::1').split(',').map((s) => s.trim()).filter(Boolean),
   maxChunksPerDocument: int('MAX_CHUNKS_PER_DOCUMENT', 5000),
   modelCacheDir: process.env.MODEL_CACHE_DIR ?? '.cache/models',
   logLevel: process.env.LOG_LEVEL ?? 'info',

@@ -11,7 +11,7 @@ RAG Engine is built in the open, one phase at a time. Each phase is measured bef
 | 3. Answers | Reranking, answers from Claude with numbered citations, and a semantic cache | Done |
 | 4. Evals | A labelled question set, retrieval and citation scores, and a baseline that catches regressions | Done |
 | 5. UI | Ask, ingest and compare eval runs in the browser | Done |
-| 6. Live demo | Hosted Postgres with pgvector, the API and the UI online | Next |
+| 6. Hardening | Delete documents, rate limits, a password and server-side tokens for the UI, security headers | Done |
 
 ## What phase 1 does
 
@@ -31,7 +31,7 @@ upload or URL ──► API ──► documents table ──NOTIFY──► work
 - **No API key needed.** Embeddings run on your CPU with [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5), a 34 MB model, downloaded once on first run.
 - **One database.** Postgres with pgvector stores documents, chunks and vectors, and also acts as the job queue. There is no Redis to run.
 - **Hybrid search.** Every question runs a vector search and a keyword search, and the two rankings are fused. Vectors catch meaning ("read a whole file" finds `fs.readFile`); keywords catch exact terms and identifiers.
-- **Safe to expose.** URL fetching refuses private and cloud-metadata addresses, including through redirects and DNS tricks. Uploads have a size limit, and writes can require a token.
+- **Safe to expose.** URL fetching refuses private and cloud-metadata addresses, including through redirects and DNS tricks. Uploads have a size limit, writes and answers can require tokens, and both are rate limited per client.
 
 ## Quick start
 
@@ -71,6 +71,9 @@ curl http://127.0.0.1:3000/v1/documents/<id>
 
 # List documents, newest first
 curl 'http://127.0.0.1:3000/v1/documents?limit=20&cursor=<nextCursor>'
+
+# Delete a document with its chunks (204, or 404 if it is not there)
+curl -X DELETE http://127.0.0.1:3000/v1/documents/<id>
 ```
 
 | Response | Meaning |
@@ -80,6 +83,7 @@ curl 'http://127.0.0.1:3000/v1/documents?limit=20&cursor=<nextCursor>'
 | `400` | Bad input, including URLs that point at private addresses |
 | `401` | `INGEST_TOKEN` is set and the request did not send it |
 | `413` | Over the upload limit |
+| `429` | Over `INGEST_RATE_LIMIT`; the `retry-after` header says when to try again |
 | `415` | Not Markdown, HTML, PDF or text |
 | `502` / `504` | The URL could not be fetched, or timed out |
 
@@ -96,6 +100,7 @@ There is also a CLI that works without the API:
 npm run ingest -- [--wait] <file-or-url>...
 npm run search -- [--mode hybrid|vector|keyword] [--limit n] <question>
 npm run ask    -- [--no-cache] <question>
+npm run delete -- <document-id>...
 ```
 
 ## Answers
@@ -135,6 +140,7 @@ The response has the answer, the cited `sources` (document, heading path, quoted
 | `200` | Answered, or told you the documents don't cover it |
 | `400` | Blank or over-long question, or a bad document id |
 | `401` | `ANSWER_TOKEN` is set and the request did not send it |
+| `429` | Over `ANSWER_RATE_LIMIT` (cached answers count too) |
 | `422` | Claude declined to answer |
 | `429` / `502` | Claude is rate limited or could not be reached |
 | `503` | No Claude credentials are configured |
@@ -209,6 +215,27 @@ The UI lives in [`web/`](web) (Next.js). It talks to the API through its own `/a
 - **Documents.** Add a URL or upload a file and watch it go from queued to ready.
 - **Evals.** The scores of every retriever from the latest saved run, a question-by-question comparison of any two retrievers, and a comparison between runs. Save a run with `npm run eval -- --split all --save --label "what changed"`; the page reads `evals/runs/` when the UI is built.
 
+### Running it locally and sharing it
+
+RAG Engine runs on your own machine; there is no hosted demo. To show it to someone, run the three processes above and, for answers without an API key, start the API with `ANSWER_PROVIDER=cli` so it uses the Claude Code CLI you are signed in to.
+
+To share it for a while, put it behind a tunnel to port 4400, for example `ssh -R 80:127.0.0.1:4400 nokey@localhost.run` or `cloudflared tunnel --url http://127.0.0.1:4400`. Before you do, lock it down:
+
+```bash
+# API: require tokens for writes and answers
+INGEST_TOKEN=<long random> ANSWER_TOKEN=<long random> ANSWER_PROVIDER=cli npm start
+
+# UI: the same tokens, plus a password for the whole site
+cd web && SITE_PASSWORD=<password> INGEST_TOKEN=<same> ANSWER_TOKEN=<same> npm start
+```
+
+- **The password** puts every page and the `/api/rag` path behind HTTP Basic auth (any user name). Build assets stay public so the sign-in prompt never breaks a page.
+- **The tokens never reach the browser.** The UI's server adds them to requests it forwards to the API and drops whatever `Authorization` header the browser sent.
+- **Rate limits** count each browser separately: the API trusts the `X-Forwarded-For` address set by proxies on `TRUST_PROXY` addresses (loopback by default), so behind a tunnel it counts the address the tunnel reports.
+- Pages also send `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and a permissions policy that turns off the camera, microphone and location.
+
+Free tunnels are slow (several seconds per page) and rotate their address. That is the tunnel, not the app: pages load in milliseconds locally.
+
 The design notes are in [`web/DESIGN.md`](web/DESIGN.md). Every page was checked in a production build at desktop and phone widths: no console errors, no axe accessibility violations, every keyboard focus stop visible, and layout shift under 0.02.
 
 
@@ -217,16 +244,21 @@ All settings are environment variables; see [`.env.example`](.env.example).
 | Variable | Default | |
 |---|---|---|
 | `DATABASE_URL` | `postgres://localhost:5432/rag_engine` | |
-| `INGEST_TOKEN` | unset | When set, uploads need `Authorization: Bearer <token>`. Set it before exposing the API. |
+| `INGEST_TOKEN` | unset | When set, uploads and deletes need `Authorization: Bearer <token>`. Set it before exposing the API. |
+| `INGEST_RATE_LIMIT` | `30` | Uploads per minute per client; `0` turns it off |
 | `MAX_UPLOAD_MB` | `20` | Applies to uploads and fetched URLs |
 | `MAX_CHUNKS_PER_DOCUMENT` | `5000` | Larger documents fail with a clear error instead of running for hours |
 | `ANTHROPIC_API_KEY` | unset | Needed only for answers |
 | `ANSWER_TOKEN` | unset | When set, `POST /v1/answers` needs `Authorization: Bearer <token>`. Set it before exposing the API. |
+| `ANSWER_RATE_LIMIT` | `10` | Answers per minute per client; `0` turns it off |
+| `TRUST_PROXY` | `127.0.0.1,::1` | Addresses allowed to set `X-Forwarded-For`, comma separated |
 | `ANSWER_PROVIDER` | `api` | `cli` answers through the signed-in Claude Code CLI instead of the API, for local use |
 | `ANSWER_MODEL` | `claude-opus-5-5` | |
 | `ANSWER_EFFORT` | `medium` | `low`, `medium`, `high`, `xhigh` or `max`: how much Claude thinks before answering |
 | `CACHE_SIMILARITY` | `0.9` | How close a reworded question must be before the cache compares passages |
 | `PORT`, `HOST` | `3000`, `127.0.0.1` | |
+
+The UI reads three of its own, at runtime: `SITE_PASSWORD` (unset: no password), and `INGEST_TOKEN` and `ANSWER_TOKEN`, which it adds to the requests it forwards. `RAG_API_URL` is read at build time.
 
 ## Design notes
 

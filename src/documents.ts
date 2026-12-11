@@ -137,3 +137,13 @@ export async function listDocuments(limit: number, cursor?: string): Promise<Pag
   const items = rows.slice(0, limit).map(toDocument);
   return { items, nextCursor: rows.length > limit ? encodeCursor(items.at(-1)!) : null };
 }
+
+/**
+ * Delete a document with its stored bytes and chunks (both cascade). A worker holding it
+ * notices on its next lock refresh and drops the job. Cached answers stop matching on
+ * their own: the cache is keyed by a fingerprint of the ready documents.
+ */
+export async function deleteDocument(id: string): Promise<boolean> {
+  const { rowCount } = await pool.query('delete from documents where id = $1', [id]);
+  return rowCount === 1;
+}
