@@ -4,7 +4,7 @@ import { answer } from './answer.ts';
 import { config } from './config.ts';
 import { NODE_DOCS_TAG, SEED_URLS } from './corpus.ts';
 import { pool } from './db.ts';
-import { getDocument, type Document } from './documents.ts';
+import { deleteDocument, getDocument, type Document } from './documents.ts';
 import { HttpError } from './errors.ts';
 import { ingestBytes, ingestUrl } from './ingest/sources.ts';
 import { search, type SearchMode } from './search.ts';
@@ -14,7 +14,8 @@ const usage = `usage:
   npm run ingest -- [--wait] <file-or-url>...   queue files or URLs
   npm run seed   -- [--wait]                    queue the Node.js API docs (${NODE_DOCS_TAG})
   npm run search -- [--mode hybrid|vector|keyword] [--limit n] <question>
-  npm run ask    -- [--no-cache] <question>              answer from your documents with Claude`;
+  npm run ask    -- [--no-cache] <question>              answer from your documents with Claude
+  npm run delete -- <document-id>...            delete documents with their chunks`;
 
 async function ingestOne(source: string): Promise<Document | null> {
   try {
@@ -97,6 +98,21 @@ async function runAsk(question: string): Promise<void> {
   }
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function runDelete(ids: string[]): Promise<void> {
+  for (const id of ids) {
+    if (!UUID.test(id)) {
+      console.error(`not a document id: ${id}`);
+      process.exitCode = 2;
+      continue;
+    }
+    const deleted = await deleteDocument(id);
+    console.log(`${deleted ? 'deleted  ' : 'not found'} ${id}`);
+    if (!deleted) process.exitCode = 1;
+  }
+}
+
 async function runIngest(): Promise<void> {
   let sources: string[];
   if (command === 'ingest' && rest.length) sources = rest;
@@ -120,6 +136,7 @@ async function runIngest(): Promise<void> {
 try {
   if (command === 'search' && rest.length) await runSearch(rest.join(' '));
   else if (command === 'ask' && rest.length) await runAsk(rest.join(' '));
+  else if (command === 'delete' && rest.length) await runDelete(rest);
   else await runIngest();
 } finally {
   await pool.end();
