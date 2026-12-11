@@ -103,4 +103,53 @@ describe('API', () => {
     assert.deepEqual(res.json(), { error: 'internal error' });
     await app.close();
   });
+
+  it('deletes a document with its chunks, behind the write token', async () => {
+    const app = await buildApp({ ingestToken: 'del-token' });
+    const auth = { authorization: 'Bearer del-token' };
+    const up = multipart('gone.md', '# Gone\n\nSoon.');
+    const doc = (await app.inject({ method: 'POST', url: '/v1/documents', ...up, headers: { ...up.headers, ...auth } })).json();
+    await pool.query(
+      `insert into chunks (document_id, ord, heading_path, content, token_count, embedding)
+       values ($1, 0, '{Gone}', 'Soon.', 2, array_fill(0.1, array[384])::vector)`,
+      [doc.id],
+    );
+
+    assert.equal((await app.inject({ method: 'DELETE', url: `/v1/documents/${doc.id}` })).statusCode, 401);
+    const del = await app.inject({ method: 'DELETE', url: `/v1/documents/${doc.id}`, headers: auth });
+    assert.equal(del.statusCode, 204);
+    assert.equal(del.body, '');
+    assert.equal((await app.inject({ method: 'GET', url: `/v1/documents/${doc.id}` })).statusCode, 404);
+    const left = await pool.query('select (select count(*) from chunks where document_id = $1)::int as chunks, (select count(*) from document_sources where document_id = $1)::int as sources', [doc.id]);
+    assert.deepEqual(left.rows[0], { chunks: 0, sources: 0 });
+
+    assert.equal((await app.inject({ method: 'DELETE', url: `/v1/documents/${doc.id}`, headers: auth })).statusCode, 404);
+    assert.equal((await app.inject({ method: 'DELETE', url: '/v1/documents/not-a-uuid', headers: auth })).statusCode, 400);
+    await app.close();
+  });
+
+  it('rate limits uploads per client address and says when to retry', async () => {
+    const app = await buildApp({ ingestToken: undefined, ingestRateLimit: 2 });
+    const send = (n: number, ip: string) => {
+      const up = multipart(`n${n}.md`, `# N\n\n${n}`);
+      return app.inject({ method: 'POST', url: '/v1/documents', ...up, headers: { ...up.headers, 'x-forwarded-for': ip } });
+    };
+    assert.equal((await send(1, '203.0.113.1')).statusCode, 202);
+    assert.equal((await send(2, '203.0.113.1')).statusCode, 202);
+    const third = await send(3, '203.0.113.1');
+    assert.equal(third.statusCode, 429);
+    assert.match(third.json().error, /too many requests/);
+    assert.ok(Number(third.headers['retry-after']) > 0);
+    // Another browser behind the same proxy has its own budget.
+    assert.equal((await send(4, '203.0.113.2')).statusCode, 202);
+    await app.close();
+  });
+
+  it('sends nosniff and no-store on API responses', async () => {
+    const app = await buildApp();
+    const res = await app.inject({ method: 'GET', url: '/v1/documents' });
+    assert.equal(res.headers['x-content-type-options'], 'nosniff');
+    assert.equal(res.headers['cache-control'], 'no-store');
+    await app.close();
+  });
 });

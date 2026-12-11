@@ -4,16 +4,20 @@ import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify';
 import { timingSafeEqual } from 'node:crypto';
 import { config } from './config.ts';
 import { pool } from './db.ts';
-import { getDocument, listDocuments, type Document } from './documents.ts';
+import { deleteDocument, getDocument, listDocuments, type Document } from './documents.ts';
 import { HttpError } from './errors.ts';
 import { ingestBytes, ingestUrl } from './ingest/sources.ts';
 import { log } from './log.ts';
+import { rateLimit } from './rate-limit.ts';
 import { search, type SearchMode } from './search.ts';
 
 export interface AppOptions {
   ingestToken?: string;
   answerToken?: string;
   maxUploadBytes?: number;
+  /** Requests per minute per client IP; 0 turns the limit off. */
+  answerRateLimit?: number;
+  ingestRateLimit?: number;
   /** Replaces the Claude call, for tests. */
   createMessage?: CreateMessage;
 }
@@ -26,7 +30,9 @@ export async function buildApp(opts: AppOptions = {}) {
   const ingestToken = 'ingestToken' in opts ? opts.ingestToken : config.ingestToken;
   const maxUploadBytes = opts.maxUploadBytes ?? config.maxUploadBytes;
 
-  const app = Fastify({ loggerInstance: log, bodyLimit: 64 * 1024 });
+  // trustProxy: the web app forwards the browser's address in X-Forwarded-For, so rate
+  // limits count browsers rather than the proxy. Only trusted from TRUST_PROXY addresses.
+  const app = Fastify({ loggerInstance: log, bodyLimit: 64 * 1024, trustProxy: config.trustProxy });
   await app.register(multipart, { limits: { fileSize: maxUploadBytes, files: 1, fields: 2, parts: 3 } });
 
   const answerToken = 'answerToken' in opts ? opts.answerToken : config.answerToken;
@@ -41,9 +47,16 @@ export async function buildApp(opts: AppOptions = {}) {
   };
   const requireToken = tokenCheck(ingestToken);
   const requireAnswerToken = tokenCheck(answerToken);
+  const limitAnswers = rateLimit(opts.answerRateLimit ?? config.answerRateLimit);
+  const limitIngest = rateLimit(opts.ingestRateLimit ?? config.ingestRateLimit);
+
+  app.addHook('onSend', async (_req, reply) => {
+    reply.header('x-content-type-options', 'nosniff');
+    reply.header('cache-control', reply.getHeader('cache-control') ?? 'no-store');
+  });
 
   app.setErrorHandler((err: Error & { statusCode?: number; validation?: unknown }, req, reply) => {
-    if (err instanceof HttpError) return reply.code(err.status).send({ error: err.message });
+    if (err instanceof HttpError) return reply.code(err.status).headers(err.headers).send({ error: err.message });
     // Fastify's own client errors: validation, body too large, bad content type.
     if (err.statusCode && err.statusCode < 500) {
       return reply.code(err.statusCode).send({ error: err.message });
@@ -61,7 +74,7 @@ export async function buildApp(opts: AppOptions = {}) {
     }
   });
 
-  app.post('/v1/documents', { preHandler: requireToken }, async (req: FastifyRequest, reply: FastifyReply) => {
+  app.post('/v1/documents', { preHandler: [requireToken, limitIngest] }, async (req: FastifyRequest, reply: FastifyReply) => {
     let result;
     if (req.isMultipart()) {
       const file = await req.file();
@@ -88,6 +101,14 @@ export async function buildApp(opts: AppOptions = {}) {
     const document = await getDocument(req.params.id);
     if (!document) throw new HttpError(404, 'document not found');
     return serialize(document);
+  });
+
+  app.delete<{ Params: { id: string } }>('/v1/documents/:id', {
+    preHandler: requireToken,
+    schema: { params: { type: 'object', properties: { id: { type: 'string', format: 'uuid' } }, required: ['id'] } },
+  }, async (req, reply) => {
+    if (!(await deleteDocument(req.params.id))) throw new HttpError(404, 'document not found');
+    return reply.code(204).send();
   });
 
   app.get<{ Querystring: { limit: number; cursor?: string } }>('/v1/documents', {
@@ -130,7 +151,7 @@ export async function buildApp(opts: AppOptions = {}) {
   });
 
   app.post<{ Body: { question: string; documentIds?: string[]; cache: boolean } }>('/v1/answers', {
-    preHandler: requireAnswerToken,
+    preHandler: [requireAnswerToken, limitAnswers],
     schema: {
       body: {
         type: 'object',
