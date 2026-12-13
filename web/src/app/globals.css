@@ -1832,3 +1832,14 @@ a.btn {
 .pick select:hover {
   background-color: var(--accent);
 }
+
+/* The sheet is a picture of a page, not text to copy: selecting across it must not light up
+   the page or reveal anything in the hole. The hole holds no text, only its own height. */
+.sheet {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+.sheet-hole { height: 3.4em; }
+.strip ::selection,
+.strip::selection { background: var(--accent); }
