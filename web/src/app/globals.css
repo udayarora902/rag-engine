@@ -1885,3 +1885,5 @@ a.btn {
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+.lost-actions { display: flex; flex-wrap: wrap; gap: 12px; }
