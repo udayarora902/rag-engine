@@ -1869,3 +1869,19 @@ a.btn {
   .chip:hover { border-color: var(--line); background: transparent; }
   .note-link:hover { color: var(--muted); }
 }
+
+/* Retry inside an error notice: an inline text button with a real tap target. */
+.retry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

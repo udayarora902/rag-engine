@@ -423,6 +423,18 @@ export function AskView() {
               {state.unrecorded ? "Not in the recording." : "No answer."}
             </strong>{" "}
             {state.message}
+            {!state.unrecorded && (
+              <>
+                {" "}
+                <button
+                  type="button"
+                  className="retry"
+                  onClick={() => void run(state.question)}
+                >
+                  Try again
+                </button>
+              </>
+            )}
           </p>
         )}
 
