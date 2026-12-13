@@ -1,23 +1,23 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
-import type { EvalRun } from "@/lib/evals";
-import { Marked, Title } from "./Title";
+import { useMemo, useState } from 'react';
+import type { EvalRun } from '@/lib/evals';
+import { Marked, Title } from './Title';
 
 const NAMES: Record<string, string> = {
-  keyword: "Keyword",
-  vector: "Vector",
-  hybrid: "Hybrid",
-  "hybrid+rerank": "Hybrid + rerank",
+  keyword: 'Keyword',
+  vector: 'Vector',
+  hybrid: 'Hybrid',
+  'hybrid+rerank': 'Hybrid + rerank',
 };
 const name = (k: string) => NAMES[k] ?? k;
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
-const rankText = (r: number | null) => (r === null ? "miss" : `#${r}`);
+const rankText = (r: number | null) => (r === null ? 'miss' : `#${r}`);
 const runLabel = (r: EvalRun) =>
-  `${r.label ?? "Unlabelled run"}, ${new Date(r.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}${r.commit ? ` (${r.commit})` : ""}`;
+  `${r.label ?? 'Unlabelled run'}, ${new Date(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}${r.commit ? ` (${r.commit})` : ''}`;
 
 export function EvalsView({ runs }: { runs: EvalRun[] }) {
-  const [runFile, setRunFile] = useState(runs[0]?.file ?? "");
+  const [runFile, setRunFile] = useState(runs[0]?.file ?? '');
   const run = runs.find((r) => r.file === runFile) ?? runs[0];
 
   if (!run) {
@@ -25,8 +25,7 @@ export function EvalsView({ runs }: { runs: EvalRun[] }) {
       <div className="wrap evals-head">
         <Title>Evals</Title>
         <p className="notice">
-          <strong>No saved runs yet.</strong> From the repo root, run{" "}
-          <code>npm run seed -- --wait</code>, then{" "}
+          <strong>No saved runs yet.</strong> From the repo root, run <code>npm run seed -- --wait</code>, then{' '}
           <code>npm run eval -- --split all --save</code>, and rebuild this app.
         </p>
       </div>
@@ -46,9 +45,8 @@ export function EvalsView({ runs }: { runs: EvalRun[] }) {
           <Marked>Evals</Marked>
         </Title>
         <p className="lead">
-          {questions} questions about the Node.js docs, each labelled with the
-          sections that answer it. A retriever scores when one of those sections
-          comes back near the top.
+          {questions} questions about the Node.js docs, each labelled with the sections that answer it. A retriever scores when one of
+          those sections comes back near the top.
         </p>
         <dl className="head-figures">
           <div>
@@ -64,10 +62,7 @@ export function EvalsView({ runs }: { runs: EvalRun[] }) {
           <div className="controls">
             <label>
               Run
-              <select
-                value={run.file}
-                onChange={(e) => setRunFile(e.target.value)}
-              >
+              <select value={run.file} onChange={(e) => setRunFile(e.target.value)}>
                 {runs.map((r) => (
                   <option key={r.file} value={r.file}>
                     {runLabel(r)}
@@ -87,18 +82,13 @@ export function EvalsView({ runs }: { runs: EvalRun[] }) {
 }
 
 function Board({ run }: { run: EvalRun }) {
-  const rows = Object.entries(run.retrieval).sort(
-    (a, b) => b[1].summary.mrr - a[1].summary.mrr,
-  );
+  const rows = Object.entries(run.retrieval).sort((a, b) => b[1].summary.mrr - a[1].summary.mrr);
   return (
     <section className="section" aria-labelledby="board-h">
       <h2 id="board-h" className="h2">
         Which retriever finds the answer
       </h2>
-      <p className="meta">
-        Ranked by mean reciprocal rank: 1.0 means the right section always came
-        first.
-      </p>
+      <p className="meta">Ranked by mean reciprocal rank: 1.0 means the right section always came first.</p>
       <div className="board" role="table" aria-label="Retrieval scores">
         <div className="board-row head" role="row">
           <span role="columnheader">Retriever</span>
@@ -126,43 +116,32 @@ function Board({ run }: { run: EvalRun }) {
             <span role="cell" className="board-name">
               {name(key)}
               <span className="board-sub" aria-hidden="true">
-                MRR {s.mrr.toFixed(3)} ·{" "}
-                {s.p50Ms < 1000
-                  ? `${s.p50Ms} ms`
-                  : `${(s.p50Ms / 1000).toFixed(2)} s`}
+                MRR {s.mrr.toFixed(3)} · {s.p50Ms < 1000 ? `${s.p50Ms} ms` : `${(s.p50Ms / 1000).toFixed(2)} s`}
               </span>
             </span>
-            <span
-              role="cell"
-              className="bar"
-              data-best={i === 0}
-              aria-label={`MRR ${s.mrr.toFixed(3)}`}
-            >
+            <span role="cell" className="bar" data-best={i === 0} aria-label={`MRR ${s.mrr.toFixed(3)}`}>
               <i style={{ transform: `scaleX(${s.mrr})` }} />
             </span>
             <span role="cell" className="num">
-              {pct(s.hitAt["1"] ?? 0)}
+              {pct(s.hitAt['1'] ?? 0)}
             </span>
             <span role="cell" className="num hide-sm">
-              {pct(s.hitAt["5"] ?? 0)}
+              {pct(s.hitAt['5'] ?? 0)}
             </span>
             <span role="cell" className="num">
-              {pct(s.hitAt["8"] ?? 0)}
+              {pct(s.hitAt['8'] ?? 0)}
             </span>
             <span role="cell" className="num hide-sm">
               {s.mrr.toFixed(3)}
             </span>
             <span role="cell" className="num hide-sm">
-              {s.p50Ms < 1000
-                ? `${s.p50Ms} ms`
-                : `${(s.p50Ms / 1000).toFixed(2)} s`}
+              {s.p50Ms < 1000 ? `${s.p50Ms} ms` : `${(s.p50Ms / 1000).toFixed(2)} s`}
             </span>
           </div>
         ))}
       </div>
       <p className="meta" style={{ marginTop: 12 }}>
-        First: the right section ranked first. Top 8: it was among the 8
-        passages an answer is written from.
+        First: the right section ranked first. Top 8: it was among the 8 passages an answer is written from.
       </p>
     </section>
   );
@@ -170,36 +149,19 @@ function Board({ run }: { run: EvalRun }) {
 
 function HeadToHead({ run }: { run: EvalRun }) {
   const keys = Object.keys(run.retrieval);
-  const [a, setA] = useState(keys.includes("hybrid") ? "hybrid" : keys[0]!);
-  const [b, setB] = useState(
-    keys.includes("hybrid+rerank") ? "hybrid+rerank" : (keys[1] ?? keys[0]!),
-  );
+  const [a, setA] = useState(keys.includes('hybrid') ? 'hybrid' : keys[0]!);
+  const [b, setB] = useState(keys.includes('hybrid+rerank') ? 'hybrid+rerank' : (keys[1] ?? keys[0]!));
 
   const { up, down, better, worse, same } = useMemo(() => {
     const rankB = new Map(run.retrieval[b]!.results.map((r) => [r.id, r.rank]));
     // A miss counts as rank 11: worse than anything in the top 10.
     const score = (r: number | null) => r ?? 11;
-    const rows = run.retrieval[a]!.results.map((r) => ({
-      id: r.id,
-      question: r.question ?? r.id,
-      a: r.rank,
-      b: rankB.get(r.id) ?? null,
-    }));
+    const rows = run.retrieval[a]!.results.map((r) => ({ id: r.id, question: r.question ?? r.id, a: r.rank, b: rankB.get(r.id) ?? null }));
     const changedRows = rows.filter((r) => score(r.a) !== score(r.b));
-    changedRows.sort(
-      (x, y) =>
-        Math.abs(score(y.a) - score(y.b)) - Math.abs(score(x.a) - score(x.b)) ||
-        x.id.localeCompare(y.id),
-    );
+    changedRows.sort((x, y) => Math.abs(score(y.a) - score(y.b)) - Math.abs(score(x.a) - score(x.b)) || x.id.localeCompare(y.id));
     const up = changedRows.filter((r) => score(r.b) < score(r.a));
     const down = changedRows.filter((r) => score(r.b) > score(r.a));
-    return {
-      up,
-      down,
-      better: up.length,
-      worse: down.length,
-      same: rows.length - changedRows.length,
-    };
+    return { up, down, better: up.length, worse: down.length, same: rows.length - changedRows.length };
   }, [run, a, b]);
 
   return (
@@ -207,9 +169,7 @@ function HeadToHead({ run }: { run: EvalRun }) {
       <h2 id="duel-h" className="h2">
         Head to head
       </h2>
-      <p className="meta">
-        Where two retrievers disagree, question by question.
-      </p>
+      <p className="meta">Where two retrievers disagree, question by question.</p>
       <div className="controls">
         <label>
           Compare
@@ -237,24 +197,11 @@ function HeadToHead({ run }: { run: EvalRun }) {
       ) : (
         <>
           <p className="tally" aria-live="polite">
-            {name(b)} ranks the right section higher for <b>{better}</b>{" "}
-            {better === 1 ? "question" : "questions"}, lower for <b>{worse}</b>,
+            {name(b)} ranks the right section higher for <b>{better}</b> {better === 1 ? 'question' : 'questions'}, lower for <b>{worse}</b>,
             and the same for <b>{same}</b>.
           </p>
-          <DuelGroup
-            title={`${name(b)} ranks it higher`}
-            rows={up}
-            a={a}
-            b={b}
-            bWins
-          />
-          <DuelGroup
-            title={`${name(b)} ranks it lower`}
-            rows={down}
-            a={a}
-            b={b}
-            bWins={false}
-          />
+          <DuelGroup title={`${name(b)} ranks it higher`} rows={up} a={a} b={b} bWins />
+          <DuelGroup title={`${name(b)} ranks it lower`} rows={down} a={a} b={b} bWins={false} />
         </>
       )}
     </section>
@@ -275,23 +222,18 @@ function CompareRuns({ runs }: { runs: EvalRun[] }) {
       </h2>
       {runs.length < 2 ? (
         <p className="meta">
-          One saved run so far. The next saved run (
-          <code>npm run eval -- --save</code>) shows here, with the questions
-          that moved.
+          One saved run so far. The next saved run (<code>npm run eval -- --save</code>) shows here, with the questions that moved.
         </p>
       ) : (
         <>
           <div className="controls">
             {[
-              ["Before", x, setX],
-              ["After", y, setY],
+              ['Before', x, setX],
+              ['After', y, setY],
             ].map(([label, value, set]) => (
               <label key={label as string}>
                 {label as string}
-                <select
-                  value={value as string}
-                  onChange={(e) => (set as (v: string) => void)(e.target.value)}
-                >
+                <select value={value as string} onChange={(e) => (set as (v: string) => void)(e.target.value)}>
                   {runs.map((r) => (
                     <option key={r.file} value={r.file}>
                       {runLabel(r)}
@@ -302,10 +244,7 @@ function CompareRuns({ runs }: { runs: EvalRun[] }) {
             ))}
           </div>
           {older.split !== newer.split ? (
-            <p className="tally">
-              These runs used different questions ({older.split} and{" "}
-              {newer.split}), so their scores don’t compare.
-            </p>
+            <p className="tally">These runs used different questions ({older.split} and {newer.split}), so their scores don’t compare.</p>
           ) : (
             <div className="table-wrap">
               <table className="deltas">
@@ -327,28 +266,20 @@ function CompareRuns({ runs }: { runs: EvalRun[] }) {
                   {keys.map((k) => {
                     const o = older.retrieval[k]!.summary;
                     const n = newer.retrieval[k]!.summary;
-                    const cell = (
-                      before: number,
-                      after: number,
-                      fmt: (v: number) => string,
-                    ) => {
+                    const cell = (before: number, after: number, fmt: (v: number) => string) => {
                       const d = after - before;
                       return (
-                        <td className={`num${d > 0.0005 ? " up" : ""}`}>
-                          {fmt(after)}{" "}
-                          <span className="meta">
-                            {Math.abs(d) < 0.0005
-                              ? "no change"
-                              : `${d > 0 ? "up" : "down"} ${fmt(Math.abs(d))}`}
-                          </span>
+                        <td className={`num${d > 0.0005 ? ' up' : ''}`}>
+                          {fmt(after)}{' '}
+                          <span className="meta">{Math.abs(d) < 0.0005 ? 'no change' : `${d > 0 ? 'up' : 'down'} ${fmt(Math.abs(d))}`}</span>
                         </td>
                       );
                     };
                     return (
                       <tr key={k}>
                         <th scope="row">{name(k)}</th>
-                        {cell(o.hitAt["1"] ?? 0, n.hitAt["1"] ?? 0, pct)}
-                        {cell(o.hitAt["8"] ?? 0, n.hitAt["8"] ?? 0, pct)}
+                        {cell(o.hitAt['1'] ?? 0, n.hitAt['1'] ?? 0, pct)}
+                        {cell(o.hitAt['8'] ?? 0, n.hitAt['8'] ?? 0, pct)}
                         {cell(o.mrr, n.mrr, (v) => v.toFixed(3))}
                       </tr>
                     );
@@ -371,19 +302,7 @@ interface DuelRow {
 }
 
 /** One side of the head to head: the questions that moved one way, biggest move first. */
-function DuelGroup({
-  title,
-  rows,
-  a,
-  b,
-  bWins,
-}: {
-  title: string;
-  rows: DuelRow[];
-  a: string;
-  b: string;
-  bWins: boolean;
-}) {
+function DuelGroup({ title, rows, a, b, bWins }: { title: string; rows: DuelRow[]; a: string; b: string; bWins: boolean }) {
   if (rows.length === 0) return null;
   return (
     <div className="duel-group">
@@ -400,15 +319,11 @@ function DuelGroup({
           <li key={r.id}>
             <span className="q">{r.question}</span>
             <span className="num">
-              <span className={bWins ? undefined : "better"}>
-                {rankText(r.a)}
-              </span>
+              <span className={bWins ? undefined : 'better'}>{rankText(r.a)}</span>
               <span className="visually-hidden"> with {name(a)}</span>
             </span>
             <span className="num">
-              <span className={bWins ? "better" : undefined}>
-                {rankText(r.b)}
-              </span>
+              <span className={bWins ? 'better' : undefined}>{rankText(r.b)}</span>
               <span className="visually-hidden"> with {name(b)}</span>
             </span>
           </li>
