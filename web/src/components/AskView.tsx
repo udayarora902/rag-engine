@@ -133,8 +133,12 @@ const seconds = (ms: number) =>
   ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`;
 
 export function AskView() {
-  const [question, setQuestion] = useState("");
-  const [state, setState] = useState<State>({ phase: "idle" });
+  // The walkthrough opens on a real answer, so a visitor sees the product before clicking
+  // anything. It renders "reading" from the first paint, so nothing jumps when the answer lands.
+  const [question, setQuestion] = useState(DEMO ? EXAMPLES[0] : "");
+  const [state, setState] = useState<State>(
+    DEMO ? { phase: "loading", question: EXAMPLES[0] } : { phase: "idle" },
+  );
   const [corpus, setCorpus] = useState<Corpus | null | "down">(null);
   const [active, setActive] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
@@ -177,7 +181,7 @@ export function AskView() {
     };
   }, []);
 
-  const run = useCallback(async (raw: string) => {
+  const run = useCallback(async (raw: string, instant = false) => {
     const q = raw.trim();
     if (!q) {
       fieldRef.current?.focus();
@@ -190,7 +194,7 @@ export function AskView() {
     setPinned(null);
     setState({ phase: "loading", question: q });
     try {
-      const answer = await ask(q, ctrl.signal);
+      const answer = await ask(q, ctrl.signal, instant);
       if (!ctrl.signal.aborted)
         setState({ phase: "answer", question: q, answer });
     } catch (err) {
@@ -238,14 +242,13 @@ export function AskView() {
         );
       });
     // Links from the walkthrough open with a question already asked: /?q=...
-    // The walkthrough opens on a real answer, so a visitor sees the product before clicking anything.
     const q =
       new URLSearchParams(window.location.search).get("q") ??
       (DEMO ? EXAMPLES[0] : null);
     if (q)
       queueMicrotask(() => {
         setQuestion(q);
-        void run(q);
+        void run(q, true);
       });
   }, [run]);
 
