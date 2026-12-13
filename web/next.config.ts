@@ -6,6 +6,8 @@ import type { NextConfig } from 'next';
 const api = (process.env.RAG_API_URL ?? 'http://127.0.0.1:3000').replace(/\/$/, '');
 
 const nextConfig: NextConfig = {
+  // Lets a second build (e.g. for screenshots) live beside the one being served.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   // The repo root has its own lockfile; this app is its own project.
   turbopack: { root: path.resolve(import.meta.dirname) },
   poweredByHeader: false,
@@ -24,6 +26,8 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
+    // The recorded walkthrough (NEXT_PUBLIC_DEMO=1) has no API to forward to.
+    if (process.env.NEXT_PUBLIC_DEMO === '1') return [];
     return [{ source: '/api/rag/:path*', destination: `${api}/:path*` }];
   },
 };

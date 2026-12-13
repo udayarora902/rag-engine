@@ -71,6 +71,43 @@ export class ApiError extends Error {
 
 const BASE = '/api/rag';
 
+/**
+ * The public walkthrough has no API behind it: it replays answers recorded from a real local run
+ * (src/demo/recorded.json, made with the API running and ANSWER_PROVIDER=cli). Set at build time.
+ */
+export const DEMO = process.env.NEXT_PUBLIC_DEMO === '1';
+
+export interface Recording {
+  recordedAt: string;
+  documents: RagDocument[];
+  items: { question: string; answer: Answer; search: { results: SearchResult[]; tookMs: number } }[];
+}
+
+let recording: Promise<Recording> | null = null;
+export function loadRecording(): Promise<Recording> {
+  recording ??= import('@/demo/recorded.json').then((m) => m.default as unknown as Recording);
+  return recording;
+}
+
+const norm = (q: string) => q.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** Status for a question the walkthrough has no recording of. */
+export const NOT_RECORDED = 404;
+
+async function replay<T>(pick: (r: Recording) => T | undefined, signal?: AbortSignal): Promise<T> {
+  const r = await loadRecording();
+  const value = pick(r);
+  if (value === undefined) throw new ApiError(NOT_RECORDED, 'This walkthrough replays recorded questions only. Pick one of them, or run RAG Engine locally to ask your own.');
+  // A short pause so the reading state shows; the real timings are printed with the answer.
+  await new Promise((res, rej) => {
+    const t = setTimeout(res, 700);
+    signal?.addEventListener('abort', () => (clearTimeout(t), rej(new DOMException('aborted', 'AbortError'))));
+  });
+  return value;
+}
+
+const find = (r: Recording, q: string) => r.items.find((i) => norm(i.question) === norm(q));
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
@@ -88,6 +125,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export function ask(question: string, signal?: AbortSignal): Promise<Answer> {
+  if (DEMO) return replay((r) => find(r, question)?.answer, signal);
   return call('/v1/answers', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -97,10 +135,12 @@ export function ask(question: string, signal?: AbortSignal): Promise<Answer> {
 }
 
 export function search(q: string, limit = 8, signal?: AbortSignal): Promise<{ results: SearchResult[]; tookMs: number }> {
+  if (DEMO) return replay((r) => find(r, q)?.search, signal);
   return call(`/v1/search?${new URLSearchParams({ q, limit: String(limit) })}`, { signal });
 }
 
 export function listDocuments(): Promise<{ items: RagDocument[]; nextCursor: string | null }> {
+  if (DEMO) return loadRecording().then((r) => ({ items: r.documents, nextCursor: null }));
   return call('/v1/documents?limit=100', { cache: 'no-store' });
 }
 
@@ -116,6 +156,15 @@ export function addFile(file: File): Promise<RagDocument> {
   const form = new FormData();
   form.append('file', file);
   return call('/v1/documents', { method: 'POST', body: form });
+}
+
+export async function deleteDocument(id: string): Promise<void> {
+  const res = await fetch(`${BASE}/v1/documents/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {
+    throw new ApiError(0, 'Could not reach the server. Check your connection.');
+  });
+  if (res.status === 204 || res.status === 404) return; // 404: already gone, which is what was asked
+  const body = (await res.json().catch(() => null)) as { error?: string } | null;
+  throw new ApiError(res.status, body?.error ?? `Delete failed (${res.status})`);
 }
 
 /** "Stream > Writable streams > writable.write()" without the document title repeated. */

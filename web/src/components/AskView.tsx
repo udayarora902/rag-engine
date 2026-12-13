@@ -1,9 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ApiError,
   ask,
+  DEMO,
+  loadRecording,
+  NOT_RECORDED,
   listDocuments,
   search,
   sectionPath,
@@ -31,7 +40,7 @@ type State =
       reason: string;
       results: SearchResult[];
     }
-  | { phase: "error"; question: string; message: string };
+  | { phase: "error"; question: string; message: string; unrecorded?: boolean };
 
 interface Corpus {
   documents: number;
@@ -51,6 +60,75 @@ function withCode(text: string) {
     );
 }
 
+const CORPUS_KEY = "rag-corpus";
+
+/** The empty page explains itself: the real path a question takes, with this corpus's numbers. */
+function Pipeline({ corpus }: { corpus: Corpus | null | "down" }) {
+  if (corpus === "down")
+    return (
+      <section className="pipeline-note">
+        <p className="notice" data-tone="alert">
+          <strong>The API is not running.</strong> Start it from the repo root
+          with <code>npm start</code> and <code>npm run worker</code>, then
+          reload.
+        </p>
+      </section>
+    );
+  if (corpus !== null && corpus.documents === 0)
+    return (
+      <section className="pipeline-note">
+        <p className="notice">
+          <strong>Nothing to read yet.</strong> Add a document on the{" "}
+          <a href="/documents">Documents</a> page, or run{" "}
+          <code>npm run seed</code> for the Node.js docs.
+        </p>
+      </section>
+    );
+  const passages = corpus ? corpus.passages.toLocaleString("en-US") : "…";
+  const docs = corpus ? corpus.documents.toLocaleString("en-US") : "…";
+  return (
+    <section className="pipeline" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title" className="pipeline-title">
+        What happens to your question
+      </h2>
+      <ol className="steps" aria-live="polite">
+        <li className="step">
+          <b>{passages}</b>
+          <p>
+            passages from {docs} documents, searched two ways at once: by the
+            words you used and by what you meant.
+          </p>
+        </li>
+        <li className="step">
+          <b className="num">50 + 50</b>
+          <p>
+            best matches from each search, merged into one ranking. The top 30
+            go on.
+          </p>
+        </li>
+        <li className="step">
+          <b className="num">30 → 8</b>
+          <p>
+            A reranker reads each passage against the question and keeps the 8
+            that answer it.
+          </p>
+        </li>
+        <li className="step">
+          <b>
+            <span className="cite cite-static" aria-hidden="true">
+              1
+            </span>
+          </b>
+          <p>
+            Claude writes from those 8 only, and every claim points at the{" "}
+            <span className="hl hl-step">sentence it came from</span>.
+          </p>
+        </li>
+      </ol>
+    </section>
+  );
+}
+
 const seconds = (ms: number) =>
   ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`;
 
@@ -63,18 +141,40 @@ export function AskView() {
   const inflight = useRef<AbortController | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLTextAreaElement>(null);
+  // The walkthrough offers every recorded question; a local install offers four from the evals.
+  const [examples, setExamples] = useState<string[]>(EXAMPLES);
+  const [recordedAt, setRecordedAt] = useState<string | null>(null);
+  const [allExamples, setAllExamples] = useState(false);
 
   useEffect(() => {
+    let alive = true;
+    // Show the last counts at once on a return visit, then refresh them quietly.
+    try {
+      const saved = sessionStorage.getItem(CORPUS_KEY);
+      if (saved)
+        queueMicrotask(() => alive && setCorpus(JSON.parse(saved) as Corpus));
+    } catch {
+      /* storage blocked: just wait for the fetch */
+    }
     listDocuments()
       .then(({ items }) => {
         const ready = items.filter((d) => d.status === "ready");
-        setCorpus({
+        const next = {
           documents: ready.length,
           passages: ready.reduce((s, d) => s + d.chunkCount, 0),
-        });
+        };
+        try {
+          sessionStorage.setItem(CORPUS_KEY, JSON.stringify(next));
+        } catch {
+          /* ignore */
+        }
+        if (alive) setCorpus(next);
       })
-      .catch(() => setCorpus("down"));
-    return () => inflight.current?.abort();
+      .catch(() => alive && setCorpus("down"));
+    return () => {
+      alive = false;
+      inflight.current?.abort();
+    };
   }, []);
 
   const run = useCallback(async (raw: string) => {
@@ -114,11 +214,40 @@ export function AskView() {
         }
       }
       if (!ctrl.signal.aborted)
-        setState({ phase: "error", question: q, message: e.message });
+        setState({
+          phase: "error",
+          question: q,
+          message: e.message,
+          unrecorded: DEMO && e.status === NOT_RECORDED,
+        });
     } finally {
       if (inflight.current === ctrl) inflight.current = null;
     }
   }, []);
+
+  useEffect(() => {
+    if (DEMO)
+      void loadRecording().then((r) => {
+        setExamples(r.items.map((i) => i.question));
+        setRecordedAt(
+          new Date(r.recordedAt).toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }),
+        );
+      });
+    // Links from the walkthrough open with a question already asked: /?q=...
+    // The walkthrough opens on a real answer, so a visitor sees the product before clicking anything.
+    const q =
+      new URLSearchParams(window.location.search).get("q") ??
+      (DEMO ? EXAMPLES[0] : null);
+    if (q)
+      queueMicrotask(() => {
+        setQuestion(q);
+        void run(q);
+      });
+  }, [run]);
 
   // Move focus to the result so keyboard and screen reader users land on it.
   useEffect(() => {
@@ -127,7 +256,7 @@ export function AskView() {
       state.phase === "fallback" ||
       state.phase === "error"
     )
-      resultRef.current?.focus();
+      resultRef.current?.focus({ preventScroll: true });
   }, [state.phase]);
 
   const onCite = (n: number, how: "enter" | "leave" | "press") => {
@@ -135,19 +264,54 @@ export function AskView() {
       const next = pinned === n ? null : n;
       setPinned(next);
       setActive(next);
-      if (next !== null)
-        document
-          .getElementById(`note-${next}`)
-          ?.scrollIntoView({
-            block: "nearest",
-            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-              ? "auto"
-              : "smooth",
-          });
+      if (next !== null && matchMedia("(min-width: 810px)").matches)
+        document.getElementById(`note-${next}`)?.scrollIntoView({
+          block: "nearest",
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+        });
     } else setActive(how === "enter" ? n : pinned);
   };
 
   const busy = state.phase === "loading";
+
+  const examplesBlock = (
+    <div className="examples-block">
+      <p className="meta" id="examples-label">
+        {DEMO ? "Pick a recorded question" : "Or try a question from the evals"}
+      </p>
+      <ul
+        className="examples"
+        aria-labelledby="examples-label"
+        data-all={allExamples}
+      >
+        {examples.map((ex) => (
+          <li key={ex}>
+            <button
+              type="button"
+              className="chip"
+              onClick={() => {
+                setQuestion(ex);
+                void run(ex);
+              }}
+            >
+              {ex}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {examples.length > 4 && !allExamples && (
+        <button
+          type="button"
+          className="more-ex"
+          onClick={() => setAllExamples(true)}
+        >
+          {examples.length - 4} more recorded questions
+        </button>
+      )}
+    </div>
+  );
 
   return (
     <div className="wrap ask" data-asked={state.phase !== "idle"}>
@@ -186,64 +350,25 @@ export function AskView() {
             }}
           />
           <div className="ask-row">
-            {state.phase === "idle" ? (
-              <ul className="examples" aria-label="Example questions">
-                {EXAMPLES.map((ex) => (
-                  <li key={ex}>
-                    <button
-                      type="button"
-                      className="chip"
-                      onClick={() => {
-                        setQuestion(ex);
-                        void run(ex);
-                      }}
-                    >
-                      {ex}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="meta">Enter asks. Shift and Enter adds a line.</p>
-            )}
+            <p className="meta hide-touch">
+              Enter asks. Shift and Enter adds a line.
+            </p>
             <button className="btn" type="submit" disabled={busy}>
               {busy ? "Reading…" : "Ask"}
             </button>
           </div>
+          {DEMO && (
+            <p className="meta demo-line">
+              <span className="rec" aria-hidden="true" />
+              Recorded walkthrough{recordedAt ? `, ${recordedAt}` : ""}. Real
+              answers from a local run, replayed.
+            </p>
+          )}
+          {(state.phase === "idle" ||
+            (state.phase === "error" && state.unrecorded)) &&
+            examplesBlock}
         </form>
-
-        {state.phase === "idle" && (
-          <div className="stats" aria-live="polite">
-            {corpus === "down" ? (
-              <p className="notice" data-tone="alert">
-                <strong>The API is not running.</strong> Start it from the repo
-                root with <code>npm start</code> and <code>npm run worker</code>
-                , then reload.
-              </p>
-            ) : corpus === null ? (
-              <p className="meta">Counting documents…</p>
-            ) : corpus.documents === 0 ? (
-              <p className="notice">
-                <strong>Nothing to read yet.</strong> Add a document on the{" "}
-                <a href="/documents">Documents</a> page, or run{" "}
-                <code>npm run seed</code> for the Node.js docs.
-              </p>
-            ) : (
-              <>
-                <p className="stat">
-                  <b>{corpus.documents.toLocaleString()}</b>
-                  <span className="meta">documents ready</span>
-                </p>
-                <p className="stat">
-                  <b>{corpus.passages.toLocaleString()}</b>
-                  <span className="meta">
-                    passages searched for every question
-                  </span>
-                </p>
-              </>
-            )}
-          </div>
-        )}
+        {state.phase === "idle" && <Pipeline corpus={corpus} />}
       </div>
 
       <div
@@ -265,12 +390,23 @@ export function AskView() {
 
         {state.phase === "error" && (
           <p className="notice" data-tone="alert">
-            <strong>No answer.</strong> {state.message}
+            <strong>
+              {state.unrecorded ? "Not in the recording." : "No answer."}
+            </strong>{" "}
+            {state.message}
           </p>
         )}
 
         {state.phase === "answer" && (
-          <AnswerPage answer={state.answer} active={active} onCite={onCite} />
+          <AnswerPage
+            answer={state.answer}
+            active={active}
+            pinned={pinned}
+            onCite={onCite}
+          />
+        )}
+        {DEMO && state.phase === "answer" && (
+          <div className="examples-after">{examplesBlock}</div>
         )}
 
         {state.phase === "fallback" && (
@@ -311,13 +447,57 @@ export function AskView() {
 function AnswerPage({
   answer,
   active,
+  pinned,
   onCite,
 }: {
   answer: Answer;
   active: number | null;
+  pinned: number | null;
   onCite: (n: number, how: "enter" | "leave" | "press") => void;
 }) {
   const t = answer.timings;
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  // Sidenotes: on a wide screen each source sits level with the first sentence that cites it.
+  useLayoutEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+    const wide = matchMedia("(min-width: 810px)");
+    const place = () => {
+      const notes = [...page.querySelectorAll<HTMLElement>(".margin > .note")];
+      for (const note of notes) note.style.marginTop = "";
+      if (!wide.matches) return;
+      const top = page.getBoundingClientRect().top;
+      let bottom = 0;
+      for (const note of notes) {
+        const n = note.id.replace("note-", "");
+        const cite = page.querySelector<HTMLElement>(
+          `.answer .cite[data-n="${n}"]`,
+        );
+        // The first note starts level with the answer; later ones with the line that cites them.
+        const want =
+          bottom === 0
+            ? 0
+            : cite
+              ? cite.getBoundingClientRect().top - top - 6
+              : bottom;
+        const gap = bottom === 0 ? 0 : 22;
+        const at = Math.max(want, bottom + gap);
+        note.style.marginTop = `${at - bottom}px`;
+        bottom = note.getBoundingClientRect().bottom - top;
+      }
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    const article = page.querySelector(".answer");
+    if (article) ro.observe(article);
+    wide.addEventListener("change", place);
+    return () => {
+      ro.disconnect();
+      wide.removeEventListener("change", place);
+    };
+  }, [answer]);
+
   return (
     <>
       <p className="meta timings">
@@ -333,9 +513,24 @@ function AnswerPage({
           </>
         )}
       </p>
-      <div className="page">
+      {!answer.answered && (
+        <p className="refused">
+          <strong>Refused.</strong> The documents do not cover this, so it says
+          so instead of answering from memory.
+        </p>
+      )}
+      <div className="page" ref={pageRef}>
         <article className="answer" aria-label="Answer">
-          <AnswerText text={answer.answer} active={active} onCite={onCite} />
+          <AnswerText
+            text={answer.answer}
+            active={active}
+            onCite={onCite}
+            pinned={pinned}
+            renderNote={(n) => {
+              const src = answer.sources.find((x) => x.n === n);
+              return src ? <NoteBody source={src} on /> : null;
+            }}
+          />
         </article>
 
         {answer.sources.length > 0 && (
@@ -347,31 +542,7 @@ function AnswerPage({
                 className="note"
                 data-on={active === s.n}
               >
-                <p className="note-head">
-                  <span className="note-n">{s.n}</span>
-                  <span className="note-title">{s.documentTitle}</span>
-                </p>
-                <p className="note-path">
-                  {sectionPath(s.headingPath)}
-                  {s.page !== null ? `, page ${s.page}` : ""}
-                </p>
-                {s.quotes.map((q, i) => (
-                  <blockquote key={i} className="note-quote">
-                    <span className="hl" data-on={active === s.n}>
-                      {withCode(q)}
-                    </span>
-                  </blockquote>
-                ))}
-                {/^https?:\/\//.test(s.sourceUri) && (
-                  <a
-                    className="note-link"
-                    href={s.sourceUri}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Open the original document
-                  </a>
-                )}
+                <NoteBody source={s} on={active === s.n} />
               </li>
             ))}
           </ol>
@@ -393,6 +564,58 @@ function AnswerPage({
           </details>
         )}
       </div>
+    </>
+  );
+}
+
+function Quote({ text, on }: { text: string; on: boolean }) {
+  return (
+    <blockquote className="note-quote">
+      <span className="hl" data-on={on}>
+        {withCode(text)}
+      </span>
+    </blockquote>
+  );
+}
+
+type SourceNote = Answer["sources"][number];
+
+/** A source as a margin note: title, section path, the quoted sentences and a link out. */
+function NoteBody({ source, on }: { source: SourceNote; on: boolean }) {
+  return (
+    <>
+      <p className="note-head">
+        <span className="note-n">{source.n}</span>
+        <span className="note-title">{source.documentTitle}</span>
+      </p>
+      <p className="note-path">
+        {sectionPath(source.headingPath)}
+        {source.page !== null ? `, page ${source.page}` : ""}
+      </p>
+      {source.quotes.slice(0, 2).map((q, i) => (
+        <Quote key={i} text={q} on={on} />
+      ))}
+      {source.quotes.length > 2 && (
+        <details className="more-quotes">
+          <summary>
+            {source.quotes.length - 2} more quoted{" "}
+            {source.quotes.length === 3 ? "sentence" : "sentences"}
+          </summary>
+          {source.quotes.slice(2).map((q, i) => (
+            <Quote key={i} text={q} on={on} />
+          ))}
+        </details>
+      )}
+      {/^https?:\/\//.test(source.sourceUri) && (
+        <a
+          className="note-link"
+          href={source.sourceUri}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Open the original document
+        </a>
+      )}
     </>
   );
 }

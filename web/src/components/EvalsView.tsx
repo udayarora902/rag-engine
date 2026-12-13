@@ -34,6 +34,9 @@ export function EvalsView({ runs }: { runs: EvalRun[] }) {
 
   const retrievers = Object.keys(run.retrieval);
   const questions = run.retrieval[retrievers[0]!]!.summary.questions;
+  const best = Object.entries(run.retrieval)
+    .map(([k, v]) => [k, v.summary.mrr] as const)
+    .reduce((a, b) => (b[1] > a[1] ? b : a));
 
   return (
     <div className="wrap">
@@ -45,6 +48,16 @@ export function EvalsView({ runs }: { runs: EvalRun[] }) {
           {questions} questions about the Node.js docs, each labelled with the sections that answer it. A retriever scores when one of
           those sections comes back near the top.
         </p>
+        <dl className="head-figures">
+          <div>
+            <dt>labelled questions</dt>
+            <dd>{questions}</dd>
+          </div>
+          <div>
+            <dt>best MRR, {name(best[0])}</dt>
+            <dd>{best[1].toFixed(3)}</dd>
+          </div>
+        </dl>
         {runs.length > 1 && (
           <div className="controls">
             <label>
@@ -80,7 +93,7 @@ function Board({ run }: { run: EvalRun }) {
         <div className="board-row head" role="row">
           <span role="columnheader">Retriever</span>
           <span role="columnheader" className="hide-sm">
-            MRR
+            <span className="visually-hidden">MRR bar</span>
           </span>
           <span role="columnheader" className="num">
             First
@@ -102,6 +115,9 @@ function Board({ run }: { run: EvalRun }) {
           <div key={key} className="board-row" role="row">
             <span role="cell" className="board-name">
               {name(key)}
+              <span className="board-sub" aria-hidden="true">
+                MRR {s.mrr.toFixed(3)} · {s.p50Ms < 1000 ? `${s.p50Ms} ms` : `${(s.p50Ms / 1000).toFixed(2)} s`}
+              </span>
             </span>
             <span role="cell" className="bar" data-best={i === 0} aria-label={`MRR ${s.mrr.toFixed(3)}`}>
               <i style={{ transform: `scaleX(${s.mrr})` }} />
@@ -136,19 +152,16 @@ function HeadToHead({ run }: { run: EvalRun }) {
   const [a, setA] = useState(keys.includes('hybrid') ? 'hybrid' : keys[0]!);
   const [b, setB] = useState(keys.includes('hybrid+rerank') ? 'hybrid+rerank' : (keys[1] ?? keys[0]!));
 
-  const { changed, better, worse, same } = useMemo(() => {
+  const { up, down, better, worse, same } = useMemo(() => {
     const rankB = new Map(run.retrieval[b]!.results.map((r) => [r.id, r.rank]));
     // A miss counts as rank 11: worse than anything in the top 10.
     const score = (r: number | null) => r ?? 11;
     const rows = run.retrieval[a]!.results.map((r) => ({ id: r.id, question: r.question ?? r.id, a: r.rank, b: rankB.get(r.id) ?? null }));
     const changedRows = rows.filter((r) => score(r.a) !== score(r.b));
     changedRows.sort((x, y) => Math.abs(score(y.a) - score(y.b)) - Math.abs(score(x.a) - score(x.b)) || x.id.localeCompare(y.id));
-    return {
-      changed: changedRows,
-      better: changedRows.filter((r) => score(r.b) < score(r.a)).length,
-      worse: changedRows.filter((r) => score(r.b) > score(r.a)).length,
-      same: rows.length - changedRows.length,
-    };
+    const up = changedRows.filter((r) => score(r.b) < score(r.a));
+    const down = changedRows.filter((r) => score(r.b) > score(r.a));
+    return { up, down, better: up.length, worse: down.length, same: rows.length - changedRows.length };
   }, [run, a, b]);
 
   return (
@@ -187,31 +200,8 @@ function HeadToHead({ run }: { run: EvalRun }) {
             {name(b)} ranks the right section higher for <b>{better}</b> {better === 1 ? 'question' : 'questions'}, lower for <b>{worse}</b>,
             and the same for <b>{same}</b>.
           </p>
-          {changed.length > 0 && (
-            <ul className="duel" aria-label={`Questions where ${name(a)} and ${name(b)} differ`}>
-              <li className="meta" aria-hidden="true">
-                <span>Question</span>
-                <span className="num">{name(a)}</span>
-                <span className="num">{name(b)}</span>
-              </li>
-              {changed.map((r) => {
-                const bWins = (r.b ?? 11) < (r.a ?? 11);
-                return (
-                  <li key={r.id}>
-                    <span className="q">{r.question}</span>
-                    <span className="num">
-                      <span className={bWins ? undefined : 'better'}>{rankText(r.a)}</span>
-                      <span className="visually-hidden"> with {name(a)}</span>
-                    </span>
-                    <span className="num">
-                      <span className={bWins ? 'better' : undefined}>{rankText(r.b)}</span>
-                      <span className="visually-hidden"> with {name(b)}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+          <DuelGroup title={`${name(b)} ranks it higher`} rows={up} a={a} b={b} bWins />
+          <DuelGroup title={`${name(b)} ranks it lower`} rows={down} a={a} b={b} bWins={false} />
         </>
       )}
     </section>
@@ -231,12 +221,9 @@ function CompareRuns({ runs }: { runs: EvalRun[] }) {
         Between runs
       </h2>
       {runs.length < 2 ? (
-        <>
-          <p className="tally">One run so far. Once the next run is saved, this shows which questions moved and by how much. To save one:</p>
-          <pre className="cmd">
-            <code>npm run eval -- --split all --save --label &quot;what changed&quot;</code>
-          </pre>
-        </>
+        <p className="meta">
+          One saved run so far. The next saved run (<code>npm run eval -- --save</code>) shows here, with the questions that moved.
+        </p>
       ) : (
         <>
           <div className="controls">
@@ -304,5 +291,44 @@ function CompareRuns({ runs }: { runs: EvalRun[] }) {
         </>
       )}
     </section>
+  );
+}
+
+interface DuelRow {
+  id: string;
+  question: string;
+  a: number | null;
+  b: number | null;
+}
+
+/** One side of the head to head: the questions that moved one way, biggest move first. */
+function DuelGroup({ title, rows, a, b, bWins }: { title: string; rows: DuelRow[]; a: string; b: string; bWins: boolean }) {
+  if (rows.length === 0) return null;
+  return (
+    <div className="duel-group">
+      <h3 className="duel-title">
+        {title} <span className="meta">{rows.length}</span>
+      </h3>
+      <ul className="duel" aria-label={title}>
+        <li className="meta" aria-hidden="true">
+          <span>Question</span>
+          <span className="num">{name(a)}</span>
+          <span className="num">{name(b)}</span>
+        </li>
+        {rows.map((r) => (
+          <li key={r.id}>
+            <span className="q">{r.question}</span>
+            <span className="num">
+              <span className={bWins ? undefined : 'better'}>{rankText(r.a)}</span>
+              <span className="visually-hidden"> with {name(a)}</span>
+            </span>
+            <span className="num">
+              <span className={bWins ? 'better' : undefined}>{rankText(r.b)}</span>
+              <span className="visually-hidden"> with {name(b)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -1,0 +1,3223 @@
+{
+ "recordedAt": "2026-12-13T10:30:15.091Z",
+ "documents": [
+  {
+   "id": "d557fcc3-887d-4622-9825-493007765359",
+   "title": "Timers",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/timers.md",
+   "format": "markdown",
+   "byteSize": 16347,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 30,
+   "createdAt": "2026-12-08T16:48:50.047Z",
+   "updatedAt": "2026-12-08T16:49:23.823Z"
+  },
+  {
+   "id": "557f927d-d402-40aa-a9c8-e3448ab17b4a",
+   "title": "URL",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/url.md",
+   "format": "markdown",
+   "byteSize": 57474,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 90,
+   "createdAt": "2026-12-08T16:48:49.460Z",
+   "updatedAt": "2026-12-08T16:49:23.300Z"
+  },
+  {
+   "id": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+   "title": "Crypto",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+   "format": "markdown",
+   "byteSize": 197047,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 247,
+   "createdAt": "2026-12-08T16:48:48.580Z",
+   "updatedAt": "2026-12-08T16:49:21.372Z"
+  },
+  {
+   "id": "f567722a-2290-4545-a110-8a59fc613142",
+   "title": "Worker threads",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+   "format": "markdown",
+   "byteSize": 50290,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 74,
+   "createdAt": "2026-12-08T16:48:48.214Z",
+   "updatedAt": "2026-12-08T16:49:15.701Z"
+  },
+  {
+   "id": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+   "title": "Child process",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+   "format": "markdown",
+   "byteSize": 83319,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 98,
+   "createdAt": "2026-12-08T16:48:47.343Z",
+   "updatedAt": "2026-12-08T16:49:14.257Z"
+  },
+  {
+   "id": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+   "title": "Process",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+   "format": "markdown",
+   "byteSize": 124293,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 168,
+   "createdAt": "2026-12-08T16:48:46.448Z",
+   "updatedAt": "2026-12-08T16:49:11.644Z"
+  },
+  {
+   "id": "6c7ba518-bd84-40cf-be29-90a41a394aa2",
+   "title": "HTTP",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/http.md",
+   "format": "markdown",
+   "byteSize": 121254,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 211,
+   "createdAt": "2026-12-08T16:48:45.247Z",
+   "updatedAt": "2026-12-08T16:49:06.100Z"
+  },
+  {
+   "id": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+   "title": "Buffer",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+   "format": "markdown",
+   "byteSize": 153485,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 199,
+   "createdAt": "2026-12-08T16:48:43.261Z",
+   "updatedAt": "2026-12-08T16:49:02.122Z"
+  },
+  {
+   "id": "eb02f787-7bca-4f56-b073-a14b10547817",
+   "title": "Stream",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+   "format": "markdown",
+   "byteSize": 153908,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 202,
+   "createdAt": "2026-12-08T16:48:42.917Z",
+   "updatedAt": "2026-12-08T16:48:57.354Z"
+  },
+  {
+   "id": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+   "title": "Events",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+   "format": "markdown",
+   "byteSize": 69863,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 121,
+   "createdAt": "2026-12-08T16:48:42.576Z",
+   "updatedAt": "2026-12-08T16:48:52.887Z"
+  },
+  {
+   "id": "6a2b2495-659d-4d1c-8592-528108b509de",
+   "title": "Path",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/path.md",
+   "format": "markdown",
+   "byteSize": 16606,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 24,
+   "createdAt": "2026-12-08T16:48:42.125Z",
+   "updatedAt": "2026-12-08T16:48:50.371Z"
+  },
+  {
+   "id": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+   "title": "File system",
+   "sourceType": "url",
+   "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+   "format": "markdown",
+   "byteSize": 266410,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 340,
+   "createdAt": "2026-12-08T16:48:41.727Z",
+   "updatedAt": "2026-12-08T16:48:49.540Z"
+  },
+  {
+   "id": "62e0a623-23ba-474b-9389-f33f9ed43013",
+   "title": "Retrieval-augmented generation - Wikipedia",
+   "sourceType": "url",
+   "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+   "format": "html",
+   "byteSize": 277698,
+   "status": "ready",
+   "attempts": 1,
+   "error": null,
+   "chunkCount": 25,
+   "createdAt": "2026-12-06T05:28:21.354Z",
+   "updatedAt": "2026-12-06T05:28:21.964Z"
+  }
+ ],
+ "items": [
+  {
+   "question": "what should I do when write() returns false?",
+   "answer": {
+    "question": "what should I do when write() returns false?",
+    "answer": "When `write()` returns `false`, stop writing more chunks and wait for the `'drain'` event before you continue.[1] A `false` return means the internal buffer has reached the stream's `highWaterMark`.[2] Node.js does let you keep writing, but it will buffer everything until memory runs out and then abort. High memory use also slows garbage collection. On TCP sockets whose remote peer never reads, this can even become a remotely exploitable vulnerability.[1]\n\nIf your data can be generated or fetched on demand, the recommended approach is to wrap it in a `Readable` and use `stream.pipe()`.[1] Otherwise, keep writing until `write()` returns `false`, then resume when the stream drains:\n\n```js\nfunction write() {\n  let ok = true;\n  do {\n    i--;\n    if (i === 0) {\n      writer.write(data, encoding, callback);\n    } else {\n      ok = writer.write(data, encoding);\n    }\n  } while (i > 0 && ok);\n  if (i > 0) {\n    // Had to stop early! Write some more once it drains.\n    writer.once('drain', write);\n  }\n}\n```\n[3]",
+    "answered": true,
+    "sources": [
+     {
+      "n": 1,
+      "chunkId": 4194,
+      "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+      "documentTitle": "Stream",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Writable streams",
+       "Class: stream.Writable",
+       "writable.write(chunk[, encoding][, callback])"
+      ],
+      "page": null,
+      "quotes": [
+       "Once `write()` returns false, do not write more chunks\nuntil the `'drain'` event is emitted.",
+       "While calling `write()` on a stream that\nis not draining is allowed, Node.js will buffer all written chunks until\nmaximum memory usage occurs, at which point it will abort unconditionally.",
+       "Since TCP sockets may never\ndrain if the remote peer does not read the data, writing a socket that is\nnot draining may lead to a remotely exploitable vulnerability.",
+       "If the data to be written can be generated or fetched on demand, it is\nrecommended to encapsulate the logic into a `Readable` and use\n`stream.pipe()`."
+      ]
+     },
+     {
+      "n": 2,
+      "chunkId": 4193,
+      "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+      "documentTitle": "Stream",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Writable streams",
+       "Class: stream.Writable",
+       "writable.write(chunk[, encoding][, callback])"
+      ],
+      "page": null,
+      "quotes": [
+       "The return value is `true` if the internal buffer is less than the\n`highWaterMark` configured when the stream was created after admitting `chunk`."
+      ]
+     },
+     {
+      "n": 3,
+      "chunkId": 4169,
+      "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+      "documentTitle": "Stream",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Writable streams",
+       "Class: stream.Writable",
+       "Event: 'drain'"
+      ],
+      "page": null,
+      "quotes": [
+       "If a call to `stream.write(chunk)` returns `false`, the\n`'drain'` event will be emitted when it is appropriate to resume writing data\nto the stream."
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "chunkId": 4169,
+      "documentTitle": "Stream",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Writable streams",
+       "Class: stream.Writable",
+       "Event: 'drain'"
+      ],
+      "rerankScore": 3.844,
+      "searchRank": 4
+     },
+     {
+      "chunkId": 4194,
+      "documentTitle": "Stream",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Writable streams",
+       "Class: stream.Writable",
+       "writable.write(chunk[, encoding][, callback])"
+      ],
+      "rerankScore": 3.288,
+      "searchRank": 3
+     },
+     {
+      "chunkId": 4301,
+      "documentTitle": "Stream",
+      "headingPath": [
+       "Stream",
+       "API for stream implementers",
+       "Implementing a writable stream",
+       "new stream.Writable([options])"
+      ],
+      "rerankScore": 2.249,
+      "searchRank": 2
+     },
+     {
+      "chunkId": 4193,
+      "documentTitle": "Stream",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Writable streams",
+       "Class: stream.Writable",
+       "writable.write(chunk[, encoding][, callback])"
+      ],
+      "rerankScore": 0.426,
+      "searchRank": 1
+     },
+     {
+      "chunkId": 3707,
+      "documentTitle": "File system",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "fsPromises.cp(src, dest[, options])"
+      ],
+      "rerankScore": -0.523,
+      "searchRank": 16
+     },
+     {
+      "chunkId": 3759,
+      "documentTitle": "File system",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.cp(src, dest[, options], callback)"
+      ],
+      "rerankScore": -0.543,
+      "searchRank": 17
+     },
+     {
+      "chunkId": 4016,
+      "documentTitle": "Path",
+      "headingPath": [
+       "Path",
+       "path.isAbsolute(path)"
+      ],
+      "rerankScore": -0.584,
+      "searchRank": 20
+     },
+     {
+      "chunkId": 4307,
+      "documentTitle": "Stream",
+      "headingPath": [
+       "Stream",
+       "API for stream implementers",
+       "Implementing a writable stream",
+       "writable._write(chunk, encoding, callback)"
+      ],
+      "rerankScore": -1.289,
+      "searchRank": 10
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0
+    },
+    "cached": null,
+    "timings": {
+     "retrieveMs": 201,
+     "rerankMs": 743,
+     "generateMs": 8271,
+     "totalMs": 9264
+    }
+   },
+   "search": {
+    "query": "what should I do when write() returns false?",
+    "mode": "hybrid",
+    "tookMs": 23,
+    "results": [
+     {
+      "chunkId": 4193,
+      "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+      "documentTitle": "Stream",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Writable streams",
+       "Class: stream.Writable",
+       "writable.write(chunk[, encoding][, callback])"
+      ],
+      "content": "* `chunk` {string|Buffer|TypedArray|DataView|any} Optional data to write. For\nstreams not operating in object mode, `chunk` must be a {string}, {Buffer},\n{TypedArray} or {DataView}. For object mode streams, `chunk` may be any\nJavaScript value other than `null`.\n* `encoding` {string|null} The encoding, if `chunk` is a string. **Default:** `'utf8'`\n* `callback` {Function} Callback for when this chunk of data is flushed.\n* Returns: {boolean} `false` if the stream wishes for the calling code to\nwait for the `'drain'` event to be emitted before continuing to write\nadditional data; otherwise `true`.\n\nThe `writable.write()` method writes some data to the stream, and calls the\nsupplied `callback` once the data has been fully handled. If an error\noccurs, the `callback` will be called with the error as its\nfirst argument. The `callback` is called asynchronously and before `'error'` is\nemitted.\n\nThe return value is `true` if the internal buffer is less than the\n`highWaterMark` configured when the stream was created after admitting `chunk`.\nIf `false` is returned, further attempts to write data to the stream should\nstop until the `'drain'` event is emitted.",
+      "page": null,
+      "score": 0.030536130536130537,
+      "vectorRank": 6,
+      "keywordRank": 5,
+      "similarity": 0.7094194466221977
+     },
+     {
+      "chunkId": 4301,
+      "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+      "documentTitle": "Stream",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+      "headingPath": [
+       "Stream",
+       "API for stream implementers",
+       "Implementing a writable stream",
+       "new stream.Writable([options])"
+      ],
+      "content": "* `options` {Object} * `highWaterMark` {number} Buffer level when `stream.write()` starts returning `false`. **Default:** `65536` (64 KiB), or `16` for `objectMode` streams. * `decodeStrings` {boolean} Whether to encode `string`s passed to `stream.write()` to `Buffer`s (with the encoding specified in the `stream.write()` call) before passing them to `stream._write()`. Other types of data are not converted (i.e. `Buffer`s are not decoded into `string`s). Setting to false will prevent `string`s from being converted. **Default:** `true`. * `defaultEncoding` {string} The default encoding that is used when no encoding is specified as an argument to `stream.write()`. **Default:** `'utf8'`. * `objectMode` {boolean} Whether or not the `stream.write(anyObj)` is a valid operation. When set, it becomes possible to write JavaScript values other than string, {Buffer}, {TypedArray} or {DataView} if supported by the stream implementation. **Default:** `false`. * `emitClose` {boolean} Whether or not the stream should emit `'close'` after it has been destroyed. **Default:** `true`. * `write` {Function} Implementation for the",
+      "page": null,
+      "score": 0.030414746543778803,
+      "vectorRank": 2,
+      "keywordRank": 10,
+      "similarity": 0.7186269331797124
+     },
+     {
+      "chunkId": 4194,
+      "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+      "documentTitle": "Stream",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Writable streams",
+       "Class: stream.Writable",
+       "writable.write(chunk[, encoding][, callback])"
+      ],
+      "content": "While a stream is not draining, calls to `write()` will buffer `chunk`, and\nreturn false. Once all currently buffered chunks are drained (accepted for\ndelivery by the operating system), the `'drain'` event will be emitted.\nOnce `write()` returns false, do not write more chunks\nuntil the `'drain'` event is emitted. While calling `write()` on a stream that\nis not draining is allowed, Node.js will buffer all written chunks until\nmaximum memory usage occurs, at which point it will abort unconditionally.\nEven before it aborts, high memory usage will cause poor garbage collector\nperformance and high RSS (which is not typically released back to the system,\neven after the memory is no longer required). Since TCP sockets may never\ndrain if the remote peer does not read the data, writing a socket that is\nnot draining may lead to a remotely exploitable vulnerability.\n\nWriting data while the stream is not draining is particularly\nproblematic for a `Transform`, because the `Transform` streams are paused\nby default until they are piped or a `'data'` or `'readable'` event handler\nis added.\n\nIf the data to be written can be generated or fetched on demand, it is\nrecommended to encapsulate the logic into a `Readable` and use\n`stream.pipe()`. However, if calling `write()` is preferred, it is\npossible to respect backpressure and avoid memory issues using the\n`'drain'` event:",
+      "page": null,
+      "score": 0.02889344262295082,
+      "vectorRank": 20,
+      "keywordRank": 1,
+      "similarity": 0.6948847406965234
+     },
+     {
+      "chunkId": 4169,
+      "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+      "documentTitle": "Stream",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Writable streams",
+       "Class: stream.Writable",
+       "Event: 'drain'"
+      ],
+      "content": "If a call to `stream.write(chunk)` returns `false`, the\n`'drain'` event will be emitted when it is appropriate to resume writing data\nto the stream.\n\n```js\n// Write the data to the supplied writable stream one million times.\n// Be attentive to back-pressure.\nfunction writeOneMillionTimes(writer, data, encoding, callback) {\n  let i = 1000000;\n  write();\n  function write() {\n    let ok = true;\n    do {\n      i--;\n      if (i === 0) {\n        // Last time!\n        writer.write(data, encoding, callback);\n      } else {\n        // See if we should continue, or wait.\n        // Don't pass the callback, because we're not done yet.\n        ok = writer.write(data, encoding);\n      }\n    } while (i > 0 && ok);\n    if (i > 0) {\n      // Had to stop early!\n      // Write some more once it drains.\n      writer.once('drain', write);\n    }\n  }\n}\n```",
+      "page": null,
+      "score": 0.02797067901234568,
+      "vectorRank": 21,
+      "keywordRank": 4,
+      "similarity": 0.692069576280016
+     },
+     {
+      "chunkId": 4495,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Class: Buffer",
+       "buf.write(string[, offset[, length]][, encoding])"
+      ],
+      "content": "* `string` {string} String to write to `buf`.\n* `offset` {integer} Number of bytes to skip before starting to write `string`.\n**Default:** `0`.\n* `length` {integer} Maximum number of bytes to write (written bytes will not\nexceed `buf.length - offset`). **Default:** `buf.length - offset`.\n* `encoding` {string} The character encoding of `string`. **Default:** `'utf8'`.\n* Returns: {integer} Number of bytes written.\n\nWrites `string` to `buf` at `offset` according to the character encoding in\n`encoding`. The `length` parameter is the number of bytes to write. If `buf` did\nnot contain enough space to fit the entire string, only part of `string` will be\nwritten. However, partially encoded characters will not be written.",
+      "page": null,
+      "score": 0.0259915611814346,
+      "vectorRank": 15,
+      "keywordRank": 19,
+      "similarity": 0.6976674642663424
+     },
+     {
+      "chunkId": 4195,
+      "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+      "documentTitle": "Stream",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Writable streams",
+       "Class: stream.Writable",
+       "writable.write(chunk[, encoding][, callback])"
+      ],
+      "content": "```js\nfunction write(data, cb) {\n  if (!stream.write(data)) {\n    stream.once('drain', cb);\n  } else {\n    process.nextTick(cb);\n  }\n}\n\n// Wait for cb to be called before doing any other write.\nwrite('hello', () => {\n  console.log('Write completed, do more writes now.');\n});\n```\n\nA `Writable` stream in object mode will always ignore the `encoding` argument.",
+      "page": null,
+      "score": 0.025206087507926443,
+      "vectorRank": 16,
+      "keywordRank": 23,
+      "similarity": 0.6970362717574141
+     },
+     {
+      "chunkId": 3836,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.writeFile(file, data[, options], callback)",
+       "Using fs.writeFile() with file descriptors"
+      ],
+      "content": "When `file` is a file descriptor, the behavior is almost identical to directly\ncalling `fs.write()` like:\n\n```mjs\nimport { write } from 'node:fs';\nimport { Buffer } from 'node:buffer';\n\nwrite(fd, Buffer.from(data, options.encoding), callback);\n```\n\nThe difference from directly calling `fs.write()` is that under some unusual\nconditions, `fs.write()` might write only part of the buffer and need to be\nretried to write the remaining data, whereas `fs.writeFile()` retries until\nthe data is entirely written (or an error occurs).\n\nThe implications of this are a common source of confusion. In\nthe file descriptor case, the file is not replaced! The data is not necessarily\nwritten to the beginning of the file, and the file's original data may remain\nbefore and/or after the newly written data.\n\nFor example, if `fs.writeFile()` is called twice in a row, first to write the\nstring `'Hello'`, then to write the string `', World'`, the file would contain\n`'Hello, World'`, and might contain some of the file's original data (depending\non the size of the original file, and the position of the file descriptor). If\na file name had been used instead of a descriptor, the file would be guaranteed\nto contain only `', World'`.",
+      "page": null,
+      "score": 0.024722804914593947,
+      "vectorRank": 34,
+      "keywordRank": 11,
+      "similarity": 0.6804404283357445
+     },
+     {
+      "chunkId": 3694,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "Class: FileHandle",
+       "filehandle.write(buffer, offset[, length[, position]])"
+      ],
+      "content": "* `buffer` {Buffer|TypedArray|DataView}\n* `offset` {integer} The start position from within `buffer` where the data\nto write begins.\n* `length` {integer} The number of bytes from `buffer` to write. **Default:**\n`buffer.byteLength - offset`\n* `position` {integer|null} The offset from the beginning of the file where the\ndata from `buffer` should be written. If `position` is not a `number`,\nthe data will be written at the current position. See the POSIX pwrite(2)\ndocumentation for more detail. **Default:** `null`\n* Returns: {Promise}\n\nWrite `buffer` to the file.\n\nThe promise is fulfilled with an object containing two properties:\n\n* `bytesWritten` {integer} the number of bytes written\n* `buffer` {Buffer|TypedArray|DataView} a reference to the\n`buffer` written.\n\nIt is unsafe to use `filehandle.write()` multiple times on the same file\nwithout waiting for the promise to be fulfilled (or rejected). For this\nscenario, use `filehandle.createWriteStream()`.\n\nOn Linux, positional writes do not work when the file is opened in append mode.\nThe kernel ignores the position argument and always appends the data to\nthe end of the file.",
+      "page": null,
+      "score": 0.023088023088023088,
+      "vectorRank": 17,
+      "keywordRank": 39,
+      "similarity": 0.6967667756537773
+     }
+    ]
+   }
+  },
+  {
+   "question": "run a shell command and capture its output",
+   "answer": {
+    "question": "run a shell command and capture its output",
+    "answer": "Use `child_process.exec()`. It starts a shell, runs your command in it and collects the output. When the process ends, it passes `error`, `stdout` and `stderr` to your callback.[1][2] The `stdout` you get back is a string, since `encoding` defaults to `'utf8'`. The shell defaults to `'/bin/sh'` on Unix and `process.env.ComSpec` on Windows. By default, output on stdout or stderr is limited to `1024 * 1024` bytes (`maxBuffer`). If a command writes more than that, the child process is killed and the output is cut off.[3]\n\nThe shell reads the command string directly, so you have to handle special characters yourself. For example, put double quotes around a path that contains spaces: `exec('\"/path/to/test file/test.sh\" arg1 arg2')`.[1]\n\nIf you don't need a callback, `child_process.execSync()` is the synchronous version, but it blocks the Node.js event loop while the command runs.[2] If you don't need shell features such as I/O redirection or file globbing, use `child_process.execFile()`. It runs the executable directly without starting a shell, which makes it slightly more efficient.[4]",
+    "answered": true,
+    "sources": [
+     {
+      "n": 1,
+      "chunkId": 4939,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.exec(command[, options][, callback])"
+      ],
+      "page": null,
+      "quotes": [
+       "Spawns a shell then executes the `command` within that shell, buffering any\ngenerated output.",
+       "exec('\"/path/to/test file/test.sh\" arg1 arg2');"
+      ]
+     },
+     {
+      "n": 2,
+      "chunkId": 4933,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process"
+      ],
+      "page": null,
+      "quotes": [
+       "`child_process.exec()`: spawns a shell and runs a command within that\nshell, passing the `stdout` and `stderr` to a callback function when\ncomplete.",
+       "`child_process.execSync()`: a synchronous version of\n`child_process.exec()` that will block the Node.js event loop."
+      ]
+     },
+     {
+      "n": 3,
+      "chunkId": 4938,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.exec(command[, options][, callback])"
+      ],
+      "page": null,
+      "quotes": [
+       "* `encoding` {string} **Default:** `'utf8'` * `shell` {string} Shell to execute the command with. See Shell requirements and Default Windows shell. **Default:** `'/bin/sh'` on Unix, `process.env.ComSpec` on Windows.",
+       "If exceeded, the child process is terminated and any output is truncated."
+      ]
+     },
+     {
+      "n": 4,
+      "chunkId": 4946,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.execFile(file[, args][, options][, callback])"
+      ],
+      "page": null,
+      "quotes": [
+       "Rather, the specified\nexecutable `file` is spawned directly as a new process making it slightly more\nefficient than `child_process.exec()`.",
+       "Since a shell is\nnot spawned, behaviors such as I/O redirection and file globbing are not\nsupported."
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "chunkId": 4946,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.execFile(file[, args][, options][, callback])"
+      ],
+      "rerankScore": 0.053,
+      "searchRank": 2
+     },
+     {
+      "chunkId": 4982,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Synchronous process creation",
+       "child_process.spawnSync(command[, args][, options])"
+      ],
+      "rerankScore": -0.955,
+      "searchRank": 1
+     },
+     {
+      "chunkId": 4939,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.exec(command[, options][, callback])"
+      ],
+      "rerankScore": -1.19,
+      "searchRank": 5
+     },
+     {
+      "chunkId": 4938,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.exec(command[, options][, callback])"
+      ],
+      "rerankScore": -2.288,
+      "searchRank": 6
+     },
+     {
+      "chunkId": 4978,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Synchronous process creation",
+       "child_process.execSync(command[, options])"
+      ],
+      "rerankScore": -2.965,
+      "searchRank": 3
+     },
+     {
+      "chunkId": 4949,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.execFile(file[, args][, options][, callback])"
+      ],
+      "rerankScore": -3.312,
+      "searchRank": 29
+     },
+     {
+      "chunkId": 4956,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.spawn(command[, args][, options])"
+      ],
+      "rerankScore": -3.543,
+      "searchRank": 4
+     },
+     {
+      "chunkId": 4933,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process"
+      ],
+      "rerankScore": -3.773,
+      "searchRank": 15
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0
+    },
+    "cached": null,
+    "timings": {
+     "retrieveMs": 12,
+     "rerankMs": 589,
+     "generateMs": 12962,
+     "totalMs": 13570
+    }
+   },
+   "search": {
+    "query": "run a shell command and capture its output",
+    "mode": "hybrid",
+    "tookMs": 28,
+    "results": [
+     {
+      "chunkId": 4982,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Synchronous process creation",
+       "child_process.spawnSync(command[, args][, options])"
+      ],
+      "content": "**Default:** `'SIGTERM'`. * `maxBuffer` {number} Largest amount of data in bytes allowed on stdout or stderr. If exceeded, the child process is terminated and any output is truncated. See caveat at `maxBuffer` and Unicode. **Default:** `1024 * 1024`. * `encoding` {string} The encoding used for all stdio inputs and outputs. **Default:** `'buffer'`. * `shell` {boolean|string} If `true`, runs `command` inside of a shell. Uses `'/bin/sh'` on Unix, and `process.env.ComSpec` on Windows. A different shell can be specified as a string. See Shell requirements and Default Windows shell. **Default:** `false` (no shell). * `windowsVerbatimArguments` {boolean} No quoting or escaping of arguments is done on Windows. Ignored on Unix. This is set to `true` automatically when `shell` is specified and is CMD. **Default:** `false`. * `windowsHide` {boolean} Hide the subprocess console window that would normally be created on Windows systems. **Default:** `false`. * Returns: {Object} * `pid` {number} Pid of the child process. * `output` {Array} Array of results from stdio output. * `stdout` {Buffer|string} The contents of `output[1]`.",
+      "page": null,
+      "score": 0.032266458495966696,
+      "vectorRank": 3,
+      "keywordRank": 1,
+      "similarity": 0.690310317855489
+     },
+     {
+      "chunkId": 4946,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.execFile(file[, args][, options][, callback])"
+      ],
+      "content": "* `shell` {boolean|string} If `true`, runs `command` inside of a shell. Uses `'/bin/sh'` on Unix, and `process.env.ComSpec` on Windows. A different shell can be specified as a string. See Shell requirements and Default Windows shell. **Default:** `false` (no shell). * `signal` {AbortSignal} allows aborting the child process using an AbortSignal. * `callback` {Function} Called with the output when process terminates. * `error` {Error} * `stdout` {string|Buffer} * `stderr` {string|Buffer} * Returns: {ChildProcess}\n\nThe `child_process.execFile()` function is similar to `child_process.exec()`\nexcept that it does not spawn a shell by default. Rather, the specified\nexecutable `file` is spawned directly as a new process making it slightly more\nefficient than `child_process.exec()`.\n\nThe same options as `child_process.exec()` are supported. Since a shell is\nnot spawned, behaviors such as I/O redirection and file globbing are not\nsupported.",
+      "page": null,
+      "score": 0.0317780580075662,
+      "vectorRank": 1,
+      "keywordRank": 5,
+      "similarity": 0.7240891127692647
+     },
+     {
+      "chunkId": 4978,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Synchronous process creation",
+       "child_process.execSync(command[, options])"
+      ],
+      "content": "* `command` {string} The command to run. * `options` {Object} * `cwd` {string|URL} Current working directory of the child process. * `input` {string|Buffer|TypedArray|DataView} The value which will be passed as stdin to the spawned process. If `stdio[0]` is set to `'pipe'`, Supplying this value will override `stdio[0]`. * `stdio` {string|Array} Child's stdio configuration. See `child_process.spawn()`'s `stdio`. `stderr` by default will be output to the parent process' stderr unless `stdio` is specified. **Default:** `'pipe'`. * `env` {Object} Environment key-value pairs. **Default:** `process.env`. * `shell` {string} Shell to execute the command with. See Shell requirements and Default Windows shell. **Default:** `'/bin/sh'` on Unix, `process.env.ComSpec` on Windows. * `uid` {number} Sets the user identity of the process. (See setuid(2)). * `gid` {number} Sets the group identity of the process. (See setgid(2)). * `timeout` {number} In milliseconds the maximum amount of time the process is allowed to run. **Default:** `undefined`.",
+      "page": null,
+      "score": 0.03128054740957967,
+      "vectorRank": 6,
+      "keywordRank": 2,
+      "similarity": 0.6780434079273719
+     },
+     {
+      "chunkId": 4956,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.spawn(command[, args][, options])"
+      ],
+      "content": "See Shell requirements and Default Windows shell. **Default:** `false` (no shell). * `windowsVerbatimArguments` {boolean} No quoting or escaping of arguments is done on Windows. Ignored on Unix. This is set to `true` automatically when `shell` is specified and is CMD. **Default:** `false`. * `windowsHide` {boolean} Hide the subprocess console window that would normally be created on Windows systems. **Default:** `false`. * `signal` {AbortSignal} allows aborting the child process using an AbortSignal. * `timeout` {number} In milliseconds the maximum amount of time the process is allowed to run. **Default:** `undefined`. * `killSignal` {string|integer} The signal value to be used when the spawned process will be killed by timeout or abort signal. **Default:** `'SIGTERM'`. * Returns: {ChildProcess}\n\nThe `child_process.spawn()` method spawns a new process using the given\n`command`, with command-line arguments in `args`. If omitted, `args` defaults\nto an empty array.\n\n**If the `shell` option is enabled, do not pass unsanitized user input to this\nfunction. Any input containing shell metacharacters may be used to trigger\narbitrary command execution.**\n\nA third argument may be used to specify additional options, with these defaults:",
+      "page": null,
+      "score": 0.03125,
+      "vectorRank": 4,
+      "keywordRank": 4,
+      "similarity": 0.6861211879397904
+     },
+     {
+      "chunkId": 4939,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.exec(command[, options][, callback])"
+      ],
+      "content": "* `windowsHide` {boolean} Hide the subprocess console window that would normally be created on Windows systems. **Default:** `false`. * `callback` {Function} called with the output when process terminates. * `error` {Error} * `stdout` {string|Buffer} * `stderr` {string|Buffer} * Returns: {ChildProcess}\n\nSpawns a shell then executes the `command` within that shell, buffering any\ngenerated output. The `command` string passed to the exec function is processed\ndirectly by the shell and special characters (vary based on\nshell)\nneed to be dealt with accordingly:\n\n```cjs\nconst { exec } = require('node:child_process');\n\nexec('\"/path/to/test file/test.sh\" arg1 arg2');\n// Double quotes are used so that the space in the path is not interpreted as\n// a delimiter of multiple arguments.\n\nexec('echo \"The \\\\$HOME variable is $HOME\"');\n// The $HOME variable is escaped in the first instance, but not in the second.\n```",
+      "page": null,
+      "score": 0.031054405392392875,
+      "vectorRank": 2,
+      "keywordRank": 7,
+      "similarity": 0.6933642029762466
+     },
+     {
+      "chunkId": 4938,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.exec(command[, options][, callback])"
+      ],
+      "content": "* `command` {string} The command to run, with space-separated arguments. * `options` {Object} * `cwd` {string|URL} Current working directory of the child process. **Default:** `process.cwd()`. * `env` {Object} Environment key-value pairs. **Default:** `process.env`. * `encoding` {string} **Default:** `'utf8'` * `shell` {string} Shell to execute the command with. See Shell requirements and Default Windows shell. **Default:** `'/bin/sh'` on Unix, `process.env.ComSpec` on Windows. * `signal` {AbortSignal} allows aborting the child process using an AbortSignal. * `timeout` {number} **Default:** `0` * `maxBuffer` {number} Largest amount of data in bytes allowed on stdout or stderr. If exceeded, the child process is terminated and any output is truncated. See caveat at `maxBuffer` and Unicode. **Default:** `1024 * 1024`. * `killSignal` {string|integer} **Default:** `'SIGTERM'` * `uid` {number} Sets the user identity of the process (see setuid(2)). * `gid` {number} Sets the group identity of the process (see setgid(2)).",
+      "page": null,
+      "score": 0.030536130536130537,
+      "vectorRank": 5,
+      "keywordRank": 6,
+      "similarity": 0.6793458675558457
+     },
+     {
+      "chunkId": 4975,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Synchronous process creation",
+       "child_process.execFileSync(file[, args][, options])"
+      ],
+      "content": "* `maxBuffer` {number} Largest amount of data in bytes allowed on stdout or stderr. If exceeded, the child process is terminated. See caveat at `maxBuffer` and Unicode. **Default:** `1024 * 1024`. * `encoding` {string} The encoding used for all stdio inputs and outputs. **Default:** `'buffer'`. * `windowsHide` {boolean} Hide the subprocess console window that would normally be created on Windows systems. **Default:** `false`. * `shell` {boolean|string} If `true`, runs `command` inside of a shell. Uses `'/bin/sh'` on Unix, and `process.env.ComSpec` on Windows. A different shell can be specified as a string. See Shell requirements and Default Windows shell. **Default:** `false` (no shell). * Returns: {Buffer|string} The stdout from the command.\n\nThe `child_process.execFileSync()` method is generally identical to\n`child_process.execFile()` with the exception that the method will not\nreturn until the child process has fully closed. When a timeout has been\nencountered and `killSignal` is sent, the method won't return until the process\nhas completely exited.\n\nIf the child process intercepts and handles the `SIGTERM` signal and\ndoes not exit, the parent process will still wait until the child process has\nexited.",
+      "page": null,
+      "score": 0.028594771241830064,
+      "vectorRank": 12,
+      "keywordRank": 8,
+      "similarity": 0.6614276170730778
+     },
+     {
+      "chunkId": 4955,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.spawn(command[, args][, options])"
+      ],
+      "content": "* `command` {string} The command to run. * `args` {string\\[]} List of string arguments. * `options` {Object} * `cwd` {string|URL} Current working directory of the child process. * `env` {Object} Environment key-value pairs. **Default:** `process.env`. * `argv0` {string} Explicitly set the value of `argv[0]` sent to the child process. This will be set to `command` if not specified. * `stdio` {Array|string} Child's stdio configuration (see `options.stdio`). * `detached` {boolean} Prepare child to run independently of its parent process. Specific behavior depends on the platform, see `options.detached`). * `uid` {number} Sets the user identity of the process (see setuid(2)). * `gid` {number} Sets the group identity of the process (see setgid(2)). * `serialization` {string} Specify the kind of serialization used for sending messages between processes. Possible values are `'json'` and `'advanced'`. See Advanced serialization for more details. **Default:** `'json'`. * `shell` {boolean|string} If `true`, runs `command` inside of a shell. Uses `'/bin/sh'` on Unix, and `process.env.ComSpec` on Windows. A different shell can be specified as a string.",
+      "page": null,
+      "score": 0.027500922849760058,
+      "vectorRank": 26,
+      "keywordRank": 3,
+      "similarity": 0.6436077294489615
+     }
+    ]
+   }
+  },
+  {
+   "question": "compare two secret tokens without leaking timing information",
+   "answer": {
+    "question": "compare two secret tokens without leaking timing information",
+    "answer": "To compare two secret tokens, use `crypto.timingSafeEqual(a, b)`. It compares the underlying bytes with a constant-time algorithm, so it doesn't leak timing information an attacker could use to guess a value. The docs say it suits HMAC digests and secrets like authentication cookies.[1] Both arguments must be `Buffer`s, `TypedArray`s, or `DataView`s with the same byte length. If the lengths differ, it throws an error. Also, the function only protects its own comparison, so make sure the code around it doesn't add timing leaks.[1] Don't use `keyObject.equals()` for this, because it isn't constant time.[2]",
+    "answered": true,
+    "sources": [
+     {
+      "n": 1,
+      "chunkId": 5324,
+      "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+      "documentTitle": "Crypto",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+      "headingPath": [
+       "Crypto",
+       "node:crypto module methods and properties",
+       "crypto.timingSafeEqual(a, b)"
+      ],
+      "page": null,
+      "quotes": [
+       "This function does not leak timing information that\nwould allow an attacker to guess one of the values. This is suitable for\ncomparing HMAC digests or secret values like authentication cookies or\ncapability urls.",
+       "`a` and `b` must both be `Buffer`s, `TypedArray`s, or `DataView`s, and they\nmust have the same byte length. An error is thrown if `a` and `b` have\ndifferent byte lengths.",
+       "Use of `crypto.timingSafeEqual` does not guarantee that the _surrounding_ code\nis timing-safe."
+      ]
+     },
+     {
+      "n": 2,
+      "chunkId": 5184,
+      "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+      "documentTitle": "Crypto",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+      "headingPath": [
+       "Crypto",
+       "Class: KeyObject",
+       "keyObject.equals(otherKeyObject)"
+      ],
+      "page": null,
+      "quotes": [
+       "This method is not\nconstant time."
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "chunkId": 5324,
+      "documentTitle": "Crypto",
+      "headingPath": [
+       "Crypto",
+       "node:crypto module methods and properties",
+       "crypto.timingSafeEqual(a, b)"
+      ],
+      "rerankScore": 2.165,
+      "searchRank": 1
+     },
+     {
+      "chunkId": 5235,
+      "documentTitle": "Crypto",
+      "headingPath": [
+       "Crypto",
+       "node:crypto module methods and properties",
+       "crypto.createDecipheriv(algorithm, key, iv[, options])"
+      ],
+      "rerankScore": -10.276,
+      "searchRank": 8
+     },
+     {
+      "chunkId": 5233,
+      "documentTitle": "Crypto",
+      "headingPath": [
+       "Crypto",
+       "node:crypto module methods and properties",
+       "crypto.createCipheriv(algorithm, key, iv[, options])"
+      ],
+      "rerankScore": -10.325,
+      "searchRank": 5
+     },
+     {
+      "chunkId": 5102,
+      "documentTitle": "Crypto",
+      "headingPath": [
+       "Crypto"
+      ],
+      "rerankScore": -10.42,
+      "searchRank": 2
+     },
+     {
+      "chunkId": 5156,
+      "documentTitle": "Crypto",
+      "headingPath": [
+       "Crypto",
+       "Class: ECDH",
+       "ecdh.computeSecret(otherPublicKey[, inputEncoding][, outputEncoding])"
+      ],
+      "rerankScore": -10.448,
+      "searchRank": 6
+     },
+     {
+      "chunkId": 5162,
+      "documentTitle": "Crypto",
+      "headingPath": [
+       "Crypto",
+       "Class: ECDH",
+       "ecdh.setPublicKey(publicKey[, encoding])"
+      ],
+      "rerankScore": -10.465,
+      "searchRank": 4
+     },
+     {
+      "chunkId": 5184,
+      "documentTitle": "Crypto",
+      "headingPath": [
+       "Crypto",
+       "Class: KeyObject",
+       "keyObject.equals(otherKeyObject)"
+      ],
+      "rerankScore": -10.528,
+      "searchRank": 9
+     },
+     {
+      "chunkId": 5139,
+      "documentTitle": "Crypto",
+      "headingPath": [
+       "Crypto",
+       "Class: DiffieHellman"
+      ],
+      "rerankScore": -10.776,
+      "searchRank": 12
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0
+    },
+    "cached": null,
+    "timings": {
+     "retrieveMs": 17,
+     "rerankMs": 559,
+     "generateMs": 5965,
+     "totalMs": 6546
+    }
+   },
+   "search": {
+    "query": "compare two secret tokens without leaking timing information",
+    "mode": "hybrid",
+    "tookMs": 53,
+    "results": [
+     {
+      "chunkId": 5324,
+      "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+      "documentTitle": "Crypto",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+      "headingPath": [
+       "Crypto",
+       "node:crypto module methods and properties",
+       "crypto.timingSafeEqual(a, b)"
+      ],
+      "content": "* `a` {ArrayBuffer|Buffer|TypedArray|DataView}\n* `b` {ArrayBuffer|Buffer|TypedArray|DataView}\n* Returns: {boolean}\n\nThis function compares the underlying bytes that represent the given\n`ArrayBuffer`, `TypedArray`, or `DataView` instances using a constant-time\nalgorithm.\n\nThis function does not leak timing information that\nwould allow an attacker to guess one of the values. This is suitable for\ncomparing HMAC digests or secret values like authentication cookies or\ncapability urls.\n\n`a` and `b` must both be `Buffer`s, `TypedArray`s, or `DataView`s, and they\nmust have the same byte length. An error is thrown if `a` and `b` have\ndifferent byte lengths.\n\nIf at least one of `a` and `b` is a `TypedArray` with more than one byte per\nentry, such as `Uint16Array`, the result will be computed using the platform\nbyte order.\n\nWhen both of the inputs are `Float32Array`s or\n`Float64Array`s, this function might return unexpected results due to IEEE 754\nencoding of floating-point numbers. In particular, neither `x === y` nor\n`Object.is(x, y)` implies that the byte representations of two floating-point\nnumbers `x` and `y` are equal.\n\nUse of `crypto.timingSafeEqual` does not guarantee that the _surrounding_ code\nis timing-safe. Care should be taken to ensure that the surrounding code does\nnot introduce timing vulnerabilities.",
+      "page": null,
+      "score": 0.032266458495966696,
+      "vectorRank": 1,
+      "keywordRank": 3,
+      "similarity": 0.7677274442531348
+     },
+     {
+      "chunkId": 5102,
+      "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+      "documentTitle": "Crypto",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+      "headingPath": [
+       "Crypto"
+      ],
+      "content": "> Stability: 2 - Stable\n\nThe `node:crypto` module provides cryptographic functionality that includes a\nset of wrappers for OpenSSL's hash, HMAC, cipher, decipher, sign, and verify\nfunctions.\n\n```mjs\nconst { createHmac } = await import('node:crypto');\n\nconst secret = 'abcdefg';\nconst hash = createHmac('sha256', secret)\n               .update('I love cupcakes')\n               .digest('hex');\nconsole.log(hash);\n// Prints:\n//   c0fa1bc00531bd78ef38c628449c5102aeabd49b5dc3a2a516ea6ea959d6658e\n```\n\n```cjs\nconst { createHmac } = require('node:crypto');\n\nconst secret = 'abcdefg';\nconst hash = createHmac('sha256', secret)\n               .update('I love cupcakes')\n               .digest('hex');\nconsole.log(hash);\n// Prints:\n//   c0fa1bc00531bd78ef38c628449c5102aeabd49b5dc3a2a516ea6ea959d6658e\n```",
+      "page": null,
+      "score": 0.028850145288501453,
+      "vectorRank": 6,
+      "keywordRank": 13,
+      "similarity": 0.6987848461398686
+     },
+     {
+      "chunkId": 5140,
+      "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+      "documentTitle": "Crypto",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+      "headingPath": [
+       "Crypto",
+       "Class: DiffieHellman",
+       "diffieHellman.computeSecret(otherPublicKey[, inputEncoding][, outputEncoding])"
+      ],
+      "content": "* `otherPublicKey` {string|ArrayBuffer|Buffer|TypedArray|DataView}\n* `inputEncoding` {string} The encoding of an `otherPublicKey` string.\n* `outputEncoding` {string} The encoding of the return value.\n* Returns: {Buffer | string}\n\nComputes the shared secret using `otherPublicKey` as the other\nparty's public key and returns the computed shared secret. The supplied\nkey is interpreted using the specified `inputEncoding`, and secret is\nencoded using specified `outputEncoding`.\nIf the `inputEncoding` is not\nprovided, `otherPublicKey` is expected to be a `Buffer`,\n`TypedArray`, or `DataView`.\n\nIf `outputEncoding` is given a string is returned; otherwise, a\n`Buffer` is returned.",
+      "page": null,
+      "score": 0.028629032258064516,
+      "vectorRank": 2,
+      "keywordRank": 20,
+      "similarity": 0.7095331587970483
+     },
+     {
+      "chunkId": 5162,
+      "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+      "documentTitle": "Crypto",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+      "headingPath": [
+       "Crypto",
+       "Class: ECDH",
+       "ecdh.setPublicKey(publicKey[, encoding])"
+      ],
+      "content": "Example (obtaining a shared secret):\n\n```mjs\nconst {\n  createECDH,\n  createHash,\n} = await import('node:crypto');\n\nconst alice = createECDH('secp256k1');\nconst bob = createECDH('secp256k1');\n\n// This is a shortcut way of specifying one of Alice's previous private\n// keys. It would be unwise to use such a predictable private key in a real\n// application.\nalice.setPrivateKey(\n  createHash('sha256').update('alice', 'utf8').digest(),\n);\n\n// Bob uses a newly generated cryptographically strong\n// pseudorandom key pair\nbob.generateKeys();\n\nconst aliceSecret = alice.computeSecret(bob.getPublicKey(), null, 'hex');\nconst bobSecret = bob.computeSecret(alice.getPublicKey(), null, 'hex');\n\n// aliceSecret and bobSecret should be the same shared secret value\nconsole.log(aliceSecret === bobSecret);\n```",
+      "page": null,
+      "score": 0.02774588595484118,
+      "vectorRank": 7,
+      "keywordRank": 18,
+      "similarity": 0.6982538283912157
+     },
+     {
+      "chunkId": 5233,
+      "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+      "documentTitle": "Crypto",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+      "headingPath": [
+       "Crypto",
+       "node:crypto module methods and properties",
+       "crypto.createCipheriv(algorithm, key, iv[, options])"
+      ],
+      "content": "The `algorithm` is dependent on OpenSSL, examples are `'aes192'`, etc. On\nrecent OpenSSL releases, `openssl list -cipher-algorithms` will\ndisplay the available cipher algorithms.\n\nThe `key` is the raw key used by the `algorithm` and `iv` is an\ninitialization vector. Both arguments must be `'utf8'` encoded strings,\nBuffers, `TypedArray`, or `DataView`s. The `key` may optionally be\na `KeyObject` of type `secret`. If the cipher does not need\nan initialization vector, `iv` may be `null`.\n\nWhen passing strings for `key` or `iv`, please consider\ncaveats when using strings as inputs to cryptographic APIs.\n\nInitialization vectors should be unpredictable and unique; ideally, they will be\ncryptographically random. They do not have to be secret: IVs are typically just\nadded to ciphertext messages unencrypted. It may sound contradictory that\nsomething has to be unpredictable and unique, but does not have to be secret;\nremember that an attacker must not be able to predict ahead of time what a\ngiven IV will be.",
+      "page": null,
+      "score": 0.02541827541827542,
+      "vectorRank": 24,
+      "keywordRank": 14,
+      "similarity": 0.6760075705065548
+     },
+     {
+      "chunkId": 5156,
+      "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+      "documentTitle": "Crypto",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+      "headingPath": [
+       "Crypto",
+       "Class: ECDH",
+       "ecdh.computeSecret(otherPublicKey[, inputEncoding][, outputEncoding])"
+      ],
+      "content": "* `otherPublicKey` {string|ArrayBuffer|Buffer|TypedArray|DataView}\n* `inputEncoding` {string} The encoding of the `otherPublicKey` string.\n* `outputEncoding` {string} The encoding of the return value.\n* Returns: {Buffer | string}\n\nComputes the shared secret using `otherPublicKey` as the other\nparty's public key and returns the computed shared secret. The supplied\nkey is interpreted using specified `inputEncoding`, and the returned secret\nis encoded using the specified `outputEncoding`.\nIf the `inputEncoding` is not\nprovided, `otherPublicKey` is expected to be a `Buffer`, `TypedArray`, or\n`DataView`.\n\nIf `outputEncoding` is given a string will be returned; otherwise a\n`Buffer` is returned.\n\n`ecdh.computeSecret` will throw an\n`ERR_CRYPTO_ECDH_INVALID_PUBLIC_KEY` error when `otherPublicKey`\nlies outside of the elliptic curve. Since `otherPublicKey` is\nusually supplied from a remote user over an insecure network,\nbe sure to handle this exception accordingly.",
+      "page": null,
+      "score": 0.025332691999358666,
+      "vectorRank": 17,
+      "keywordRank": 21,
+      "similarity": 0.679122801140742
+     },
+     {
+      "chunkId": 5163,
+      "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+      "documentTitle": "Crypto",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+      "headingPath": [
+       "Crypto",
+       "Class: ECDH",
+       "ecdh.setPublicKey(publicKey[, encoding])"
+      ],
+      "content": "```cjs\nconst {\n  createECDH,\n  createHash,\n} = require('node:crypto');\n\nconst alice = createECDH('secp256k1');\nconst bob = createECDH('secp256k1');\n\n// This is a shortcut way of specifying one of Alice's previous private\n// keys. It would be unwise to use such a predictable private key in a real\n// application.\nalice.setPrivateKey(\n  createHash('sha256').update('alice', 'utf8').digest(),\n);\n\n// Bob uses a newly generated cryptographically strong\n// pseudorandom key pair\nbob.generateKeys();\n\nconst aliceSecret = alice.computeSecret(bob.getPublicKey(), null, 'hex');\nconst bobSecret = bob.computeSecret(alice.getPublicKey(), null, 'hex');\n\n// aliceSecret and bobSecret should be the same shared secret value\nconsole.log(aliceSecret === bobSecret);\n```",
+      "page": null,
+      "score": 0.024730409777138748,
+      "vectorRank": 5,
+      "keywordRank": 47,
+      "similarity": 0.6998252868652542
+     },
+     {
+      "chunkId": 5235,
+      "documentId": "e74115d1-27b4-4c5c-9f26-8ffa798618cb",
+      "documentTitle": "Crypto",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/crypto.md",
+      "headingPath": [
+       "Crypto",
+       "node:crypto module methods and properties",
+       "crypto.createDecipheriv(algorithm, key, iv[, options])"
+      ],
+      "content": "The `algorithm` is dependent on OpenSSL, examples are `'aes192'`, etc. On\nrecent OpenSSL releases, `openssl list -cipher-algorithms` will\ndisplay the available cipher algorithms.\n\nThe `key` is the raw key used by the `algorithm` and `iv` is an\ninitialization vector. Both arguments must be `'utf8'` encoded strings,\nBuffers, `TypedArray`, or `DataView`s. The `key` may optionally be\na `KeyObject` of type `secret`. If the cipher does not need\nan initialization vector, `iv` may be `null`.\n\nWhen passing strings for `key` or `iv`, please consider\ncaveats when using strings as inputs to cryptographic APIs.\n\nInitialization vectors should be unpredictable and unique; ideally, they will be\ncryptographically random. They do not have to be secret: IVs are typically just\nadded to ciphertext messages unencrypted. It may sound contradictory that\nsomething has to be unpredictable and unique, but does not have to be secret;\nremember that an attacker must not be able to predict ahead of time what a given\nIV will be.",
+      "page": null,
+      "score": 0.024569288389513107,
+      "vectorRank": 29,
+      "keywordRank": 15,
+      "similarity": 0.6740259923331291
+     }
+    ]
+   }
+  },
+  {
+   "question": "stop a pending timer from keeping the process alive",
+   "answer": {
+    "question": "stop a pending timer from keeping the process alive",
+    "answer": "For promise-based timers, pass `ref: false` in the options. This tells Node.js the scheduled `Timeout` shouldn't keep the event loop running. The option is documented for `timersPromises.scheduler.wait()`, which works the same as `timersPromises.setTimeout(delay, undefined, options)`. Note that `scheduler.wait()` is marked experimental.[1]\n\nYou can also cancel the timer so it never fires. `setImmediate()`, `setInterval()` and `setTimeout()` each return an object you can use to cancel that timer. For the promise versions, pass an `AbortController`'s `signal` and call `ac.abort()`. The returned Promise then rejects with an `'AbortError'`.[2]\n\nOnce nothing else is pending in the event loop, the process exits by itself, so you usually don't need to call `process.exit()`. The search results don't describe a way to unref a timer created with the standard callback-style `setTimeout()`.[3]",
+    "answered": true,
+    "sources": [
+     {
+      "n": 1,
+      "chunkId": 5467,
+      "documentId": "d557fcc3-887d-4622-9825-493007765359",
+      "documentTitle": "Timers",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/timers.md",
+      "headingPath": [
+       "Timers",
+       "Timers Promises API",
+       "timersPromises.scheduler.wait(delay[, options])"
+      ],
+      "page": null,
+      "quotes": [
+       "`ref` {boolean} Set to `false` to indicate that the scheduled `Timeout`\nshould not require the Node.js event loop to remain active.",
+       "Calling `timersPromises.scheduler.wait(delay, options)` is equivalent\nto calling `timersPromises.setTimeout(delay, undefined, options)`."
+      ]
+     },
+     {
+      "n": 2,
+      "chunkId": 5457,
+      "documentId": "d557fcc3-887d-4622-9825-493007765359",
+      "documentTitle": "Timers",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/timers.md",
+      "headingPath": [
+       "Timers",
+       "Cancelling timers"
+      ],
+      "page": null,
+      "quotes": [
+       "The `setImmediate()`, `setInterval()`, and `setTimeout()` methods\neach return objects that represent the scheduled timers. These can be used to\ncancel the timer and prevent it from triggering.",
+       "For the promisified variants of `setImmediate()` and `setTimeout()`,\nan `AbortController` may be used to cancel the timer. When canceled, the\nreturned Promises will be rejected with an `'AbortError'`."
+      ]
+     },
+     {
+      "n": 3,
+      "chunkId": 4830,
+      "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+      "documentTitle": "Process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+      "headingPath": [
+       "Process",
+       "process.exit([code])"
+      ],
+      "page": null,
+      "quotes": [
+       "The Node.js process will exit on its own _if there is no additional\nwork pending_ in the event loop."
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "chunkId": 5457,
+      "documentTitle": "Timers",
+      "headingPath": [
+       "Timers",
+       "Cancelling timers"
+      ],
+      "rerankScore": -1.499,
+      "searchRank": 12
+     },
+     {
+      "chunkId": 4644,
+      "documentTitle": "HTTP",
+      "headingPath": [
+       "HTTP",
+       "Class: http.Server",
+       "server.keepAliveTimeout"
+      ],
+      "rerankScore": -2.277,
+      "searchRank": 17
+     },
+     {
+      "chunkId": 4813,
+      "documentTitle": "Process",
+      "headingPath": [
+       "Process",
+       "process.disconnect()"
+      ],
+      "rerankScore": -2.756,
+      "searchRank": 13
+     },
+     {
+      "chunkId": 5467,
+      "documentTitle": "Timers",
+      "headingPath": [
+       "Timers",
+       "Timers Promises API",
+       "timersPromises.scheduler.wait(delay[, options])"
+      ],
+      "rerankScore": -4.581,
+      "searchRank": 14
+     },
+     {
+      "chunkId": 4093,
+      "documentTitle": "Events",
+      "headingPath": [
+       "Events",
+       "events.on(emitter, eventName[, options])"
+      ],
+      "rerankScore": -5.438,
+      "searchRank": 15
+     },
+     {
+      "chunkId": 4794,
+      "documentTitle": "Process",
+      "headingPath": [
+       "Process",
+       "Process events",
+       "Signal events"
+      ],
+      "rerankScore": -5.498,
+      "searchRank": 11
+     },
+     {
+      "chunkId": 5000,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Class: ChildProcess",
+       "subprocess.kill([signal])"
+      ],
+      "rerankScore": -5.629,
+      "searchRank": 25
+     },
+     {
+      "chunkId": 4830,
+      "documentTitle": "Process",
+      "headingPath": [
+       "Process",
+       "process.exit([code])"
+      ],
+      "rerankScore": -5.878,
+      "searchRank": 22
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0
+    },
+    "cached": null,
+    "timings": {
+     "retrieveMs": 16,
+     "rerankMs": 539,
+     "generateMs": 10421,
+     "totalMs": 10982
+    }
+   },
+   "search": {
+    "query": "stop a pending timer from keeping the process alive",
+    "mode": "hybrid",
+    "tookMs": 49,
+    "results": [
+     {
+      "chunkId": 4764,
+      "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+      "documentTitle": "Process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+      "headingPath": [
+       "Process",
+       "Process events",
+       "Event: 'beforeExit'"
+      ],
+      "content": "The `'beforeExit'` event is emitted when Node.js empties its event loop and has\nno additional work to schedule. Normally, the Node.js process will exit when\nthere is no work scheduled, but a listener registered on the `'beforeExit'`\nevent can make asynchronous calls, and thereby cause the Node.js process to\ncontinue.\n\nThe listener callback function is invoked with the value of\n`process.exitCode` passed as the only argument.\n\nThe `'beforeExit'` event is _not_ emitted for conditions causing explicit\ntermination, such as calling `process.exit()` or uncaught exceptions.\n\nThe `'beforeExit'` should _not_ be used as an alternative to the `'exit'` event\nunless the intention is to schedule additional work.\n\n```mjs\nimport process from 'node:process';\n\nprocess.on('beforeExit', (code) => {\n  console.log('Process beforeExit event with code: ', code);\n});\n\nprocess.on('exit', (code) => {\n  console.log('Process exit event with code: ', code);\n});\n\nconsole.log('This message is displayed first.');\n\n// Prints:\n// This message is displayed first.\n// Process beforeExit event with code: 0\n// Process exit event with code: 0\n```",
+      "page": null,
+      "score": 0.024325827078120657,
+      "vectorRank": 49,
+      "keywordRank": 6,
+      "similarity": 0.65662510980302
+     },
+     {
+      "chunkId": 4964,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.spawn(command[, args][, options])",
+       "options.detached"
+      ],
+      "content": "On Windows, setting `options.detached` to `true` makes it possible for the\nchild process to continue running after the parent exits. The child will have\nits own console window. Once enabled for a child process, it cannot be\ndisabled.\n\nOn non-Windows platforms, if `options.detached` is set to `true`, the child\nprocess will be made the leader of a new process group and session. Child\nprocesses may continue running after the parent exits regardless of whether\nthey are detached or not. See setsid(2) for more information.\n\nBy default, the parent will wait for the detached child to exit. To prevent the\nparent from waiting for a given `subprocess` to exit, use the\n`subprocess.unref()` method. Doing so will cause the parent's event loop to not\ninclude the child in its reference count, allowing the parent to exit\nindependently of the child, unless there is an established IPC channel between\nthe child and the parent.\n\nWhen using the `detached` option to start a long-running process, the process\nwill not stay running in the background after the parent exits unless it is\nprovided with a `stdio` configuration that is not connected to the parent.\nIf the parent's `stdio` is inherited, the child will remain attached to the\ncontrolling terminal.\n\nExample of a long-running process, by detaching and also ignoring its parent\n`stdio` file descriptors, in order to ignore the parent's termination:",
+      "page": null,
+      "score": 0.024198167239404354,
+      "vectorRank": 37,
+      "keywordRank": 12,
+      "similarity": 0.6624703019928212
+     },
+     {
+      "chunkId": 4767,
+      "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+      "documentTitle": "Process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+      "headingPath": [
+       "Process",
+       "Process events",
+       "Event: 'exit'"
+      ],
+      "content": "* `code` {integer}\n\nThe `'exit'` event is emitted when the Node.js process is about to exit as a\nresult of either:\n\n* The `process.exit()` method being called explicitly;\n* The Node.js event loop no longer having any additional work to perform.\n\nThere is no way to prevent the exiting of the event loop at this point, and once\nall `'exit'` listeners have finished running the Node.js process will terminate.\n\nThe listener callback function is invoked with the exit code specified either\nby the `process.exitCode` property, or the `exitCode` argument passed to the\n`process.exit()` method.\n\n```mjs\nimport process from 'node:process';\n\nprocess.on('exit', (code) => {\n  console.log(`About to exit with code: ${code}`);\n});\n```\n\n```cjs\nconst process = require('node:process');\n\nprocess.on('exit', (code) => {\n  console.log(`About to exit with code: ${code}`);\n});\n```\n\nListener functions **must** only perform **synchronous** operations. The Node.js\nprocess will exit immediately after calling the `'exit'` event listeners\ncausing any additional work still queued in the event loop to be abandoned.\nIn the following example, for instance, the timeout will never occur:",
+      "page": null,
+      "score": 0.023608316566063044,
+      "vectorRank": 45,
+      "keywordRank": 11,
+      "similarity": 0.6597402907037042
+     },
+     {
+      "chunkId": 4832,
+      "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+      "documentTitle": "Process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+      "headingPath": [
+       "Process",
+       "process.exit([code])"
+      ],
+      "content": "```cjs\nconst process = require('node:process');\n\n// How to properly set the exit code while letting\n// the process exit gracefully.\nif (someConditionNotMet()) {\n  printUsageToStdout();\n  process.exitCode = 1;\n}\n```\n\nIf it is necessary to terminate the Node.js process due to an error condition,\nthrowing an _uncaught_ error and allowing the process to terminate accordingly\nis safer than calling `process.exit()`.\n\nIn `Worker` threads, this function stops the current thread rather\nthan the current process.",
+      "page": null,
+      "score": 0.022916666666666665,
+      "vectorRank": 36,
+      "keywordRank": 20,
+      "similarity": 0.6625364229039689
+     },
+     {
+      "chunkId": 4768,
+      "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+      "documentTitle": "Process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+      "headingPath": [
+       "Process",
+       "Process events",
+       "Event: 'exit'"
+      ],
+      "content": "```mjs\nimport process from 'node:process';\n\nprocess.on('exit', (code) => {\n  setTimeout(() => {\n    console.log('This will not run');\n  }, 0);\n});\n```\n\n```cjs\nconst process = require('node:process');\n\nprocess.on('exit', (code) => {\n  setTimeout(() => {\n    console.log('This will not run');\n  }, 0);\n});\n```",
+      "page": null,
+      "score": 0.02254976064499874,
+      "vectorRank": 38,
+      "keywordRank": 21,
+      "similarity": 0.6621175404296462
+     },
+     {
+      "chunkId": 4983,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Synchronous process creation",
+       "child_process.spawnSync(command[, args][, options])"
+      ],
+      "content": "* `stderr` {Buffer|string} The contents of `output[2]`. * `status` {number|null} The exit code of the subprocess, or `null` if the subprocess terminated due to a signal. * `signal` {string|null} The signal used to kill the subprocess, or `null` if the subprocess did not terminate due to a signal. * `error` {Error} The error object if the child process failed or timed out.\n\nThe `child_process.spawnSync()` method is generally identical to\n`child_process.spawn()` with the exception that the function will not return\nuntil the child process has fully closed. When a timeout has been encountered\nand `killSignal` is sent, the method won't return until the process has\ncompletely exited. If the process intercepts and handles the `SIGTERM` signal\nand doesn't exit, the parent process will wait until the child process has\nexited.\n\n**If the `shell` option is enabled, do not pass unsanitized user input to this\nfunction. Any input containing shell metacharacters may be used to trigger\narbitrary command execution.**",
+      "page": null,
+      "score": 0.021110500274876307,
+      "vectorRank": 47,
+      "keywordRank": 25,
+      "similarity": 0.6582365051085057
+     },
+     {
+      "chunkId": 4952,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.fork(modulePath[, args][, options])"
+      ],
+      "content": "The `child_process.fork()` method is a special case of\n`child_process.spawn()` used specifically to spawn new Node.js processes.\nLike `child_process.spawn()`, a `ChildProcess` object is returned. The\nreturned `ChildProcess` will have an additional communication channel\nbuilt-in that allows messages to be passed back and forth between the parent and\nchild. See `subprocess.send()` for details.\n\nKeep in mind that spawned Node.js child processes are\nindependent of the parent with exception of the IPC communication channel\nthat is established between the two. Each process has its own memory, with\ntheir own V8 instances. Because of the additional resource allocations\nrequired, spawning a large number of child Node.js processes is not\nrecommended.\n\nBy default, `child_process.fork()` will spawn new Node.js instances using the\n`process.execPath` of the parent process. The `execPath` property in the\n`options` object allows for an alternative execution path to be used.\n\nNode.js processes launched with a custom `execPath` will communicate with the\nparent process using the file descriptor (fd) identified using the\nenvironment variable `NODE_CHANNEL_FD` on the child process.\n\nUnlike the fork(2) POSIX system call, `child_process.fork()` does not clone the\ncurrent process.\n\nThe `shell` option available in `child_process.spawn()` is not supported by\n`child_process.fork()` and will be ignored if set.",
+      "page": null,
+      "score": 0.01639344262295082,
+      "vectorRank": null,
+      "keywordRank": 1,
+      "similarity": null
+     },
+     {
+      "chunkId": 5444,
+      "documentId": "d557fcc3-887d-4622-9825-493007765359",
+      "documentTitle": "Timers",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/timers.md",
+      "headingPath": [
+       "Timers",
+       "Class: Immediate",
+       "immediate[Symbol.dispose]()"
+      ],
+      "content": "> Stability: 1 - Experimental\n\nCancels the immediate. This is similar to calling `clearImmediate()`.",
+      "page": null,
+      "score": 0.01639344262295082,
+      "vectorRank": 1,
+      "keywordRank": null,
+      "similarity": 0.7332602421356005
+     }
+    ]
+   }
+  },
+  {
+   "question": "read a huge file piece by piece instead of loading it all",
+   "answer": {
+    "question": "read a huge file piece by piece instead of loading it all",
+    "answer": "Use `fs.createReadStream()`. It reads the file as a stream, 64 KiB at a time by default. You can also pass `start` and `end` options to read only a range of bytes.[1] Each `read()` call returns one chunk, or `null` when nothing is buffered yet. Loop on each `'readable'` event, and treat the `'end'` event as the end of the data:\n\n```js\nreadable.on('readable', () => {\n  let chunk;\n  while (null !== (chunk = readable.read())) {\n    // process chunk here\n  }\n});\n\nreadable.on('end', () => { /* done */ });\n```\n\nThe docs' version of this example pushes every chunk into an array. That puts the whole file back in memory, so handle each chunk as it arrives instead.[2]\n\nFor finer control, call `fs.read()` or `filehandle.read()` in a loop with a buffer you reuse. The `position` argument sets where each read starts. You've reached the end of the file when `bytesRead` is zero (assuming nothing else is changing the file).[3][4] Always check `bytesRead`, because a read can return fewer bytes than the `length` you asked for.[5]\n\nAvoid `fs.readFile()` here. It also reads in chunks, but it collects the whole file in memory.[6]",
+    "answered": true,
+    "sources": [
+     {
+      "n": 1,
+      "chunkId": 3762,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.createReadStream(path[, options])"
+      ],
+      "page": null,
+      "quotes": [
+       "Unlike the 16 KiB default `highWaterMark` for a {stream.Readable}, the stream\nreturned by this method has a default `highWaterMark` of 64 KiB.",
+       "`options` can include `start` and `end` values to read a range of bytes from\nthe file instead of the entire file."
+      ]
+     },
+     {
+      "n": 2,
+      "chunkId": 4220,
+      "documentId": "eb02f787-7bca-4f56-b073-a14b10547817",
+      "documentTitle": "Stream",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/stream.md",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Readable streams",
+       "Class: stream.Readable",
+       "readable.read([size])"
+      ],
+      "page": null,
+      "quotes": [
+       "Each call to `readable.read()` returns a chunk of data or `null`, signifying\nthat there's no more data to read at that moment.",
+       "In such cases, a new `'readable'` event is emitted once there's more\ndata in the buffer, and the `'end'` event signifies the end of data transmission."
+      ]
+     },
+     {
+      "n": 3,
+      "chunkId": 3792,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.read(fd, buffer, offset, length, position, callback)"
+      ],
+      "page": null,
+      "quotes": [
+       "If the file is not modified concurrently, the end-of-file is reached when the\nnumber of bytes read is zero."
+      ]
+     },
+     {
+      "n": 4,
+      "chunkId": 3684,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "Class: FileHandle",
+       "filehandle.read([options])"
+      ],
+      "page": null,
+      "quotes": [
+       "Reads data from the file and stores that in the given buffer."
+      ]
+     },
+     {
+      "n": 5,
+      "chunkId": 3793,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.read(fd, buffer, offset, length, position, callback)"
+      ],
+      "page": null,
+      "quotes": [
+       "Therefore, when using `fs.read()`, it's important to\ncheck the `bytesRead` value to\ndetermine how many bytes were actually read from the file."
+      ]
+     },
+     {
+      "n": 6,
+      "chunkId": 3801,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.readFile(path[, options], callback)",
+       "Performance Considerations"
+      ],
+      "page": null,
+      "quotes": [
+       "The `fs.readFile()` method asynchronously reads the contents of a file into\nmemory one chunk at a time, allowing the event loop to turn between each chunk."
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "chunkId": 4220,
+      "documentTitle": "Stream",
+      "headingPath": [
+       "Stream",
+       "API for stream consumers",
+       "Readable streams",
+       "Class: stream.Readable",
+       "readable.read([size])"
+      ],
+      "rerankScore": -1.447,
+      "searchRank": 27
+     },
+     {
+      "chunkId": 3801,
+      "documentTitle": "File system",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.readFile(path[, options], callback)",
+       "Performance Considerations"
+      ],
+      "rerankScore": -4.389,
+      "searchRank": 1
+     },
+     {
+      "chunkId": 3762,
+      "documentTitle": "File system",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.createReadStream(path[, options])"
+      ],
+      "rerankScore": -5.878,
+      "searchRank": 6
+     },
+     {
+      "chunkId": 3684,
+      "documentTitle": "File system",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "Class: FileHandle",
+       "filehandle.read([options])"
+      ],
+      "rerankScore": -6.686,
+      "searchRank": 5
+     },
+     {
+      "chunkId": 3792,
+      "documentTitle": "File system",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.read(fd, buffer, offset, length, position, callback)"
+      ],
+      "rerankScore": -7.171,
+      "searchRank": 3
+     },
+     {
+      "chunkId": 3683,
+      "documentTitle": "File system",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "Class: FileHandle",
+       "filehandle.read(buffer, offset, length, position)"
+      ],
+      "rerankScore": -7.198,
+      "searchRank": 2
+     },
+     {
+      "chunkId": 3685,
+      "documentTitle": "File system",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "Class: FileHandle",
+       "filehandle.read(buffer[, options])"
+      ],
+      "rerankScore": -7.489,
+      "searchRank": 4
+     },
+     {
+      "chunkId": 3793,
+      "documentTitle": "File system",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.read(fd, buffer, offset, length, position, callback)"
+      ],
+      "rerankScore": -8.006,
+      "searchRank": 11
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0
+    },
+    "cached": null,
+    "timings": {
+     "retrieveMs": 18,
+     "rerankMs": 593,
+     "generateMs": 9644,
+     "totalMs": 10261
+    }
+   },
+   "search": {
+    "query": "read a huge file piece by piece instead of loading it all",
+    "mode": "hybrid",
+    "tookMs": 20,
+    "results": [
+     {
+      "chunkId": 3801,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.readFile(path[, options], callback)",
+       "Performance Considerations"
+      ],
+      "content": "The `fs.readFile()` method asynchronously reads the contents of a file into\nmemory one chunk at a time, allowing the event loop to turn between each chunk.\nThis allows the read operation to have less impact on other activity that may\nbe using the underlying libuv thread pool but means that it will take longer\nto read a complete file into memory.\n\nThe additional read overhead can vary broadly on different systems and depends\non the type of file being read. If the file type is not a regular file (a pipe\nfor instance) and Node.js is unable to determine an actual file size, each read\noperation will load on 64 KiB of data. For regular files, each read will process\n512 KiB of data.\n\nFor applications that require as-fast-as-possible reading of file contents, it\nis better to use `fs.read()` directly and for application code to manage\nreading the full contents of the file itself.\n\nThe Node.js GitHub issue #25741 provides more information and a detailed\nanalysis on the performance of `fs.readFile()` for multiple file sizes in\ndifferent Node.js versions.",
+      "page": null,
+      "score": 0.03252247488101533,
+      "vectorRank": 1,
+      "keywordRank": 2,
+      "similarity": 0.7114388862659652
+     },
+     {
+      "chunkId": 3683,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "Class: FileHandle",
+       "filehandle.read(buffer, offset, length, position)"
+      ],
+      "content": "* `buffer` {Buffer|TypedArray|DataView} A buffer that will be filled with the\nfile data read.\n* `offset` {integer} The location in the buffer at which to start filling.\n**Default:** `0`\n* `length` {integer} The number of bytes to read. **Default:**\n`buffer.byteLength - offset`\n* `position` {integer|bigint|null} The location where to begin reading data\nfrom the file. If `null` or `-1`, data will be read from the current file\nposition, and the position will be updated. If `position` is a non-negative\ninteger, the current file position will remain unchanged.\n**Default:**: `null`\n* Returns: {Promise} Fulfills upon success with an object with two properties:\n* `bytesRead` {integer} The number of bytes read\n* `buffer` {Buffer|TypedArray|DataView} A reference to the passed in `buffer`\nargument.\n\nReads data from the file and stores that in the given buffer.\n\nIf the file is not modified concurrently, the end-of-file is reached when the\nnumber of bytes read is zero.",
+      "page": null,
+      "score": 0.02967032967032967,
+      "vectorRank": 5,
+      "keywordRank": 10,
+      "similarity": 0.6673435767088485
+     },
+     {
+      "chunkId": 3792,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.read(fd, buffer, offset, length, position, callback)"
+      ],
+      "content": "* `fd` {integer}\n* `buffer` {Buffer|TypedArray|DataView} The buffer that the data will be\nwritten to.\n* `offset` {integer} The position in `buffer` to write the data to.\n* `length` {integer} The number of bytes to read.\n* `position` {integer|bigint|null} Specifies where to begin reading from in the\nfile. If `position` is `null` or `-1 `, data will be read from the current\nfile position, and the file position will be updated. If `position` is\na non-negative integer, the file position will be unchanged.\n* `callback` {Function}\n* `err` {Error}\n* `bytesRead` {integer}\n* `buffer` {Buffer}\n\nRead data from the file specified by `fd`.\n\nThe callback is given the three arguments, `(err, bytesRead, buffer)`.\n\nIf the file is not modified concurrently, the end-of-file is reached when the\nnumber of bytes read is zero.\n\nIf this method is invoked as its `util.promisify()`ed version, it returns\na promise for an `Object` with `bytesRead` and `buffer` properties.\n\nThe `fs.read()` method reads data from the file specified\nby the file descriptor (`fd`).\nThe `length` argument indicates the maximum number\nof bytes that Node.js\nwill attempt to read from the kernel.\nHowever, the actual number of bytes read (`bytesRead`) can be lower\nthan the specified `length` for various reasons.",
+      "page": null,
+      "score": 0.029469122426868905,
+      "vectorRank": 11,
+      "keywordRank": 5,
+      "similarity": 0.6602790164615084
+     },
+     {
+      "chunkId": 3685,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "Class: FileHandle",
+       "filehandle.read(buffer[, options])"
+      ],
+      "content": "* `buffer` {Buffer|TypedArray|DataView} A buffer that will be filled with the\nfile data read.\n* `options` {Object}\n* `offset` {integer} The location in the buffer at which to start filling.\n**Default:** `0`\n* `length` {integer} The number of bytes to read. **Default:**\n`buffer.byteLength - offset`\n* `position` {integer|bigint|null} The location where to begin reading data\nfrom the file. If `null` or `-1`, data will be read from the current file\nposition, and the position will be updated. If `position` is a non-negative\ninteger, the current file position will remain unchanged.\n**Default:**: `null`\n* Returns: {Promise} Fulfills upon success with an object with two properties:\n* `bytesRead` {integer} The number of bytes read\n* `buffer` {Buffer|TypedArray|DataView} A reference to the passed in `buffer`\nargument.\n\nReads data from the file and stores that in the given buffer.\n\nIf the file is not modified concurrently, the end-of-file is reached when the\nnumber of bytes read is zero.",
+      "page": null,
+      "score": 0.02900988017658188,
+      "vectorRank": 7,
+      "keywordRank": 11,
+      "similarity": 0.6649680337329186
+     },
+     {
+      "chunkId": 3684,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "Class: FileHandle",
+       "filehandle.read([options])"
+      ],
+      "content": "* `options` {Object}\n* `buffer` {Buffer|TypedArray|DataView} A buffer that will be filled with the\nfile data read. **Default:** `Buffer.alloc(16384)`\n* `offset` {integer} The location in the buffer at which to start filling.\n**Default:** `0`\n* `length` {integer} The number of bytes to read. **Default:**\n`buffer.byteLength - offset`\n* `position` {integer|bigint|null} The location where to begin reading data\nfrom the file. If `null` or `-1`, data will be read from the current file\nposition, and the position will be updated. If `position` is a non-negative\ninteger, the current file position will remain unchanged.\n**Default:**: `null`\n* Returns: {Promise} Fulfills upon success with an object with two properties:\n* `bytesRead` {integer} The number of bytes read\n* `buffer` {Buffer|TypedArray|DataView} A reference to the passed in `buffer`\nargument.\n\nReads data from the file and stores that in the given buffer.\n\nIf the file is not modified concurrently, the end-of-file is reached when the\nnumber of bytes read is zero.",
+      "page": null,
+      "score": 0.027777777777777776,
+      "vectorRank": 12,
+      "keywordRank": 12,
+      "similarity": 0.6597635758345991
+     },
+     {
+      "chunkId": 3762,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Callback API",
+       "fs.createReadStream(path[, options])"
+      ],
+      "content": "Unlike the 16 KiB default `highWaterMark` for a {stream.Readable}, the stream\nreturned by this method has a default `highWaterMark` of 64 KiB.\n\n`options` can include `start` and `end` values to read a range of bytes from\nthe file instead of the entire file. Both `start` and `end` are inclusive and\nstart counting at 0, allowed values are in the\n\\0, [`Number.MAX_SAFE_INTEGER`] range. If `fd` is specified and `start` is\nomitted or `undefined`, `fs.createReadStream()` reads sequentially from the\ncurrent file position. The `encoding` can be any one of those accepted by\n{Buffer}.\n\nIf `fd` is specified, `ReadStream` will ignore the `path` argument and will use\nthe specified file descriptor. This means that no `'open'` event will be\nemitted. `fd` should be blocking; non-blocking `fd`s should be passed to\n{net.Socket}.\n\nIf `fd` points to a character device that only supports blocking reads\n(such as keyboard or sound card), read operations do not finish until data is\navailable. This can prevent the process from exiting and the stream from\nclosing naturally.\n\nBy default, the stream will emit a `'close'` event after it has been\ndestroyed.  Set the `emitClose` option to `false` to change this behavior.",
+      "page": null,
+      "score": 0.027623285131627734,
+      "vectorRank": 2,
+      "keywordRank": 27,
+      "similarity": 0.6882966756821118
+     },
+     {
+      "chunkId": 3676,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "Class: FileHandle",
+       "filehandle.createReadStream([options])"
+      ],
+      "content": "* `options` {Object}\n* `encoding` {string} **Default:** `null`\n* `autoClose` {boolean} **Default:** `true`\n* `emitClose` {boolean} **Default:** `true`\n* `start` {integer}\n* `end` {integer} **Default:** `Infinity`\n* `highWaterMark` {integer} **Default:** `64 * 1024`\n* `signal` {AbortSignal|undefined} **Default:** `undefined`\n* Returns: {fs.ReadStream}\n\nUnlike the 16 KiB default `highWaterMark` for a {stream.Readable}, the stream\nreturned by this method has a default `highWaterMark` of 64 KiB.\n\n`options` can include `start` and `end` values to read a range of bytes from\nthe file instead of the entire file. Both `start` and `end` are inclusive and\nstart counting at 0, allowed values are in the\n\\0, [`Number.MAX_SAFE_INTEGER`] range. If `start` is\nomitted or `undefined`, `filehandle.createReadStream()` reads sequentially from\nthe current file position. The `encoding` can be any one of those accepted by\n{Buffer}.\n\nIf the `FileHandle` points to a character device that only supports blocking\nreads (such as keyboard or sound card), read operations do not finish until data\nis available. This can prevent the process from exiting and the stream from\nclosing naturally.",
+      "page": null,
+      "score": 0.026984126984126985,
+      "vectorRank": 3,
+      "keywordRank": 30,
+      "similarity": 0.67190545750512
+     },
+     {
+      "chunkId": 3722,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Promises API",
+       "fsPromises.readFile(path[, options])"
+      ],
+      "content": "* `path` {string|Buffer|URL|FileHandle} filename or `FileHandle`\n* `options` {Object|string}\n* `encoding` {string|null} **Default:** `null`\n* `flag` {string} See support of file system `flags`. **Default:** `'r'`.\n* `signal` {AbortSignal} allows aborting an in-progress readFile\n* Returns: {Promise}  Fulfills with the contents of the file.\n\nAsynchronously reads the entire contents of a file.\n\nIf no encoding is specified (using `options.encoding`), the data is returned\nas a {Buffer} object. Otherwise, the data will be a string.\n\nIf `options` is a string, then it specifies the encoding.\n\nWhen the `path` is a directory, the behavior of `fsPromises.readFile()` is\nplatform-specific. On macOS, Linux, and Windows, the promise will be rejected\nwith an error. On FreeBSD, a representation of the directory's contents will be\nreturned.\n\nAn example of reading a `package.json` file located in the same directory of the\nrunning code:",
+      "page": null,
+      "score": 0.025460793502030614,
+      "vectorRank": 6,
+      "keywordRank": 37,
+      "similarity": 0.6671660739979615
+     }
+    ]
+   }
+  },
+  {
+   "question": "why is allocUnsafe faster and could it leak old memory",
+   "answer": {
+    "question": "why is allocUnsafe faster and could it leak old memory",
+    "answer": "Yes, it can leak old data. `Buffer.allocUnsafe()` is faster because it skips zeroing the memory it allocates. That means the new buffer may still hold old, possibly sensitive data, and if you read it before fully overwriting it, that data can leak.[1] Speed also comes from a pre-allocated internal pool. If the requested size is less than half of `Buffer.poolSize`, `allocUnsafe()` can take memory from that pool, while `Buffer.alloc()` never uses it.[2]\n\nTo stay safe, overwrite the whole buffer with `fill()`, `write()` or similar before you read it. Or use `Buffer.alloc()`, which is slower but never returns old data.[3][4] You can also start Node.js with `--zero-fill-buffers` to zero-fill every new buffer, though this can noticeably slow things down.[5]",
+    "answered": true,
+    "sources": [
+     {
+      "n": 1,
+      "chunkId": 4550,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()",
+       "What makes Buffer.allocUnsafe() and Buffer.allocUnsafeSlow() \"unsafe\"?"
+      ],
+      "page": null,
+      "quotes": [
+       "When calling `Buffer.allocUnsafe()` and `Buffer.allocUnsafeSlow()`, the\nsegment of allocated memory is _uninitialized_ (it is not zeroed-out). While\nthis design makes the allocation of memory quite fast, the allocated segment of\nmemory might contain old data that is potentially sensitive.",
+       "Using a `Buffer`\ncreated by `Buffer.allocUnsafe()` without _completely_ overwriting the\nmemory can allow this old data to be leaked when the `Buffer` memory is read."
+      ]
+     },
+     {
+      "n": 2,
+      "chunkId": 4386,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Class: Buffer",
+       "Static method: Buffer.allocUnsafe(size)"
+      ],
+      "page": null,
+      "quotes": [
+       "Specifically, `Buffer.alloc(size, fill)` will _never_ use the internal `Buffer`\npool, while `Buffer.allocUnsafe(size).fill(fill)` _will_ use the internal\n`Buffer` pool if `size` is less than or equal to half `Buffer.poolSize`."
+      ]
+     },
+     {
+      "n": 3,
+      "chunkId": 4355,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer"
+      ],
+      "page": null,
+      "quotes": [
+       "// This is faster than calling Buffer.alloc() but the returned\n// Buffer instance might contain old data that needs to be\n// overwritten using fill(), write(), or other functions that fill the Buffer's\n// contents."
+      ]
+     },
+     {
+      "n": 4,
+      "chunkId": 4384,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Class: Buffer",
+       "Static method: Buffer.alloc(size[, fill[, encoding]])"
+      ],
+      "page": null,
+      "quotes": [
+       "Calling `Buffer.alloc()` can be measurably slower than the alternative\n`Buffer.allocUnsafe()` but ensures that the newly created `Buffer` instance\ncontents will never contain sensitive data from previous allocations, including\ndata that might not have been allocated for `Buffer`s."
+      ]
+     },
+     {
+      "n": 5,
+      "chunkId": 4549,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()",
+       "The --zero-fill-buffers command-line option"
+      ],
+      "page": null,
+      "quotes": [
+       "Node.js can be started using the `--zero-fill-buffers` command-line option to\ncause all newly-allocated `Buffer` instances to be zero-filled upon creation by\ndefault.",
+       "Use of this flag can have a measurable negative impact on performance."
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "chunkId": 4550,
+      "documentTitle": "Buffer",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()",
+       "What makes Buffer.allocUnsafe() and Buffer.allocUnsafeSlow() \"unsafe\"?"
+      ],
+      "rerankScore": 4.79,
+      "searchRank": 1
+     },
+     {
+      "chunkId": 4547,
+      "documentTitle": "Buffer",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()"
+      ],
+      "rerankScore": 0.001,
+      "searchRank": 2
+     },
+     {
+      "chunkId": 4546,
+      "documentTitle": "Buffer",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()"
+      ],
+      "rerankScore": -0.128,
+      "searchRank": 3
+     },
+     {
+      "chunkId": 4384,
+      "documentTitle": "Buffer",
+      "headingPath": [
+       "Buffer",
+       "Class: Buffer",
+       "Static method: Buffer.alloc(size[, fill[, encoding]])"
+      ],
+      "rerankScore": -1.879,
+      "searchRank": 17
+     },
+     {
+      "chunkId": 4549,
+      "documentTitle": "Buffer",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()",
+       "The --zero-fill-buffers command-line option"
+      ],
+      "rerankScore": -2.924,
+      "searchRank": 7
+     },
+     {
+      "chunkId": 4386,
+      "documentTitle": "Buffer",
+      "headingPath": [
+       "Buffer",
+       "Class: Buffer",
+       "Static method: Buffer.allocUnsafe(size)"
+      ],
+      "rerankScore": -3.11,
+      "searchRank": 5
+     },
+     {
+      "chunkId": 4355,
+      "documentTitle": "Buffer",
+      "headingPath": [
+       "Buffer"
+      ],
+      "rerankScore": -3.244,
+      "searchRank": 16
+     },
+     {
+      "chunkId": 4548,
+      "documentTitle": "Buffer",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()"
+      ],
+      "rerankScore": -3.509,
+      "searchRank": 4
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0
+    },
+    "cached": null,
+    "timings": {
+     "retrieveMs": 15,
+     "rerankMs": 672,
+     "generateMs": 9400,
+     "totalMs": 10105
+    }
+   },
+   "search": {
+    "query": "why is allocUnsafe faster and could it leak old memory",
+    "mode": "hybrid",
+    "tookMs": 26,
+    "results": [
+     {
+      "chunkId": 4550,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()",
+       "What makes Buffer.allocUnsafe() and Buffer.allocUnsafeSlow() \"unsafe\"?"
+      ],
+      "content": "When calling `Buffer.allocUnsafe()` and `Buffer.allocUnsafeSlow()`, the\nsegment of allocated memory is _uninitialized_ (it is not zeroed-out). While\nthis design makes the allocation of memory quite fast, the allocated segment of\nmemory might contain old data that is potentially sensitive. Using a `Buffer`\ncreated by `Buffer.allocUnsafe()` without _completely_ overwriting the\nmemory can allow this old data to be leaked when the `Buffer` memory is read.\n\nWhile there are clear performance advantages to using\n`Buffer.allocUnsafe()`, extra care _must_ be taken in order to avoid\nintroducing security vulnerabilities into an application.",
+      "page": null,
+      "score": 0.03278688524590164,
+      "vectorRank": 1,
+      "keywordRank": 1,
+      "similarity": 0.7944833285232448
+     },
+     {
+      "chunkId": 4547,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()"
+      ],
+      "content": "_Developers should migrate all existing uses of the `new Buffer()` constructors\nto one of these new APIs._\n\n* `Buffer.from(array)` returns a new `Buffer` that _contains a copy_ of the\nprovided octets.\n* [`Buffer.from(arrayBuffer[, byteOffset[, length]])`][`Buffer.from(arrayBuf)`]\nreturns a new `Buffer` that _shares the same allocated memory_ as the given\n`ArrayBuffer`.\n* `Buffer.from(buffer)` returns a new `Buffer` that _contains a copy_ of the\ncontents of the given `Buffer`.\n* [`Buffer.from(string[, encoding])`][`Buffer.from(string)`] returns a new\n`Buffer` that _contains a copy_ of the provided string.\n* [`Buffer.alloc(size[, fill[, encoding]])`][`Buffer.alloc()`] returns a new\ninitialized `Buffer` of the specified size. This method is slower than\n`Buffer.allocUnsafe(size)` but guarantees that newly\ncreated `Buffer` instances never contain old data that is potentially\nsensitive. A `TypeError` will be thrown if `size` is not a number.\n* `Buffer.allocUnsafe(size)` and\n`Buffer.allocUnsafeSlow(size)` each return a\nnew uninitialized `Buffer` of the specified `size`. Because the `Buffer` is\nuninitialized, the allocated segment of memory might contain old data that is\npotentially sensitive.",
+      "page": null,
+      "score": 0.031024531024531024,
+      "vectorRank": 6,
+      "keywordRank": 3,
+      "similarity": 0.6640271944967323
+     },
+     {
+      "chunkId": 4546,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()"
+      ],
+      "content": "Because the behavior of `new Buffer()` is different depending on the type of the\nfirst argument, security and reliability issues can be inadvertently introduced\ninto applications when argument validation or `Buffer` initialization is not\nperformed.\n\nFor example, if an attacker can cause an application to receive a number where\na string is expected, the application may call `new Buffer(100)`\ninstead of `new Buffer(\"100\")`, leading it to allocate a 100 byte buffer instead\nof allocating a 3 byte buffer with content `\"100\"`. This is commonly possible\nusing JSON API calls. Since JSON distinguishes between numeric and string types,\nit allows injection of numbers where a naively written application that does not\nvalidate its input sufficiently might expect to always receive a string.\nBefore Node.js 8.0.0, the 100 byte buffer might contain\narbitrary pre-existing in-memory data, so may be used to expose in-memory\nsecrets to a remote attacker. Since Node.js 8.0.0, exposure of memory cannot\noccur because the data is zero-filled. However, other attacks are still\npossible, such as causing very large buffers to be allocated by the server,\nleading to performance degradation or crashing on memory exhaustion.\n\nTo make the creation of `Buffer` instances more reliable and less error-prone,\nthe various forms of the `new Buffer()` constructor have been **deprecated**\nand replaced by separate `Buffer.from()`, `Buffer.alloc()`, and\n`Buffer.allocUnsafe()` methods.",
+      "page": null,
+      "score": 0.03055037313432836,
+      "vectorRank": 7,
+      "keywordRank": 4,
+      "similarity": 0.6528828338647736
+     },
+     {
+      "chunkId": 4548,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()"
+      ],
+      "content": "`Buffer` instances returned by `Buffer.allocUnsafe()`, `Buffer.from(string)`,\n`Buffer.concat()` and `Buffer.from(array)` _may_ be allocated off a shared\ninternal memory pool if `size` is less than or equal to half `Buffer.poolSize`.\nInstances returned by `Buffer.allocUnsafeSlow()` _never_ use the shared internal\nmemory pool.",
+      "page": null,
+      "score": 0.03055037313432836,
+      "vectorRank": 4,
+      "keywordRank": 7,
+      "similarity": 0.6725103274760771
+     },
+     {
+      "chunkId": 4386,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Class: Buffer",
+       "Static method: Buffer.allocUnsafe(size)"
+      ],
+      "content": "A `TypeError` will be thrown if `size` is not a number.\n\nThe `Buffer` module pre-allocates an internal `Buffer` instance of\nsize `Buffer.poolSize` that is used as a pool for the fast allocation of new\n`Buffer` instances created using `Buffer.allocUnsafe()`, `Buffer.from(array)`,\n`Buffer.from(string)`, and `Buffer.concat()` only when `size` is less than\n`Buffer.poolSize >>> 1` (floor of `Buffer.poolSize` divided by two).\n\nUse of this pre-allocated internal memory pool is a key difference between\ncalling `Buffer.alloc(size, fill)` vs. `Buffer.allocUnsafe(size).fill(fill)`.\nSpecifically, `Buffer.alloc(size, fill)` will _never_ use the internal `Buffer`\npool, while `Buffer.allocUnsafe(size).fill(fill)` _will_ use the internal\n`Buffer` pool if `size` is less than or equal to half `Buffer.poolSize`. The\ndifference is subtle but can be important when an application requires the\nadditional performance that `Buffer.allocUnsafe()` provides.",
+      "page": null,
+      "score": 0.030414746543778803,
+      "vectorRank": 2,
+      "keywordRank": 10,
+      "similarity": 0.6833707893899321
+     },
+     {
+      "chunkId": 4387,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Class: Buffer",
+       "Static method: Buffer.allocUnsafeSlow(size)"
+      ],
+      "content": "* `size` {integer} The desired length of the new `Buffer`.\n\nAllocates a new `Buffer` of `size` bytes. If `size` is larger than\n`buffer.constants.MAX_LENGTH` or smaller than 0, `ERR_OUT_OF_RANGE`\nis thrown. A zero-length `Buffer` is created if `size` is 0.\n\nThe underlying memory for `Buffer` instances created in this way is _not\ninitialized_. The contents of the newly created `Buffer` are unknown and\n_may contain sensitive data_. Use `buf.fill(0)` to initialize\nsuch `Buffer` instances with zeroes.\n\nWhen using `Buffer.allocUnsafe()` to allocate new `Buffer` instances,\nallocations less than `Buffer.poolSize >>> 1` (4KiB when default poolSize is used) are sliced\nfrom a single pre-allocated `Buffer`. This allows applications to avoid the\ngarbage collection overhead of creating many individually allocated `Buffer`\ninstances. This approach improves both performance and memory usage by\neliminating the need to track and clean up as many individual `ArrayBuffer` objects.\n\nHowever, in the case where a developer may need to retain a small chunk of\nmemory from a pool for an indeterminate amount of time, it may be appropriate\nto create an un-pooled `Buffer` instance using `Buffer.allocUnsafeSlow()` and\nthen copying out the relevant bits.",
+      "page": null,
+      "score": 0.029857397504456328,
+      "vectorRank": 8,
+      "keywordRank": 6,
+      "similarity": 0.6515560773212875
+     },
+     {
+      "chunkId": 4549,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()",
+       "The --zero-fill-buffers command-line option"
+      ],
+      "content": "Node.js can be started using the `--zero-fill-buffers` command-line option to\ncause all newly-allocated `Buffer` instances to be zero-filled upon creation by\ndefault. Without the option, buffers created with `Buffer.allocUnsafe()`,\n`Buffer.allocUnsafeSlow()`, and `new SlowBuffer(size)` are not zero-filled.\nUse of this flag can have a measurable negative impact on performance. Use the\n`--zero-fill-buffers` option only when necessary to enforce that newly allocated\n`Buffer` instances cannot contain old data that is potentially sensitive.\n\n```console\n$ node --zero-fill-buffers\n> Buffer.allocUnsafe(5);\n<Buffer 00 00 00 00 00>\n```",
+      "page": null,
+      "score": 0.029083245521601686,
+      "vectorRank": 5,
+      "keywordRank": 13,
+      "similarity": 0.6643688478689711
+     },
+     {
+      "chunkId": 4545,
+      "documentId": "c4727e56-9109-4990-bfd4-33c3bb1dd88d",
+      "documentTitle": "Buffer",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/buffer.md",
+      "headingPath": [
+       "Buffer",
+       "Buffer.from(), Buffer.alloc(), and Buffer.allocUnsafe()"
+      ],
+      "content": "In versions of Node.js prior to 6.0.0, `Buffer` instances were created using the\n`Buffer` constructor function, which allocates the returned `Buffer`\ndifferently based on what arguments are provided:\n\n* Passing a number as the first argument to `Buffer()` (e.g. `new Buffer(10)`)\nallocates a new `Buffer` object of the specified size. Prior to Node.js 8.0.0,\nthe memory allocated for such `Buffer` instances is _not_ initialized and\n_can contain sensitive data_. Such `Buffer` instances _must_ be subsequently\ninitialized by using either `buf.fill(0)` or by writing to the\nentire `Buffer` before reading data from the `Buffer`.\nWhile this behavior is _intentional_ to improve performance,\ndevelopment experience has demonstrated that a more explicit distinction is\nrequired between creating a fast-but-uninitialized `Buffer` versus creating a\nslower-but-safer `Buffer`. Since Node.js 8.0.0, `Buffer(num)` and `new\nBuffer(num)` return a `Buffer` with initialized memory.\n* Passing a string, array, or `Buffer` as the first argument copies the\npassed object's data into the `Buffer`.\n* Passing an `ArrayBuffer` or a `SharedArrayBuffer` returns a `Buffer`\nthat shares allocated memory with the given array buffer.",
+      "page": null,
+      "score": 0.028404512489927477,
+      "vectorRank": 13,
+      "keywordRank": 8,
+      "similarity": 0.6257144658905949
+     }
+    ]
+   }
+  },
+  {
+   "question": "run cleanup code when the user presses Ctrl+C",
+   "answer": {
+    "question": "run cleanup code when the user presses Ctrl+C",
+    "answer": "The documentation here doesn't cover how to handle Ctrl+C (SIGINT) in your own process, so I can't give you a documented way to do it from these results.\n\nThe closest relevant material:\n\nIt mentions SIGINT only in the child-process docs. There it says Node.js sets up its own handlers for SIGINT and SIGTERM, runs some cleanup, and then re-raises the signal. It doesn't explain how to add your own handler.[1]\n\nIt does describe the process `'exit'` event. That event fires only when `process.exit()` is called or when the event loop has no more work. Signals aren't listed as a trigger, so these docs don't confirm it runs on Ctrl+C.[2]\n\nIf you use `'exit'` for cleanup, the listeners must be synchronous. Any asynchronous work, like a `setTimeout`, is dropped and never runs.[2]",
+    "answered": true,
+    "sources": [
+     {
+      "n": 1,
+      "chunkId": 4989,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Class: ChildProcess",
+       "Event: 'exit'"
+      ],
+      "page": null,
+      "quotes": [
+       "Node.js establishes signal handlers for `SIGINT` and `SIGTERM` and Node.js\nprocesses will not terminate immediately due to receipt of those signals.",
+       "Rather, Node.js will perform a sequence of cleanup actions and then will\nre-raise the handled signal."
+      ]
+     },
+     {
+      "n": 2,
+      "chunkId": 4767,
+      "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+      "documentTitle": "Process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+      "headingPath": [
+       "Process",
+       "Process events",
+       "Event: 'exit'"
+      ],
+      "page": null,
+      "quotes": [
+       "The `'exit'` event is emitted when the Node.js process is about to exit as a\nresult of either:",
+       "Listener functions **must** only perform **synchronous** operations.",
+       "In the following example, for instance, the timeout will never occur:"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "chunkId": 4989,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Class: ChildProcess",
+       "Event: 'exit'"
+      ],
+      "rerankScore": -8.347,
+      "searchRank": 11
+     },
+     {
+      "chunkId": 4928,
+      "documentTitle": "Process",
+      "headingPath": [
+       "Process",
+       "Exit codes"
+      ],
+      "rerankScore": -9.021,
+      "searchRank": 17
+     },
+     {
+      "chunkId": 4978,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Synchronous process creation",
+       "child_process.execSync(command[, options])"
+      ],
+      "rerankScore": -9.399,
+      "searchRank": 18
+     },
+     {
+      "chunkId": 4974,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Synchronous process creation",
+       "child_process.execFileSync(file[, args][, options])"
+      ],
+      "rerankScore": -9.541,
+      "searchRank": 29
+     },
+     {
+      "chunkId": 4767,
+      "documentTitle": "Process",
+      "headingPath": [
+       "Process",
+       "Process events",
+       "Event: 'exit'"
+      ],
+      "rerankScore": -9.594,
+      "searchRank": 20
+     },
+     {
+      "chunkId": 4830,
+      "documentTitle": "Process",
+      "headingPath": [
+       "Process",
+       "process.exit([code])"
+      ],
+      "rerankScore": -9.637,
+      "searchRank": 3
+     },
+     {
+      "chunkId": 4976,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Synchronous process creation",
+       "child_process.execFileSync(file[, args][, options])"
+      ],
+      "rerankScore": -9.642,
+      "searchRank": 8
+     },
+     {
+      "chunkId": 4768,
+      "documentTitle": "Process",
+      "headingPath": [
+       "Process",
+       "Process events",
+       "Event: 'exit'"
+      ],
+      "rerankScore": -9.705,
+      "searchRank": 6
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0
+    },
+    "cached": null,
+    "timings": {
+     "retrieveMs": 21,
+     "rerankMs": 604,
+     "generateMs": 10182,
+     "totalMs": 10811
+    }
+   },
+   "search": {
+    "query": "run cleanup code when the user presses Ctrl+C",
+    "mode": "hybrid",
+    "tookMs": 48,
+    "results": [
+     {
+      "chunkId": 4986,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Class: ChildProcess",
+       "Event: 'close'"
+      ],
+      "content": "```mjs\nimport { spawn } from 'node:child_process';\nconst ls = spawn('ls', ['-lh', '/usr']);\n\nls.stdout.on('data', (data) => {\n  console.log(`stdout: ${data}`);\n});\n\nls.on('close', (code) => {\n  console.log(`child process close all stdio with code ${code}`);\n});\n\nls.on('exit', (code) => {\n  console.log(`child process exited with code ${code}`);\n});\n```",
+      "page": null,
+      "score": 0.030621785881252923,
+      "vectorRank": 2,
+      "keywordRank": 9,
+      "similarity": 0.6473162980487273
+     },
+     {
+      "chunkId": 4985,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Class: ChildProcess",
+       "Event: 'close'"
+      ],
+      "content": "* `code` {number} The exit code if the child exited on its own.\n* `signal` {string} The signal by which the child process was terminated.\n\nThe `'close'` event is emitted after a process has ended _and_ the stdio\nstreams of a child process have been closed. This is distinct from the\n`'exit'` event, since multiple processes might share the same stdio\nstreams. The `'close'` event will always emit after `'exit'` was\nalready emitted, or `'error'` if the child failed to spawn.\n\n```cjs\nconst { spawn } = require('node:child_process');\nconst ls = spawn('ls', ['-lh', '/usr']);\n\nls.stdout.on('data', (data) => {\n  console.log(`stdout: ${data}`);\n});\n\nls.on('close', (code) => {\n  console.log(`child process close all stdio with code ${code}`);\n});\n\nls.on('exit', (code) => {\n  console.log(`child process exited with code ${code}`);\n});\n```",
+      "page": null,
+      "score": 0.02843888664784187,
+      "vectorRank": 14,
+      "keywordRank": 7,
+      "similarity": 0.6296264816221042
+     },
+     {
+      "chunkId": 4830,
+      "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+      "documentTitle": "Process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+      "headingPath": [
+       "Process",
+       "process.exit([code])"
+      ],
+      "content": "* `code` {integer|string|null|undefined} The exit code. For string type, only\ninteger strings (e.g.,'1') are allowed. **Default:** `0`.\n\nThe `process.exit()` method instructs Node.js to terminate the process\nsynchronously with an exit status of `code`. If `code` is omitted, exit uses\neither the 'success' code `0` or the value of `process.exitCode` if it has been\nset. Node.js will not terminate until all the `'exit'` event listeners are\ncalled.\n\nTo exit with a 'failure' code:\n\n```mjs\nimport { exit } from 'node:process';\n\nexit(1);\n```\n\n```cjs\nconst { exit } = require('node:process');\n\nexit(1);\n```\n\nThe shell that executed Node.js should see the exit code as `1`.\n\nCalling `process.exit()` will force the process to exit as quickly as possible\neven if there are still asynchronous operations pending that have not yet\ncompleted fully, including I/O operations to `process.stdout` and\n`process.stderr`.\n\nIn most situations, it is not actually necessary to call `process.exit()`\nexplicitly. The Node.js process will exit on its own _if there is no additional\nwork pending_ in the event loop. The `process.exitCode` property can be set to\ntell the process which exit code to use when the process exits gracefully.",
+      "page": null,
+      "score": 0.028298204527712725,
+      "vectorRank": 24,
+      "keywordRank": 1,
+      "similarity": 0.6226591321636326
+     },
+     {
+      "chunkId": 4960,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.spawn(command[, args][, options])"
+      ],
+      "content": "Example: A very elaborate way to run `ps ax | grep ssh`\n\n```cjs\nconst { spawn } = require('node:child_process');\nconst ps = spawn('ps', ['ax']);\nconst grep = spawn('grep', ['ssh']);\n\nps.stdout.on('data', (data) => {\n  grep.stdin.write(data);\n});\n\nps.stderr.on('data', (data) => {\n  console.error(`ps stderr: ${data}`);\n});\n\nps.on('close', (code) => {\n  if (code !== 0) {\n    console.log(`ps process exited with code ${code}`);\n  }\n  grep.stdin.end();\n});\n\ngrep.stdout.on('data', (data) => {\n  console.log(data.toString());\n});\n\ngrep.stderr.on('data', (data) => {\n  console.error(`grep stderr: ${data}`);\n});\n\ngrep.on('close', (code) => {\n  if (code !== 0) {\n    console.log(`grep process exited with code ${code}`);\n  }\n});\n```",
+      "page": null,
+      "score": 0.027820121951219513,
+      "vectorRank": 22,
+      "keywordRank": 4,
+      "similarity": 0.6245095282208757
+     },
+     {
+      "chunkId": 4765,
+      "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+      "documentTitle": "Process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+      "headingPath": [
+       "Process",
+       "Process events",
+       "Event: 'beforeExit'"
+      ],
+      "content": "```cjs\nconst process = require('node:process');\n\nprocess.on('beforeExit', (code) => {\n  console.log('Process beforeExit event with code: ', code);\n});\n\nprocess.on('exit', (code) => {\n  console.log('Process exit event with code: ', code);\n});\n\nconsole.log('This message is displayed first.');\n\n// Prints:\n// This message is displayed first.\n// Process beforeExit event with code: 0\n// Process exit event with code: 0\n```",
+      "page": null,
+      "score": 0.027108970929195647,
+      "vectorRank": 29,
+      "keywordRank": 3,
+      "similarity": 0.6161414797264031
+     },
+     {
+      "chunkId": 4768,
+      "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+      "documentTitle": "Process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+      "headingPath": [
+       "Process",
+       "Process events",
+       "Event: 'exit'"
+      ],
+      "content": "```mjs\nimport process from 'node:process';\n\nprocess.on('exit', (code) => {\n  setTimeout(() => {\n    console.log('This will not run');\n  }, 0);\n});\n```\n\n```cjs\nconst process = require('node:process');\n\nprocess.on('exit', (code) => {\n  setTimeout(() => {\n    console.log('This will not run');\n  }, 0);\n});\n```",
+      "page": null,
+      "score": 0.025793650793650792,
+      "vectorRank": 12,
+      "keywordRank": 24,
+      "similarity": 0.6311979262112056
+     },
+     {
+      "chunkId": 4958,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.spawn(command[, args][, options])"
+      ],
+      "content": "`undefined` values in `env` will be ignored.\n\nExample of running `ls -lh /usr`, capturing `stdout`, `stderr`, and the\nexit code:\n\n```cjs\nconst { spawn } = require('node:child_process');\nconst ls = spawn('ls', ['-lh', '/usr']);\n\nls.stdout.on('data', (data) => {\n  console.log(`stdout: ${data}`);\n});\n\nls.stderr.on('data', (data) => {\n  console.error(`stderr: ${data}`);\n});\n\nls.on('close', (code) => {\n  console.log(`child process exited with code ${code}`);\n});\n```",
+      "page": null,
+      "score": 0.025158227848101265,
+      "vectorRank": 19,
+      "keywordRank": 20,
+      "similarity": 0.6261118349762357
+     },
+     {
+      "chunkId": 4976,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Synchronous process creation",
+       "child_process.execFileSync(file[, args][, options])"
+      ],
+      "content": "If the child process intercepts and handles the `SIGTERM` signal and\ndoes not exit, the parent process will still wait until the child process has\nexited.\n\nIf the process times out or has a non-zero exit code, this method will throw an\n`Error` that will include the full result of the underlying\n`child_process.spawnSync()`.\n\n**If the `shell` option is enabled, do not pass unsanitized user input to this\nfunction. Any input containing shell metacharacters may be used to trigger\narbitrary command execution.**\n\n```cjs\nconst { execFileSync } = require('node:child_process');\n\ntry {\n  const stdout = execFileSync('my-script.sh', ['my-arg'], {\n    // Capture stdout and stderr from child process. Overrides the\n    // default behavior of streaming child stderr to the parent stderr\n    stdio: 'pipe',\n\n    // Use utf8 encoding for stdio pipes\n    encoding: 'utf8',\n  });\n\n  console.log(stdout);\n} catch (err) {\n  if (err.code) {\n    // Spawning child process failed\n    console.error(err.code);\n  } else {\n    // Child was spawned but exited with non-zero exit code\n    // Error contains any stdout and stderr from the child\n    const { stdout, stderr } = err;\n\n    console.error({ stdout, stderr });\n  }\n}\n```",
+      "page": null,
+      "score": 0.024675324675324677,
+      "vectorRank": 6,
+      "keywordRank": 45,
+      "similarity": 0.6412312388420287
+     }
+    ]
+   }
+  },
+  {
+   "question": "create a two-way communication channel between threads",
+   "answer": {
+    "question": "create a two-way communication channel between threads",
+    "answer": "Create a `MessageChannel`. `new MessageChannel()` gives you an object with `port1` and `port2`, two linked `MessagePort`s that form an asynchronous two-way channel:\n\n```js\nconst { MessageChannel } = require('node:worker_threads');\n\nconst { port1, port2 } = new MessageChannel();\nport1.on('message', (message) => console.log('received', message));\nport2.postMessage({ foo: 'bar' });\n// Prints: received { foo: 'bar' } from the `port1.on('message')` listener\n```\n[1]\n\nTo use the channel between threads, create it on either thread. Then send one of its ports to the other thread over a channel that already exists, such as the default one between parent and worker. The docs recommend custom channels like this over the default global channel because they help separate concerns.[2] To send a port, list it in the transfer list:\n\n```js\nconst otherChannel = new MessageChannel();\nport2.postMessage({ port: otherChannel.port1 }, [ otherChannel.port1 ]);\n```\n[3]\n\nEvery `Worker` also comes with a built-in pair of ports. From the parent thread you use them through `worker.postMessage()` and `worker.on('message')`.[2] When you're done, call `port.close()`. This stops messages being sent from either side and emits a `'close'` event on both ports.[4]",
+    "answered": true,
+    "sources": [
+     {
+      "n": 1,
+      "chunkId": 5057,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "Class: MessageChannel"
+      ],
+      "page": null,
+      "quotes": [
+       "`new MessageChannel()`\nyields an object with `port1` and `port2` properties, which refer to linked\n`MessagePort` instances."
+      ]
+     },
+     {
+      "n": 2,
+      "chunkId": 5076,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "Class: Worker"
+      ],
+      "page": null,
+      "quotes": [
+       "To create custom messaging channels (which is encouraged over using the default\nglobal channel because it facilitates separation of concerns), users can create\na `MessageChannel` object on either thread and pass one of the\n`MessagePort`s on that `MessageChannel` to the other thread through a\npre-existing channel, such as the global one.",
+       "While the `MessagePort` object on the parent\nside is not directly exposed, its functionalities are exposed through\n`worker.postMessage()` and the `worker.on('message')` event\non the `Worker` object for the parent thread."
+      ]
+     },
+     {
+      "n": 3,
+      "chunkId": 5065,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "Class: MessagePort",
+       "port.postMessage(value[, transferList])"
+      ],
+      "page": null,
+      "quotes": [
+       "This transfers a freshly created message port to the receiver."
+      ]
+     },
+     {
+      "n": 4,
+      "chunkId": 5062,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "Class: MessagePort",
+       "port.close()"
+      ],
+      "page": null,
+      "quotes": [
+       "Disables further sending of messages on either side of the connection.",
+       "The `'close'` event is emitted on both `MessagePort` instances that\nare part of the channel."
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "chunkId": 5076,
+      "documentTitle": "Worker threads",
+      "headingPath": [
+       "Worker threads",
+       "Class: Worker"
+      ],
+      "rerankScore": 6.152,
+      "searchRank": 1
+     },
+     {
+      "chunkId": 5058,
+      "documentTitle": "Worker threads",
+      "headingPath": [
+       "Worker threads",
+       "Class: MessagePort"
+      ],
+      "rerankScore": 5.074,
+      "searchRank": 6
+     },
+     {
+      "chunkId": 5057,
+      "documentTitle": "Worker threads",
+      "headingPath": [
+       "Worker threads",
+       "Class: MessageChannel"
+      ],
+      "rerankScore": 4.723,
+      "searchRank": 2
+     },
+     {
+      "chunkId": 5065,
+      "documentTitle": "Worker threads",
+      "headingPath": [
+       "Worker threads",
+       "Class: MessagePort",
+       "port.postMessage(value[, transferList])"
+      ],
+      "rerankScore": 1.145,
+      "searchRank": 3
+     },
+     {
+      "chunkId": 5062,
+      "documentTitle": "Worker threads",
+      "headingPath": [
+       "Worker threads",
+       "Class: MessagePort",
+       "port.close()"
+      ],
+      "rerankScore": -0.108,
+      "searchRank": 16
+     },
+     {
+      "chunkId": 5041,
+      "documentTitle": "Worker threads",
+      "headingPath": [
+       "Worker threads",
+       "worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+      ],
+      "rerankScore": -0.459,
+      "searchRank": 5
+     },
+     {
+      "chunkId": 5040,
+      "documentTitle": "Worker threads",
+      "headingPath": [
+       "Worker threads",
+       "worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+      ],
+      "rerankScore": -2.231,
+      "searchRank": 8
+     },
+     {
+      "chunkId": 5049,
+      "documentTitle": "Worker threads",
+      "headingPath": [
+       "Worker threads",
+       "Class: BroadcastChannel extends EventTarget"
+      ],
+      "rerankScore": -2.361,
+      "searchRank": 4
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0
+    },
+    "cached": null,
+    "timings": {
+     "retrieveMs": 18,
+     "rerankMs": 580,
+     "generateMs": 8553,
+     "totalMs": 9158
+    }
+   },
+   "search": {
+    "query": "create a two-way communication channel between threads",
+    "mode": "hybrid",
+    "tookMs": 21,
+    "results": [
+     {
+      "chunkId": 5076,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "Class: Worker"
+      ],
+      "content": "Creating `Worker` instances inside of other `Worker`s is possible.\n\nLike Web Workers and the `node:cluster` module, two-way communication\ncan be achieved through inter-thread message passing. Internally, a `Worker` has\na built-in pair of `MessagePort`s that are already associated with each\nother when the `Worker` is created. While the `MessagePort` object on the parent\nside is not directly exposed, its functionalities are exposed through\n`worker.postMessage()` and the `worker.on('message')` event\non the `Worker` object for the parent thread.\n\nTo create custom messaging channels (which is encouraged over using the default\nglobal channel because it facilitates separation of concerns), users can create\na `MessageChannel` object on either thread and pass one of the\n`MessagePort`s on that `MessageChannel` to the other thread through a\npre-existing channel, such as the global one.\n\nSee `port.postMessage()` for more information on how messages are passed,\nand what kind of JavaScript values can be successfully transported through\nthe thread barrier.",
+      "page": null,
+      "score": 0.03278688524590164,
+      "vectorRank": 1,
+      "keywordRank": 1,
+      "similarity": 0.7791703211766686
+     },
+     {
+      "chunkId": 5057,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "Class: MessageChannel"
+      ],
+      "content": "Instances of the `worker.MessageChannel` class represent an asynchronous,\ntwo-way communications channel.\nThe `MessageChannel` has no methods of its own. `new MessageChannel()`\nyields an object with `port1` and `port2` properties, which refer to linked\n`MessagePort` instances.\n\n```js\nconst { MessageChannel } = require('node:worker_threads');\n\nconst { port1, port2 } = new MessageChannel();\nport1.on('message', (message) => console.log('received', message));\nport2.postMessage({ foo: 'bar' });\n// Prints: received { foo: 'bar' } from the `port1.on('message')` listener\n```",
+      "page": null,
+      "score": 0.030621785881252923,
+      "vectorRank": 2,
+      "keywordRank": 9,
+      "similarity": 0.7627404872686482
+     },
+     {
+      "chunkId": 5065,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "Class: MessagePort",
+       "port.postMessage(value[, transferList])"
+      ],
+      "content": "```js\nconst { MessageChannel } = require('node:worker_threads');\nconst { port1, port2 } = new MessageChannel();\n\nport1.on('message', (message) => console.log(message));\n\nconst uint8Array = new Uint8Array([ 1, 2, 3, 4 ]);\n// This posts a copy of `uint8Array`:\nport2.postMessage(uint8Array);\n// This does not copy data, but renders `uint8Array` unusable:\nport2.postMessage(uint8Array, [ uint8Array.buffer ]);\n\n// The memory for the `sharedUint8Array` is accessible from both the\n// original and the copy received by `.on('message')`:\nconst sharedUint8Array = new Uint8Array(new SharedArrayBuffer(4));\nport2.postMessage(sharedUint8Array);\n\n// This transfers a freshly created message port to the receiver.\n// This can be used, for example, to create communication channels between\n// multiple `Worker` threads that are children of the same parent thread.\nconst otherChannel = new MessageChannel();\nport2.postMessage({ port: otherChannel.port1 }, [ otherChannel.port1 ]);\n```\n\nThe message object is cloned immediately, and can be modified after\nposting without having side effects.",
+      "page": null,
+      "score": 0.030090497737556562,
+      "vectorRank": 5,
+      "keywordRank": 8,
+      "similarity": 0.6996937156088741
+     },
+     {
+      "chunkId": 5049,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "Class: BroadcastChannel extends EventTarget"
+      ],
+      "content": "Instances of `BroadcastChannel` allow asynchronous one-to-many communication\nwith all other `BroadcastChannel` instances bound to the same channel name.\n\n```js\n'use strict';\n\nconst {\n  isMainThread,\n  BroadcastChannel,\n  Worker,\n} = require('node:worker_threads');\n\nconst bc = new BroadcastChannel('hello');\n\nif (isMainThread) {\n  let c = 0;\n  bc.onmessage = (event) => {\n    console.log(event.data);\n    if (++c === 10) bc.close();\n  };\n  for (let n = 0; n < 10; n++)\n    new Worker(__filename);\n} else {\n  bc.postMessage('hello from every worker');\n  bc.close();\n}\n```",
+      "page": null,
+      "score": 0.029386529386529386,
+      "vectorRank": 3,
+      "keywordRank": 14,
+      "similarity": 0.7201166486601107
+     },
+     {
+      "chunkId": 5041,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+      ],
+      "content": "The example below shows the use of of `postMessageToThread`: it creates 10 nested threads,\nthe last one will try to communicate with the main thread.\n\n```mjs\nimport { fileURLToPath } from 'node:url';\nimport process from 'node:process';\nimport {\n  postMessageToThread,\n  threadId,\n  workerData,\n  Worker,\n} from 'node:worker_threads';\n\nconst channel = new BroadcastChannel('sync');\nconst level = workerData?.level ?? 0;\n\nif (level < 10) {\n  const worker = new Worker(fileURLToPath(import.meta.url), {\n    workerData: { level: level + 1 },\n  });\n}\n\nif (level === 0) {\n  process.on('workerMessage', (value, source) => {\n    console.log(`${source} -> ${threadId}:`, value);\n    postMessageToThread(source, { message: 'pong' });\n  });\n} else if (level === 10) {\n  process.on('workerMessage', (value, source) => {\n    console.log(`${source} -> ${threadId}:`, value);\n    channel.postMessage('done');\n    channel.close();\n  });\n\n  await postMessageToThread(0, { message: 'ping' });\n}\n\nchannel.onmessage = channel.close;\n```",
+      "page": null,
+      "score": 0.02923602219376867,
+      "vectorRank": 11,
+      "keywordRank": 6,
+      "similarity": 0.6836422681808472
+     },
+     {
+      "chunkId": 5058,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "Class: MessagePort"
+      ],
+      "content": "* Extends: {EventTarget}\n\nInstances of the `worker.MessagePort` class represent one end of an\nasynchronous, two-way communications channel. It can be used to transfer\nstructured data, memory regions and other `MessagePort`s between different\n`Worker`s.\n\nThis implementation matches browser `MessagePort`s.",
+      "page": null,
+      "score": 0.02900988017658188,
+      "vectorRank": 7,
+      "keywordRank": 11,
+      "similarity": 0.6960550236866258
+     },
+     {
+      "chunkId": 5038,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "worker.parentPort"
+      ],
+      "content": "* {null|MessagePort}\n\nIf this thread is a `Worker`, this is a `MessagePort`\nallowing communication with the parent thread. Messages sent using\n`parentPort.postMessage()` are available in the parent thread\nusing `worker.on('message')`, and messages sent from the parent thread\nusing `worker.postMessage()` are available in this thread using\n`parentPort.on('message')`.\n\n```js\nconst { Worker, isMainThread, parentPort } = require('node:worker_threads');\n\nif (isMainThread) {\n  const worker = new Worker(__filename);\n  worker.once('message', (message) => {\n    console.log(message);  // Prints 'Hello, world!'.\n  });\n  worker.postMessage('Hello, world!');\n} else {\n  // When a message from the parent thread is received, send it back:\n  parentPort.once('message', (message) => {\n    parentPort.postMessage(message);\n  });\n}\n```",
+      "page": null,
+      "score": 0.02804284323271665,
+      "vectorRank": 19,
+      "keywordRank": 5,
+      "similarity": 0.664568682449123
+     },
+     {
+      "chunkId": 5040,
+      "documentId": "f567722a-2290-4545-a110-8a59fc613142",
+      "documentTitle": "Worker threads",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/worker_threads.md",
+      "headingPath": [
+       "Worker threads",
+       "worker.postMessageToThread(threadId, value[, transferList][, timeout])"
+      ],
+      "content": "If the target thread threw an error while processing the `workerMessage` event, then the operation will throw\na `ERR_WORKER_MESSAGING_ERRORED` error.\n\nThis method should be used when the target thread is not the direct\nparent or child of the current thread.\nIf the two threads are parent-children, use the `require('node:worker_threads').parentPort.postMessage()`\nand the `worker.postMessage()` to let the threads communicate.\n\nThe example below shows the use of of `postMessageToThread`: it creates 10 nested threads,\nthe last one will try to communicate with the main thread.",
+      "page": null,
+      "score": 0.026881720430107527,
+      "vectorRank": 33,
+      "keywordRank": 2,
+      "similarity": 0.6402319669723511
+     }
+    ]
+   }
+  },
+  {
+   "question": "what is retrieval-augmented generation?",
+   "answer": {
+    "question": "what is retrieval-augmented generation?",
+    "answer": "Retrieval-augmented generation (RAG) is a way to let large language models (LLMs) find and use new information from outside data sources. The model first looks at a specified set of documents and then answers the user's query. Those documents add to what the model learned in training, so it can use private, domain-specific or more recent information.[1] The term comes from a 2020 paper. That paper paired a parametric language model with a non-parametric external memory that the model searches when it runs.[2]\n\nWhen new information becomes available, you add it to the external knowledge base instead of retraining the model.[3] This saves computing and financial costs. RAG also helps reduce hallucinations, and it lets the model cite its sources so users can check them.[1]",
+    "answered": true,
+    "sources": [
+     {
+      "n": 1,
+      "chunkId": 3640,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [],
+      "page": null,
+      "quotes": [
+       "Retrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources. With RAG, LLMs first refer to a specified set of documents, then respond to user queries.",
+       "This allows LLMs to use non-public, domain-specific or updated information that is not available in the LLM's original training data.",
+       "RAG also reduces the need to retrain LLMs with new data, saving on computational and financial costs.",
+       "This method helps reduce AI hallucinations, which have caused chatbots to describe policies that don't exist, or recommend nonexistent legal cases to lawyers that are looking for citations to support their arguments.",
+       "Beyond efficiency gains, RAG also allows LLMs to include sources in their responses, so users can verify the cited sources."
+      ]
+     },
+     {
+      "n": 2,
+      "chunkId": 3641,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [],
+      "page": null,
+      "quotes": [
+       "The term retrieval-augmented generation (RAG) was introduced in a 2020 paper that described combining a parametric language model with a non-parametric external memory accessed through retrieval at inference time."
+      ]
+     },
+     {
+      "n": 3,
+      "chunkId": 3643,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [
+       "Process"
+      ],
+      "page": null,
+      "quotes": [
+       "Ars Technica notes that \"when new information becomes available, rather than having to retrain the model, all that's needed is to augment the model's external knowledge base with the updated information (\"augmentation\")."
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "chunkId": 3641,
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "headingPath": [],
+      "rerankScore": 9.653,
+      "searchRank": 11
+     },
+     {
+      "chunkId": 3645,
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "headingPath": [
+       "Applications"
+      ],
+      "rerankScore": 8.564,
+      "searchRank": 9
+     },
+     {
+      "chunkId": 3643,
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "headingPath": [
+       "Process"
+      ],
+      "rerankScore": 8.031,
+      "searchRank": 3
+     },
+     {
+      "chunkId": 3654,
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "headingPath": [
+       "References"
+      ],
+      "rerankScore": 7.583,
+      "searchRank": 1
+     },
+     {
+      "chunkId": 3640,
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "headingPath": [],
+      "rerankScore": 7.045,
+      "searchRank": 6
+     },
+     {
+      "chunkId": 3659,
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "headingPath": [
+       "References"
+      ],
+      "rerankScore": 3.628,
+      "searchRank": 4
+     },
+     {
+      "chunkId": 3648,
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "headingPath": [
+       "Improvements",
+       "Retriever-centric methods"
+      ],
+      "rerankScore": 3.168,
+      "searchRank": 2
+     },
+     {
+      "chunkId": 3650,
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "headingPath": [
+       "Improvements",
+       "Chunking"
+      ],
+      "rerankScore": 1.995,
+      "searchRank": 12
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0
+    },
+    "cached": null,
+    "timings": {
+     "retrieveMs": 12,
+     "rerankMs": 491,
+     "generateMs": 7660,
+     "totalMs": 8168
+    }
+   },
+   "search": {
+    "query": "what is retrieval-augmented generation?",
+    "mode": "hybrid",
+    "tookMs": 27,
+    "results": [
+     {
+      "chunkId": 3654,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [
+       "References"
+      ],
+      "content": "1 2 3 4 5 6 \"What is retrieval-augmented generation?\". IBM. 22 August 2023. Retrieved 7 March 2025.\n\n↑ Zhao, Penghao; Zhang, Hailin; Yu, Qinhan; Wang, Zhengren; Geng, Yunteng; Fu, Fangcheng; Yang, Ling; Zhang, Wentao; Jiang, Jie; Cui, Bin (March 2026). \"Retrieval-Augmented Generation for AI-Generated Content: A Survey\". Data Science and Engineering. 11 (1): 1–29. arXiv:2402.19473. doi:10.1007/s41019-025-00335-5.\n\n1 2 3 4 5 6 \"Why Google's AI Overviews gets things wrong\". MIT Technology Review. 31 May 2024. Retrieved 7 March 2025.\n\n1 2 3 4 5 Lewis, Patrick; Perez, Ethan; Piktus, Aleksandra; Petroni, Fabio; Karpukhin, Vladimir; Goyal, Naman; Küttler, Heinrich; Lewis, Mike; Yih, Wen-tau; Rocktäschel, Tim; Riedel, Sebastian; Kiela, Douwe (2020). \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\". Advances in Neural Information Processing Systems. 33. Curran Associates, Inc.: 9459–9474. arXiv:2005.11401.\n\n1 2 3 4 \"Can a technology called RAG keep AI models from making stuff up?\". Ars Technica. 6 June 2024. Retrieved 7 March 2025.",
+      "page": null,
+      "score": 0.03225806451612903,
+      "vectorRank": 2,
+      "keywordRank": 2,
+      "similarity": 0.8505003870130107
+     },
+     {
+      "chunkId": 3648,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [
+       "Improvements",
+       "Retriever-centric methods"
+      ],
+      "content": "These methods aim to enhance the quality of document retrieval in vector databases:\n\nPre-training the retriever using the Inverse Cloze Task (ICT), a technique that helps the model learn retrieval patterns by predicting masked text within documents.\n\nSupervised retriever optimization aligns retrieval probabilities with the generator model's likelihood distribution. This involves retrieving the top-k vectors for a given prompt, scoring the generated response's perplexity, and minimizing KL divergence between the retriever's selections and the model's likelihoods to refine retrieval.\n\nReranking techniques can refine retriever performance by prioritizing the most relevant retrieved documents during training.\n\nOracle AI Database supports retrieval-augmented generation through AI Vector Search, which enables vector embeddings to be stored and queried alongside other data within the database.",
+      "page": null,
+      "score": 0.03131881575727918,
+      "vectorRank": 7,
+      "keywordRank": 1,
+      "similarity": 0.7631484552444924
+     },
+     {
+      "chunkId": 3643,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [
+       "Process"
+      ],
+      "content": "Retrieval-augmented generation (RAG) enhances large language models (LLMs) by incorporating an information-retrieval mechanism that allows models to access and utilize additional data beyond their original training set. Ars Technica notes that \"when new information becomes available, rather than having to retrain the model, all that's needed is to augment the model's external knowledge base with the updated information (\"augmentation\"). IBM states that \"in the generative phase, the LLM draws from the augmented prompt and its internal representation of its training data to synthesize\" an answer.",
+      "page": null,
+      "score": 0.031024531024531024,
+      "vectorRank": 3,
+      "keywordRank": 6,
+      "similarity": 0.8386590980684234
+     },
+     {
+      "chunkId": 3659,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [
+       "References"
+      ],
+      "content": "1 2 Lavarec, Erwann; Du, Yu (2026-04-01). \"Evaluating document chunking approaches for retrieval augmented generation in editorial content\". IAES International Journal of Artificial Intelligence (IJ-AI). 15 (2): 1909. doi:10.11591/ijai.v15.i2.pp1909-1918. ISSN 2252-8938.\n\n↑ Yepes, Antonio Jimeno; You, Yao; Milczek, Jan; Laverde, Sebastian; Li, Renyu (2024-03-16), Financial Report Chunking for Effective Retrieval Augmented Generation, arXiv:2402.05131, retrieved 2026-11-14\n\n↑ Bruch, Sebastian; Gai, Siyu; Ingber, Amir (2023). \"An Analysis of Fusion Functions for Hybrid Retrieval\". ACM Transactions on Information Systems. 42 (1): 1–35. arXiv:2210.11934. doi:10.1145/3596512.\n\n↑ Kawada, Sebastien; Kellis, Manolis (3 September 2026). \"Evidence Integration in Large Language Models\". arXiv:2609.04290 [cs.CL].\n\n↑ \"Israel Pays $6 Million on GPT Training to Sway US Youth Opinion on Gaza\". Inside Telecom. 2025-09-30. Retrieved 2026-01-11.\n\n↑ Cordall, Simon Speakman. \"Spinning genocide: How is Israel using US PR firms to frame its Gaza war?\". Al Jazeera. Retrieved 2026-01-14.\n\nv\n\nt\n\ne",
+      "page": null,
+      "score": 0.030776515151515152,
+      "vectorRank": 6,
+      "keywordRank": 4,
+      "similarity": 0.789441218509406
+     },
+     {
+      "chunkId": 3656,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [
+       "References"
+      ],
+      "content": "1 2 Luan, Yi; Eisenstein, Jacob; Toutanova, Kristina; Collins, Michael (26 April 2021). \"Sparse, Dense, and Attentional Representations for Text Retrieval\". Transactions of the Association for Computational Linguistics. 9: 329–345. arXiv:2005.00181. doi:10.1162/tacl_a_00369. Retrieved 15 March 2025.\n\n↑ \"Information retrieval\". Microsoft. 10 January 2025. Retrieved 15 March 2025.\n\n↑ Khattab, Omar; Zaharia, Matei (2020). \"ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT\". Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval. pp. 39–48. doi:10.1145/3397271.3401075. ISBN 978-1-4503-8016-4.\n\n↑ Wang, Yup; Conroy, John M.; Molino, Neil; Yang, Julia; Green, Mike (2024). \"Laboratory for Analytic Sciences in TREC 2024 Retrieval Augmented Generation Track\". NIST TREC 2024. Retrieved 15 March 2025.\n\n↑ Lee, Kenton; Chang, Ming-Wei; Toutanova, Kristina (2019). \"\"Latent Retrieval for Weakly Supervised Open Domain Question Answering\"\" (PDF).",
+      "page": null,
+      "score": 0.03015873015873016,
+      "vectorRank": 10,
+      "keywordRank": 3,
+      "similarity": 0.738311855591762
+     },
+     {
+      "chunkId": 3640,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [],
+      "content": "From Wikipedia, the free encyclopedia\n\nType of information retrieval using LLMs\n\nRetrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources. With RAG, LLMs first refer to a specified set of documents, then respond to user queries. These documents supplement information from the LLM's pre-existing training data. This allows LLMs to use non-public, domain-specific or updated information that is not available in the LLM's original training data. For example, this enables LLM-based chatbots to access internal company data or generate responses based on authoritative sources. The technique was first proposed in 2020 and has since become a widely adopted approach in modern AI systems.\n\nRAG improves LLMs by incorporating information retrieval before generating responses. Unlike LLMs that solely rely on their static training data, RAG pulls relevant text from databases, uploaded documents, or web sources. According to Ars Technica, \"RAG is a way of improving LLM performance, in essence by blending the LLM process with a web search or other document look-up process to help LLMs stick to the facts.\" This method helps reduce AI hallucinations, which have caused chatbots to describe policies that don't exist, or recommend nonexistent legal cases to lawyers that are looking for citations to support their arguments.\n\nRAG also reduces the need to retrain LLMs with new data, saving on computational and financial costs. Beyond efficiency gains, RAG also allows LLMs to include sources in their responses, so users can verify the cited sources. This provides greater transparency, as users can cross-check retrieved content to ensure accuracy and relevance.",
+      "page": null,
+      "score": 0.029910714285714287,
+      "vectorRank": 4,
+      "keywordRank": 10,
+      "similarity": 0.8121838605952209
+     },
+     {
+      "chunkId": 3657,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [
+       "References"
+      ],
+      "content": "↑ Lee, Kenton; Chang, Ming-Wei; Toutanova, Kristina (2019). \"\"Latent Retrieval for Weakly Supervised Open Domain Question Answering\"\" (PDF).\n\n↑ Shi, Weijia; Min, Sewon; Yasunaga, Michihiro; Seo, Minjoon; James, Rich; Lewis, Mike; Zettlemoyer, Luke; Yih, Wen-tau (June 2024). \"REPLUG: Retrieval-Augmented Black-Box Language Models\". Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers). pp. 8371–8384. arXiv:2301.12652. doi:10.18653/v1/2024.naacl-long.463. Retrieved 16 March 2025.\n\n↑ Ram, Ori; Levine, Yoav; Dalmedigos, Itay; Muhlgay, Dor; Shashua, Amnon; Leyton-Brown, Kevin; Shoham, Yoav (2023). \"In-Context Retrieval-Augmented Language Models\". Transactions of the Association for Computational Linguistics. 11: 1316–1331. arXiv:2302.00083. doi:10.1162/tacl_a_00605. Retrieved 16 March 2025.\n\n↑ Ghoshal, Anirban. \"Oracle's Database 23c gets vector search to underpin generative AI use cases\". InfoWorld. Retrieved 2026-11-25.",
+      "page": null,
+      "score": 0.029198635976129584,
+      "vectorRank": 9,
+      "keywordRank": 8,
+      "similarity": 0.7385155687062087
+     },
+     {
+      "chunkId": 3644,
+      "documentId": "62e0a623-23ba-474b-9389-f33f9ed43013",
+      "documentTitle": "Retrieval-augmented generation - Wikipedia",
+      "sourceUri": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "headingPath": [
+       "Process",
+       "RAG key stages"
+      ],
+      "content": "Overview of RAG process, combining external documents and user input into an LLM prompt to get tailored output\n\nTypically, the data to be referenced is converted into LLM embeddings, numerical representations in the form of a large vector space. RAG can be used on unstructured (usually text), semi-structured, or structured data (for example knowledge graphs). These embeddings are then stored in a vector database to allow for document retrieval.\n\nGiven a user query, a document retriever is first called to select the most relevant documents that will be used to augment the query. This comparison can be done using a variety of methods, which depend in part on the type of indexing used.\n\nThe model feeds this relevant retrieved information into the LLM via prompt engineering of the user's original query. Newer implementations (as of 2023[update]) can also incorporate specific augmentation modules with abilities such as expanding queries into multiple domains and using memory and self-improvement to learn from previous retrievals.[citation needed ]\n\nFinally, the LLM can generate output based on both the query and the retrieved documents. Some models incorporate extra steps to improve output, such as the re-ranking of retrieved information, context selection, and fine-tuning.",
+      "page": null,
+      "score": 0.02900988017658188,
+      "vectorRank": 11,
+      "keywordRank": 7,
+      "similarity": 0.7280274629592896
+     }
+    ]
+   }
+  },
+  {
+   "question": "how does the useEffect hook work in React",
+   "answer": {
+    "question": "how does the useEffect hook work in React",
+    "answer": "Your documents don't explain React's useEffect hook. These passages come from the Node.js documentation. They cover topics like process.nextTick() and queueMicrotask(), EventEmitterAsyncResource, crypto signing and verification, worker thread stdio, the WHATWG URL API, file system flags and child_process.spawn().",
+    "answered": false,
+    "sources": [],
+    "passages": [
+     {
+      "chunkId": 4876,
+      "documentTitle": "Process",
+      "headingPath": [
+       "Process",
+       "process.nextTick(callback[, ...args])",
+       "When to use queueMicrotask() vs. process.nextTick()"
+      ],
+      "rerankScore": -9.314,
+      "searchRank": 28
+     },
+     {
+      "chunkId": 4105,
+      "documentTitle": "Events",
+      "headingPath": [
+       "Events",
+       "Class: events.EventEmitterAsyncResource extends EventEmitter",
+       "eventemitterasyncresource.emitDestroy()"
+      ],
+      "rerankScore": -9.948,
+      "searchRank": 10
+     },
+     {
+      "chunkId": 5250,
+      "documentTitle": "Crypto",
+      "headingPath": [
+       "Crypto",
+       "node:crypto module methods and properties",
+       "crypto.createVerify(algorithm[, options])"
+      ],
+      "rerankScore": -10.199,
+      "searchRank": 23
+     },
+     {
+      "chunkId": 5100,
+      "documentTitle": "Worker threads",
+      "headingPath": [
+       "Worker threads",
+       "Notes",
+       "Synchronous blocking of stdio"
+      ],
+      "rerankScore": -10.226,
+      "searchRank": 17
+     },
+     {
+      "chunkId": 5361,
+      "documentTitle": "URL",
+      "headingPath": [
+       "URL",
+       "The WHATWG URL API",
+       "Class: URL",
+       "url.href"
+      ],
+      "rerankScore": -10.236,
+      "searchRank": 24
+     },
+     {
+      "chunkId": 5249,
+      "documentTitle": "Crypto",
+      "headingPath": [
+       "Crypto",
+       "node:crypto module methods and properties",
+       "crypto.createSign(algorithm[, options])"
+      ],
+      "rerankScore": -10.245,
+      "searchRank": 20
+     },
+     {
+      "chunkId": 4003,
+      "documentTitle": "File system",
+      "headingPath": [
+       "File system",
+       "Notes",
+       "File system flags"
+      ],
+      "rerankScore": -10.254,
+      "searchRank": 21
+     },
+     {
+      "chunkId": 4957,
+      "documentTitle": "Child process",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.spawn(command[, args][, options])"
+      ],
+      "rerankScore": -10.364,
+      "searchRank": 8
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0
+    },
+    "cached": null,
+    "timings": {
+     "retrieveMs": 18,
+     "rerankMs": 589,
+     "generateMs": 3365,
+     "totalMs": 3976
+    }
+   },
+   "search": {
+    "query": "how does the useEffect hook work in React",
+    "mode": "hybrid",
+    "tookMs": 19,
+    "results": [
+     {
+      "chunkId": 3997,
+      "documentId": "c0215437-b9f7-4130-af41-5da3c0e1d17d",
+      "documentTitle": "File system",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/fs.md",
+      "headingPath": [
+       "File system",
+       "Notes",
+       "File paths",
+       "Per-drive working directories on Windows"
+      ],
+      "content": "On Windows, Node.js follows the concept of per-drive working directory. This\nbehavior can be observed when using a drive path without a backslash. For\nexample `fs.readdirSync('C:\\\\')` can potentially return a different result than\n`fs.readdirSync('C:')`. For more information, see\nthis MSDN page.",
+      "page": null,
+      "score": 0.01639344262295082,
+      "vectorRank": null,
+      "keywordRank": 1,
+      "similarity": null
+     },
+     {
+      "chunkId": 4042,
+      "documentId": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+      "documentTitle": "Events",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+      "headingPath": [
+       "Events",
+       "Capture rejections of promises"
+      ],
+      "content": "Setting `events.captureRejections = true` will change the default for all\nnew instances of `EventEmitter`.\n\n```mjs\nimport { EventEmitter } from 'node:events';\n\nEventEmitter.captureRejections = true;\nconst ee1 = new EventEmitter();\nee1.on('something', async (value) => {\n  throw new Error('kaboom');\n});\n\nee1.on('error', console.log);\n```\n\n```cjs\nconst events = require('node:events');\nevents.captureRejections = true;\nconst ee1 = new events.EventEmitter();\nee1.on('something', async (value) => {\n  throw new Error('kaboom');\n});\n\nee1.on('error', console.log);\n```\n\nThe `'error'` events that are generated by the `captureRejections` behavior\ndo not have a catch handler to avoid infinite error loops: the\nrecommendation is to **not use `async` functions as `'error'` event handlers**.",
+      "page": null,
+      "score": 0.01639344262295082,
+      "vectorRank": 1,
+      "keywordRank": null,
+      "similarity": 0.6519755707957364
+     },
+     {
+      "chunkId": 4040,
+      "documentId": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+      "documentTitle": "Events",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+      "headingPath": [
+       "Events",
+       "Capture rejections of promises"
+      ],
+      "content": "Using `async` functions with event handlers is problematic, because it\ncan lead to an unhandled rejection in case of a thrown exception:\n\n```mjs\nimport { EventEmitter } from 'node:events';\nconst ee = new EventEmitter();\nee.on('something', async (value) => {\n  throw new Error('kaboom');\n});\n```\n\n```cjs\nconst EventEmitter = require('node:events');\nconst ee = new EventEmitter();\nee.on('something', async (value) => {\n  throw new Error('kaboom');\n});\n```\n\nThe `captureRejections` option in the `EventEmitter` constructor or the global\nsetting change this behavior, installing a `.then(undefined, handler)`\nhandler on the `Promise`. This handler routes the exception\nasynchronously to the `Symbol.for('nodejs.rejection')` method\nif there is one, or to `'error'` event handler if there is none.",
+      "page": null,
+      "score": 0.016129032258064516,
+      "vectorRank": 2,
+      "keywordRank": null,
+      "similarity": 0.6462217954529413
+     },
+     {
+      "chunkId": 4764,
+      "documentId": "98f3f481-2fda-4f0d-9abc-386488ca0ff1",
+      "documentTitle": "Process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/process.md",
+      "headingPath": [
+       "Process",
+       "Process events",
+       "Event: 'beforeExit'"
+      ],
+      "content": "The `'beforeExit'` event is emitted when Node.js empties its event loop and has\nno additional work to schedule. Normally, the Node.js process will exit when\nthere is no work scheduled, but a listener registered on the `'beforeExit'`\nevent can make asynchronous calls, and thereby cause the Node.js process to\ncontinue.\n\nThe listener callback function is invoked with the value of\n`process.exitCode` passed as the only argument.\n\nThe `'beforeExit'` event is _not_ emitted for conditions causing explicit\ntermination, such as calling `process.exit()` or uncaught exceptions.\n\nThe `'beforeExit'` should _not_ be used as an alternative to the `'exit'` event\nunless the intention is to schedule additional work.\n\n```mjs\nimport process from 'node:process';\n\nprocess.on('beforeExit', (code) => {\n  console.log('Process beforeExit event with code: ', code);\n});\n\nprocess.on('exit', (code) => {\n  console.log('Process exit event with code: ', code);\n});\n\nconsole.log('This message is displayed first.');\n\n// Prints:\n// This message is displayed first.\n// Process beforeExit event with code: 0\n// Process exit event with code: 0\n```",
+      "page": null,
+      "score": 0.016129032258064516,
+      "vectorRank": null,
+      "keywordRank": 2,
+      "similarity": null
+     },
+     {
+      "chunkId": 4006,
+      "documentId": "6a2b2495-659d-4d1c-8592-528108b509de",
+      "documentTitle": "Path",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/path.md",
+      "headingPath": [
+       "Path",
+       "Windows vs. POSIX"
+      ],
+      "content": "The default operation of the `node:path` module varies based on the operating\nsystem on which a Node.js application is running. Specifically, when running on\na Windows operating system, the `node:path` module will assume that\nWindows-style paths are being used.\n\nSo using `path.basename()` might yield different results on POSIX and Windows:\n\nOn POSIX:\n\n```js\npath.basename('C:\\\\temp\\\\myfile.html');\n// Returns: 'C:\\\\temp\\\\myfile.html'\n```\n\nOn Windows:\n\n```js\npath.basename('C:\\\\temp\\\\myfile.html');\n// Returns: 'myfile.html'\n```\n\nTo achieve consistent results when working with Windows file paths on any\noperating system, use `path.win32`:\n\nOn POSIX and Windows:\n\n```js\npath.win32.basename('C:\\\\temp\\\\myfile.html');\n// Returns: 'myfile.html'\n```\n\nTo achieve consistent results when working with POSIX file paths on any\noperating system, use `path.posix`:\n\nOn POSIX and Windows:\n\n```js\npath.posix.basename('/tmp/myfile.html');\n// Returns: 'myfile.html'\n```",
+      "page": null,
+      "score": 0.015873015873015872,
+      "vectorRank": null,
+      "keywordRank": 3,
+      "similarity": null
+     },
+     {
+      "chunkId": 4111,
+      "documentId": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+      "documentTitle": "Events",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+      "headingPath": [
+       "Events",
+       "EventTarget and Event API",
+       "Event listener"
+      ],
+      "content": "The return value of a handler function is ignored.\n\nHandlers are always invoked in the order they were added.\n\nHandler functions may mutate the `event` object.\n\n```js\nfunction handler1(event) {\n  console.log(event.type);  // Prints 'foo'\n  event.a = 1;\n}\n\nasync function handler2(event) {\n  console.log(event.type);  // Prints 'foo'\n  console.log(event.a);  // Prints 1\n}\n\nconst handler3 = {\n  handleEvent(event) {\n    console.log(event.type);  // Prints 'foo'\n  },\n};\n\nconst handler4 = {\n  async handleEvent(event) {\n    console.log(event.type);  // Prints 'foo'\n  },\n};\n\nconst target = new EventTarget();\n\ntarget.addEventListener('foo', handler1);\ntarget.addEventListener('foo', handler2);\ntarget.addEventListener('foo', handler3);\ntarget.addEventListener('foo', handler4, { once: true });\n```",
+      "page": null,
+      "score": 0.015873015873015872,
+      "vectorRank": 3,
+      "keywordRank": null,
+      "similarity": 0.6447427849241604
+     },
+     {
+      "chunkId": 4041,
+      "documentId": "75d9da14-bcd4-4e26-ac5d-6aadff169bf4",
+      "documentTitle": "Events",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/events.md",
+      "headingPath": [
+       "Events",
+       "Capture rejections of promises"
+      ],
+      "content": "```mjs\nimport { EventEmitter } from 'node:events';\nconst ee1 = new EventEmitter({ captureRejections: true });\nee1.on('something', async (value) => {\n  throw new Error('kaboom');\n});\n\nee1.on('error', console.log);\n\nconst ee2 = new EventEmitter({ captureRejections: true });\nee2.on('something', async (value) => {\n  throw new Error('kaboom');\n});\n\nee2[Symbol.for('nodejs.rejection')] = console.log;\n```\n\n```cjs\nconst EventEmitter = require('node:events');\nconst ee1 = new EventEmitter({ captureRejections: true });\nee1.on('something', async (value) => {\n  throw new Error('kaboom');\n});\n\nee1.on('error', console.log);\n\nconst ee2 = new EventEmitter({ captureRejections: true });\nee2.on('something', async (value) => {\n  throw new Error('kaboom');\n});\n\nee2[Symbol.for('nodejs.rejection')] = console.log;\n```\n\nSetting `events.captureRejections = true` will change the default for all\nnew instances of `EventEmitter`.",
+      "page": null,
+      "score": 0.015625,
+      "vectorRank": 4,
+      "keywordRank": null,
+      "similarity": 0.6442873093910731
+     },
+     {
+      "chunkId": 4957,
+      "documentId": "afa74e2a-17f9-4eaa-8ee7-4ac4acb24e8b",
+      "documentTitle": "Child process",
+      "sourceUri": "https://raw.githubusercontent.com/nodejs/node/v22.11.0/doc/api/child_process.md",
+      "headingPath": [
+       "Child process",
+       "Asynchronous process creation",
+       "child_process.spawn(command[, args][, options])"
+      ],
+      "content": "A third argument may be used to specify additional options, with these defaults:\n\n```js\nconst defaults = {\n  cwd: undefined,\n  env: process.env,\n};\n```\n\nUse `cwd` to specify the working directory from which the process is spawned.\nIf not given, the default is to inherit the current working directory. If given,\nbut the path does not exist, the child process emits an `ENOENT` error\nand exits immediately. `ENOENT` is also emitted when the command\ndoes not exist.\n\nUse `env` to specify environment variables that will be visible to the new\nprocess, the default is `process.env`.\n\n`undefined` values in `env` will be ignored.\n\nExample of running `ls -lh /usr`, capturing `stdout`, `stderr`, and the\nexit code:",
+      "page": null,
+      "score": 0.015625,
+      "vectorRank": null,
+      "keywordRank": 4,
+      "similarity": null
+     }
+    ]
+   }
+  }
+ ]
+}

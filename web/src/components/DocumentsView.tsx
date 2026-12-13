@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { addFile, addUrl, ApiError, listDocuments, type RagDocument } from '@/lib/api';
+import { addFile, addUrl, ApiError, DEMO, deleteDocument, listDocuments, type RagDocument } from '@/lib/api';
 import { Marked, Title } from './Title';
 
 const ACCEPT = '.md,.markdown,.html,.htm,.pdf,.txt,text/markdown,text/html,application/pdf,text/plain';
@@ -14,14 +14,43 @@ const STATUS_LABEL: Record<RagDocument['status'], string> = {
   failed: 'Failed',
 };
 
-/** host/…/file.md: enough to recognise a source on one line. */
-function shortUrl(raw: string): string {
+const FORMAT: Record<string, string> = { markdown: 'Markdown', html: 'Web page', pdf: 'PDF', text: 'Text' };
+
+/** host › file.md: enough to recognise a source on one line. The host is dropped on phones. */
+function SourceLine({ doc }: { doc: RagDocument }) {
+  const format = FORMAT[doc.format] ?? doc.format;
+  if (doc.sourceType !== 'url') return <span className="doc-src">Uploaded file · {format}</span>;
+  let host = '';
+  let file = doc.sourceUri;
   try {
-    const u = new URL(raw);
+    const u = new URL(doc.sourceUri);
     const parts = u.pathname.split('/').filter(Boolean);
-    return parts.length > 1 ? `${u.host.replace(/^(www|raw)\./, '')} › ${parts.at(-1)}` : `${u.host}${u.pathname}`;
+    host = u.host.replace(/^(www|raw)\./, '');
+    file = parts.at(-1) ?? '';
+    if (!file) [host, file] = ['', u.host];
   } catch {
-    return raw;
+    /* not a URL: show it whole */
+  }
+  return (
+    <span className="doc-src" title={doc.sourceUri}>
+      {host && <span className="doc-host">{host} › </span>}
+      {decodeURIComponent(file)} · {format}
+    </span>
+  );
+}
+
+/** Web page titles carry the site name ("RAG - Wikipedia"); the source line already says where it is from. */
+function displayTitle(doc: RagDocument): string {
+  return doc.format === 'html' ? doc.title.replace(/\s+[-–—|]\s+[^-–—|]{2,40}$/, '') || doc.title : doc.title;
+}
+
+const DOCS_KEY = 'rag-documents';
+
+function remember(items: RagDocument[]) {
+  try {
+    sessionStorage.setItem(DOCS_KEY, JSON.stringify(items));
+  } catch {
+    /* storage blocked or full: the list just loads normally next time */
   }
 }
 
@@ -38,11 +67,14 @@ export function DocumentsView() {
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState<{ tone: 'ok' | 'alert'; text: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     try {
       const { items } = await listDocuments();
       setDocs(items);
+      remember(items);
       setLoadError(null);
     } catch (err) {
       setLoadError((err as ApiError).message);
@@ -51,8 +83,18 @@ export function DocumentsView() {
 
   useEffect(() => {
     let alive = true;
+    // A return visit shows the last list at once; the fetch then replaces it.
+    try {
+      const saved = sessionStorage.getItem(DOCS_KEY);
+      if (saved) queueMicrotask(() => alive && setDocs((d) => d ?? (JSON.parse(saved) as RagDocument[])));
+    } catch {
+      /* storage blocked */
+    }
     listDocuments()
-      .then(({ items }) => alive && setDocs(items))
+      .then(({ items }) => {
+        remember(items);
+        if (alive) setDocs(items);
+      })
       .catch((err: ApiError) => alive && setLoadError(err.message));
     return () => {
       alive = false;
@@ -89,6 +131,27 @@ export function DocumentsView() {
     }
   };
 
+  // Two presses: the first arms the button ("Confirm delete"), the second deletes. No browser dialog.
+  const onDelete = async (doc: RagDocument) => {
+    if (confirming !== doc.id) {
+      setConfirming(doc.id);
+      return;
+    }
+    setConfirming(null);
+    setDeleting(doc.id);
+    setMessage(null);
+    try {
+      await deleteDocument(doc.id);
+      setMessage({ tone: 'ok', text: `Deleted “${displayTitle(doc)}” and its passages.` });
+      await refresh();
+    } catch (err) {
+      const e = err as ApiError;
+      setMessage({ tone: 'alert', text: e.status === 401 ? 'This server needs an ingest token to delete documents.' : e.message });
+    } finally {
+      setDeleting(null);
+    }
+  };
+
   const onFile = (file: File | undefined) => {
     if (!file) return;
     if (file.size > MAX_MB * 1024 * 1024) {
@@ -109,8 +172,26 @@ export function DocumentsView() {
           Everything an answer can quote from. Add a web page or a file; a worker splits it along its headings and indexes each
           passage for search.
         </p>
+        {/* Always rendered so nothing shifts when the list arrives; hidden until there is something to count. */}
+        <dl className="head-figures" data-empty={!docs?.length}>
+          <div>
+            <dt>documents ready</dt>
+            <dd>{(docs ?? []).filter((d) => d.status === 'ready').length.toLocaleString('en-US')}</dd>
+          </div>
+          <div>
+            <dt>passages to search</dt>
+            <dd>{(docs ?? []).reduce((n, d) => n + (d.status === 'ready' ? d.chunkCount : 0), 0).toLocaleString('en-US')}</dd>
+          </div>
+        </dl>
       </div>
 
+      {DEMO ? (
+        <p className="notice demo-note">
+          <strong>Adding documents is off in this recorded walkthrough.</strong> These are the 13 documents the answers were
+          recorded against. Run RAG Engine locally to add your own web pages, Markdown, HTML, PDF or text files.
+        </p>
+      ) : (
+      <>
       <form
         className="add"
         onSubmit={(e) => {
@@ -150,6 +231,8 @@ export function DocumentsView() {
       <p className="meta" style={{ marginTop: 10 }}>
         Markdown, HTML, PDF or plain text, up to {MAX_MB} MB. Scanned PDFs have no text to read.
       </p>
+      </>
+      )}
 
       <div aria-live="polite">
         {message && (
@@ -179,16 +262,20 @@ export function DocumentsView() {
             <thead>
               <tr>
                 <th scope="col">Title</th>
-                <th scope="col" className="hide-sm">
-                  Format
-                </th>
                 <th scope="col" className="num hide-sm">
                   Size
                 </th>
                 <th scope="col" className="num">
                   Passages
                 </th>
-                <th scope="col">Status</th>
+                <th scope="col" className="hide-sm">
+                  Status
+                </th>
+                {!DEMO && (
+                  <th scope="col">
+                    <span className="visually-hidden">Actions</span>
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -197,24 +284,41 @@ export function DocumentsView() {
                   <td>
                     {d.sourceType === 'url' ? (
                       <a className="doc-title doc-link" href={d.sourceUri} target="_blank" rel="noreferrer">
-                        <span className="hl-line">{d.title}</span>
+                        <span className="hl-line">{displayTitle(d)}</span>
                       </a>
                     ) : (
-                      <span className="doc-title">{d.title}</span>
+                      <span className="doc-title">{displayTitle(d)}</span>
                     )}
-                    <span className="doc-src" title={d.sourceUri}>
-                      {d.sourceType === 'url' ? shortUrl(d.sourceUri) : 'Uploaded file'}
+                    <SourceLine doc={d} />
+                    {/* On phones the status sits under the title instead of in a column of its own. */}
+                    <span className="status status-sm" data-status={d.status}>
+                      {STATUS_LABEL[d.status]}
                     </span>
+                    {d.error && <span className="doc-src show-sm">{d.error}</span>}
                   </td>
-                  <td className="hide-sm">{d.format}</td>
                   <td className="num hide-sm">{size(d.byteSize)}</td>
                   <td className="num">{d.status === 'ready' ? d.chunkCount.toLocaleString() : ''}</td>
-                  <td>
+                  <td className="hide-sm">
                     <span className="status" data-status={d.status}>
                       <span className="status-label">{STATUS_LABEL[d.status]}</span>
                     </span>
                     {d.error && <span className="doc-src">{d.error}</span>}
                   </td>
+                  {!DEMO && (
+                    <td className="doc-actions">
+                      <button
+                        type="button"
+                        className="del"
+                        data-armed={confirming === d.id}
+                        disabled={deleting === d.id || d.status === 'processing'}
+                        onClick={() => void onDelete(d)}
+                        onBlur={() => confirming === d.id && setConfirming(null)}
+                        aria-label={confirming === d.id ? `Confirm deleting ${displayTitle(d)}` : `Delete ${displayTitle(d)}`}
+                      >
+                        {deleting === d.id ? 'Deleting…' : confirming === d.id ? 'Confirm delete' : 'Delete'}
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { LiftedSheet } from '@/components/LiftedSheet';
 import { Title } from '@/components/Title';
 
 export const metadata: Metadata = { title: 'Not found' };
@@ -16,6 +17,9 @@ export default function NotFound() {
           Ask a question instead
         </Link>
       </p>
+      <div className="lost-sheet">
+        <LiftedSheet size="small" />
+      </div>
     </div>
   );
 }

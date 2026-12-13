@@ -2,6 +2,10 @@
 
 Ask questions about your documents and get answers that cite the exact passages they came from.
 
+**Walk through it live: [rag-engine-uday.vercel.app/how](https://rag-engine-uday.vercel.app/how)**. The live site replays real answers recorded from a local run (no model runs behind it), so it costs nothing to keep up. Run it yourself to ask your own questions.
+
+![RAG Engine in 20 seconds: a sentence cut out of the Node.js docs, a cited answer, and the eval numbers](docs/walkthrough.gif)
+
 RAG Engine is built in the open, one phase at a time. Each phase is measured before the next one starts.
 
 | Phase | What it adds | Status |
@@ -12,6 +16,7 @@ RAG Engine is built in the open, one phase at a time. Each phase is measured bef
 | 4. Evals | A labelled question set, retrieval and citation scores, and a baseline that catches regressions | Done |
 | 5. UI | Ask, ingest and compare eval runs in the browser | Done |
 | 6. Hardening | Delete documents, rate limits, a password and server-side tokens for the UI, security headers | Done |
+| 7. Walkthrough | A public site that replays recorded answers, a How it works page, and delete in the UI | Done |
 
 ## What phase 1 does
 
@@ -227,12 +232,19 @@ cd web && npm install && npm run build && npm start   # the UI, on http://127.0.
 The UI lives in [`web/`](web) (Next.js). It talks to the API through its own `/api/rag` path, so the browser never needs CORS. Set `RAG_API_URL` before `npm run build` if the API isn't on `http://127.0.0.1:3000`.
 
 - **Ask.** The answer is set as reading text, and each source sits in the margin beside it. Pointing at a citation, or tapping it on a phone, highlights the exact sentences that source was quoted for. If the server has no Claude credentials, or Claude is busy, it shows what search found instead of an error.
-- **Documents.** Add a URL or upload a file and watch it go from queued to ready.
+- **How it works.** The six steps a question takes, with the real numbers from this corpus and links into recorded answers.
+- **Documents.** Add a URL or upload a file and watch it go from queued to ready. Delete takes two presses: the first arms the button, the second deletes the document and its passages.
 - **Evals.** The scores of every retriever from the latest saved run, a question-by-question comparison of any two retrievers, and a comparison between runs. Save a run with `npm run eval -- --split all --save --label "what changed"`; the page reads `evals/runs/` when the UI is built.
 
 ### Running it locally and sharing it
 
-RAG Engine runs on your own machine; there is no hosted demo. To show it to someone, run the three processes above and, for answers without an API key, start the API with `ANSWER_PROVIDER=cli` so it uses the Claude Code CLI you are signed in to.
+RAG Engine runs on your own machine. The public walkthrough is a separate build of the same UI with `NEXT_PUBLIC_DEMO=1`: it has no API behind it and replays `web/src/demo/recorded.json`, real answers and search results recorded from a local run with `ANSWER_PROVIDER=cli`. Adding and deleting documents is off there, and a question that wasn't recorded gets the list of recorded ones.
+
+```bash
+cd web && NEXT_PUBLIC_DEMO=1 npm run build   # a static walkthrough, deployable anywhere Next.js runs
+```
+
+To show the real thing to someone, run the three processes above and, for answers without an API key, start the API with `ANSWER_PROVIDER=cli` so it uses the Claude Code CLI you are signed in to.
 
 To share it for a while, put it behind a tunnel to port 4400, for example `ssh -R 80:127.0.0.1:4400 nokey@localhost.run` or `cloudflared tunnel --url http://127.0.0.1:4400`. Before you do, lock it down:
 
