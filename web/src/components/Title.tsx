@@ -1,4 +1,4 @@
-import { ViewTransition, type ReactNode } from 'react';
+import { ViewTransition, type ReactNode } from "react";
 
 /**
  * Every page title shares one view-transition name, so navigating morphs the old title into

@@ -2,7 +2,7 @@
 
 Ask questions about your documents and get answers that cite the exact passages they came from.
 
-**Walk through it live: [rag-engine-uday.vercel.app/how](https://rag-engine-uday.vercel.app/how)**. The live site replays real answers recorded from a local run (no model runs behind it), so it costs nothing to keep up. Run it yourself to ask your own questions.
+**Walk through it live: [rag-engine-uday.vercel.app](https://rag-engine-uday.vercel.app)**. The live site replays real answers recorded from a local run (no model runs behind it), so it costs nothing to keep up. Run it yourself to ask your own questions.
 
 ![RAG Engine in 20 seconds: a sentence cut out of the Node.js docs, a cited answer, and the eval numbers](docs/walkthrough.gif)
 
@@ -231,8 +231,8 @@ cd web && npm install && npm run build && npm start   # the UI, on http://127.0.
 
 The UI lives in [`web/`](web) (Next.js). It talks to the API through its own `/api/rag` path, so the browser never needs CORS. Set `RAG_API_URL` before `npm run build` if the API isn't on `http://127.0.0.1:3000`.
 
-- **Ask.** The answer is set as reading text, and each source sits in the margin beside it. Pointing at a citation, or tapping it on a phone, highlights the exact sentences that source was quoted for. If the server has no Claude credentials, or Claude is busy, it shows what search found instead of an error.
-- **How it works.** The six steps a question takes, with the real numbers from this corpus and links into recorded answers.
+- **Ask** (`/ask`). The answer is set as reading text, and each source sits in the margin beside it. Pointing at a citation, or tapping it on a phone, highlights the exact sentences that source was quoted for. If the server has no Claude credentials, or Claude is busy, it shows what search found instead of an error.
+- **How it works** (the home page). The six steps a question takes, with the real numbers from this corpus and links into recorded answers.
 - **Documents.** Add a URL or upload a file and watch it go from queued to ready. Delete takes two presses: the first arms the button, the second deletes the document and its passages.
 - **Evals.** The scores of every retriever from the latest saved run, a question-by-question comparison of any two retrievers, and a comparison between runs. Save a run with `npm run eval -- --split all --save --label "what changed"`; the page reads `evals/runs/` when the UI is built.
 

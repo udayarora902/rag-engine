@@ -145,6 +145,8 @@ export function AskView() {
   const inflight = useRef<AbortController | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLTextAreaElement>(null);
+  // An answer opened by the page itself (autoplay or a ?q= link) must not take keyboard focus.
+  const quiet = useRef(false);
   // The walkthrough offers every recorded question; a local install offers four from the evals.
   const [examples, setExamples] = useState<string[]>(EXAMPLES);
   const [recordedAt, setRecordedAt] = useState<string | null>(null);
@@ -190,6 +192,7 @@ export function AskView() {
     inflight.current?.abort();
     const ctrl = new AbortController();
     inflight.current = ctrl;
+    quiet.current = instant;
     setActive(null);
     setPinned(null);
     setState({ phase: "loading", question: q });
@@ -241,7 +244,7 @@ export function AskView() {
           }),
         );
       });
-    // Links from the walkthrough open with a question already asked: /?q=...
+    // Links from the walkthrough open with a question already asked: /ask?q=...
     const q =
       new URLSearchParams(window.location.search).get("q") ??
       (DEMO ? EXAMPLES[0] : null);
@@ -259,7 +262,7 @@ export function AskView() {
       state.phase === "fallback" ||
       state.phase === "error"
     )
-      resultRef.current?.focus({ preventScroll: true });
+      if (!quiet.current) resultRef.current?.focus({ preventScroll: true });
   }, [state.phase]);
 
   const onCite = (n: number, how: "enter" | "leave" | "press") => {
@@ -367,6 +370,29 @@ export function AskView() {
               answers from a local run, replayed.
             </p>
           )}
+          {DEMO && state.phase !== "idle" && examples.length > 1 && (
+            <div className="pick">
+              <label htmlFor="pick" className="meta">
+                Try another recorded question
+              </label>
+              <select
+                id="pick"
+                value={examples.includes(question) ? question : ""}
+                onChange={(e) => {
+                  if (!e.target.value) return;
+                  setQuestion(e.target.value);
+                  void run(e.target.value);
+                }}
+              >
+                <option value="">Choose one of {examples.length}</option>
+                {examples.map((ex) => (
+                  <option key={ex} value={ex}>
+                    {ex}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
           {(state.phase === "idle" ||
             (state.phase === "error" && state.unrecorded)) &&
             examplesBlock}
@@ -407,9 +433,6 @@ export function AskView() {
             pinned={pinned}
             onCite={onCite}
           />
-        )}
-        {DEMO && state.phase === "answer" && (
-          <div className="examples-after">{examplesBlock}</div>
         )}
 
         {state.phase === "fallback" && (
