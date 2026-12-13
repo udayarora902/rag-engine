@@ -16,7 +16,7 @@ export function LiftedSheet({ size = 'large', missing = false }: { size?: 'large
         <p className="sheet-path">stream.md › Writable streams › writable.write()</p>
         <p className="sheet-text">
           {BEFORE}
-          <span className="sheet-hole">{QUOTE}</span>
+          <span className="sheet-hole" />
           {AFTER}
         </p>
       </div>
