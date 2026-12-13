@@ -92,6 +92,11 @@ let recording: Promise<Recording> | null = null;
 export function loadRecording(): Promise<Recording> {
   recording ??= import("@/demo/recorded.json").then(
     (m) => m.default as unknown as Recording,
+    () => {
+      // Offline or a dropped chunk: forget the failure so the next try loads it again.
+      recording = null;
+      throw new ApiError(0, "Could not load the recorded answers. Check your connection and try again.");
+    },
   );
   return recording;
 }

@@ -5,6 +5,24 @@ import type { NextConfig } from 'next';
 // forwards /api/rag/* there, so there is no CORS to configure. Read at build time.
 const api = (process.env.RAG_API_URL ?? 'http://127.0.0.1:3000').replace(/\/$/, '');
 
+// Content-Security-Policy: only this origin may supply scripts, styles, fonts, images and
+// requests; nothing may frame the app. Next.js inlines its bootstrap scripts, so script-src
+// keeps 'unsafe-inline' (nonces would force every page to render per request). The dev server
+// also needs eval for fast refresh.
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
 const nextConfig: NextConfig = {
   // Lets a second build (e.g. for screenshots) live beside the one being served.
   distDir: process.env.NEXT_DIST_DIR || '.next',
@@ -16,6 +34,7 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         headers: [
+          { key: 'Content-Security-Policy', value: csp },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
