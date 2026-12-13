@@ -1771,3 +1771,5 @@ a.btn {
   .lost { position: relative; }
   .lost-sheet { position: absolute; right: var(--margin); top: 40px; width: 420px; margin: 0; }
 }
+/* Reserve the answer's room while it is being read, so the footer never jumps when it lands. */
+.ask[data-asked='true'] .result { min-height: 75vh; }
